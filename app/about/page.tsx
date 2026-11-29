@@ -23,7 +23,7 @@ const GLANCE = [
   { term: "Studied", value: "Business at the University of Palermo, Buenos Aires · one semester" },
   { term: "Operated", value: "E-commerce on Mercado Libre, Montevideo · about a year and a half" },
   { term: "Now", value: `${ROLE}, full-time` },
-  { term: "Based", value: "Uruguay · open to relocating wherever is best for ScoutHalo" },
+  { term: "Based", value: "Uruguay · open to relocating, with Los Angeles as the preferred option" },
 ] as const;
 
 // Above-the-fold: CSS entrance (reveal-load), same as the other page heroes.

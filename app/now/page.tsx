@@ -21,7 +21,7 @@ const STATUS = [
   { term: "Users", value: "A small number so far, no paying customers yet" },
   { term: "Team", value: "Sole founder, full-time" },
   { term: "Company", value: "ScoutHalo, Inc. · Delaware, September 2026" },
-  { term: "Based", value: "Uruguay · open to relocating" },
+  { term: "Based", value: "Uruguay · open to relocating, Los Angeles preferred" },
 ] as const;
 
 // Areas where the first people would own the most. Not open positions: no
@@ -197,8 +197,9 @@ export default function NowPage() {
             the best chance to succeed: where the right people, investors, and customers are.
           </p>
           <p>
-            San Francisco and Miami are both real options. I haven&apos;t decided, and the
-            decision will follow what&apos;s best for the company.
+            Los Angeles is where I&apos;d most like to go, and a potential base for ScoutHalo.
+            I haven&apos;t settled on a neighborhood, and nothing is confirmed. San Francisco is
+            still a real alternative, and the decision will follow what&apos;s best for the company.
           </p>
         </Priority>
 

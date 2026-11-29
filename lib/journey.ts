@@ -106,7 +106,7 @@ export const JOURNEY: Milestone[] = [
     title: "The next stage",
     text: "Funding, a founding team, and the first paying customers, from wherever gives ScoutHalo the best chance.",
     href: "/now",
-    place: { name: "Wherever is best", lat: "San Francisco", lon: "Miami · elsewhere" },
+    place: { name: "Wherever is best", lat: "Los Angeles preferred", lon: "San Francisco · elsewhere" },
     next: true,
   },
 ];
