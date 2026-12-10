@@ -3,7 +3,7 @@
 // built 30 Mar 2026; rebranded ScoutHalo 28 May 2026 — development dates, not
 // public launches), the build-room photo, the Delaware certificate of
 // incorporation (9 Sep 2026). Anything undated uses neutral chronology
-// ("Before", "Today", "Next"). The DataCamp webinar is told on /about and
+// ("Before", "Today", "Next"). The DataCamp webinar is told on /media, /about and
 // /building-scouthalo, not here: this line is the company's.
 
 export type Milestone = {

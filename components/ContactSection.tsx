@@ -70,6 +70,9 @@ export default function ContactSection() {
               Or find me on LinkedIn ↗
             </a>
           ) : null}
+          <Link href="/about#press" className="cta-link cta-link-quiet">
+            Press kit →
+          </Link>
         </div>
       </div>
     </section>

@@ -150,7 +150,7 @@ export default function NowPage() {
           <dl className="role-terms">
             <div>
               <dt>Where</dt>
-              <dd>Wherever ScoutHalo is built — see Location below</dd>
+              <dd>Next stop: San Francisco · see Location below</dd>
             </div>
             <div>
               <dt>Status</dt>

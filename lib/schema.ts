@@ -1,7 +1,7 @@
 // Reusable JSON-LD builders. One canonical Person, one ScoutHalo Organization,
 // referenced by @id, never duplicated by hand.
 import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_LINKEDIN, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
-import type { Talk } from "./talks";
+import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
 
 type Node = Record<string, unknown>;
@@ -180,33 +180,73 @@ export function articleGraph(a: Article) {
   ]);
 }
 
-// /talks: each appearance as an Event with the Person as performer. Only the
-// facts shown on the page; a recording becomes a VideoObject when verified.
-export function talksGraph(talks: Talk[]) {
-  const url = `${SITE.url}/talks`;
-  return graph([
-    ...talks.map((t) => ({
+// /media: a CollectionPage of appearances. Talks and webinars are Events with
+// the Person as performer; broadcasts, episodes, interviews and articles are
+// creative works about the Person, published by their outlet. Only the facts
+// shown on the page; a link is included only when verified.
+const WORK_TYPE: Record<Exclude<AppearanceKind, "talk" | "webinar">, string> = {
+  tv: "TVEpisode",
+  podcast: "PodcastEpisode",
+  interview: "Article",
+  press: "NewsArticle",
+};
+
+function appearanceNode(a: Appearance, pageUrl: string): Node {
+  const id = `${pageUrl}#${a.id}`;
+  const name = a.title.replace(/\.$/, "");
+  const image = a.image ? { image: SITE.url + a.image.src } : {};
+
+  if (a.kind === "talk" || a.kind === "webinar") {
+    return {
       "@type": "Event",
-      "@id": `${url}#${t.id}`,
-      name: t.title.replace(/\.$/, ""),
-      description: t.summary,
-      startDate: t.isoDate,
-      url: `${url}#${t.id}`,
-      organizer: { "@type": "Organization", name: t.host },
+      "@id": id,
+      name,
+      description: a.summary,
+      startDate: a.isoDate,
+      url: a.url ?? id,
+      organizer: { "@type": "Organization", name: a.outlet },
       performer: personRef(),
-      ...(t.location === "Online"
+      ...(a.location === "Online"
         ? {
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-            location: { "@type": "VirtualLocation", name: "Online", url: `${url}#${t.id}` },
+            location: { "@type": "VirtualLocation", name: "Online", url: a.url ?? id },
           }
-        : t.location
-          ? { location: { "@type": "Place", name: t.location } }
+        : a.location
+          ? { location: { "@type": "Place", name: a.location } }
           : {}),
-      ...(t.image ? { image: SITE.url + t.image.src } : {}),
-      ...(t.recordingUrl
-        ? { recordedIn: { "@type": "VideoObject", name: t.title.replace(/\.$/, ""), url: t.recordingUrl } }
-        : {}),
-    })),
+      ...image,
+      ...(a.url ? { recordedIn: { "@type": "VideoObject", name, url: a.url } } : {}),
+    };
+  }
+
+  return {
+    "@type": WORK_TYPE[a.kind],
+    "@id": id,
+    name,
+    description: a.summary,
+    datePublished: a.isoDate,
+    ...(a.url ? { url: a.url } : {}),
+    publisher: { "@type": "Organization", name: a.outlet },
+    about: personRef(),
+    ...image,
+  };
+}
+
+export function mediaGraph(items: Appearance[]) {
+  const url = `${SITE.url}/media`;
+  return graph([
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: "Facundo Franco: Talks, Interviews & Press",
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      about: personRef(),
+      hasPart: items.map((a) => ({ "@id": `${url}#${a.id}` })),
+      dateModified: PAGE_UPDATED["/media"],
+    },
+    ...items.map((a) => appearanceNode(a, url)),
     personNode(),
   ]);
 }

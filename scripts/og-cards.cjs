@@ -28,8 +28,8 @@ const CARDS = [
     photo: { src: '/images/scouthalo-home-mobile-october-2026.webp', w: 240, h: 345, pos: 'center top' } },
   { file: 'privacy', eyebrow: 'Legal', title: 'Privacy.', size: 136,
     sub: 'No accounts, forms, or cookies —<br>just privacy-friendly analytics and email.' },
-  { file: 'talks', eyebrow: 'Talks', title: 'Talks.', size: 136,
-    sub: 'My first public talk: building ScoutHalo with AI agents, on DataCamp.' },
+  { file: 'media', eyebrow: 'Media &amp; appearances', title: 'Media.', size: 136,
+    sub: 'Talks, interviews, and press with Facundo Franco, founder of ScoutHalo.' },
 ];
 const css = `
   html, body { margin: 0 !important; padding: 0 !important; background: #090d10 !important; }

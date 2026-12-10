@@ -11,9 +11,12 @@ import { EMAIL, NAV, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SOCIALS } from "@/lib/sit
 
 type IconProps = { size?: number; stroke?: number; "aria-hidden"?: boolean };
 
-// The header's destinations, then the product site, marked external.
+// The header's destinations, then Media (talks, interviews, press) and the
+// product site, marked external.
 const FOOTER_NAV = [
-  ...NAV,
+  ...NAV.slice(0, 3),
+  { label: "Media", href: "/media", kind: "page" },
+  ...NAV.slice(3),
   { label: "scouthalo.com ↗", href: SCOUTHALO_URL, kind: "external" },
 ] as const;
 

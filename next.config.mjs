@@ -20,8 +20,9 @@ const nextConfig = {
       { source: "/about.html", destination: "/about", permanent: true },
       // The ScoutHalo build story moved from /story to its descriptive URL.
       { source: "/story", destination: "/building-scouthalo", permanent: true },
-      // Exposure was renamed Talks.
-      { source: "/exposure", destination: "/talks", permanent: true },
+      // Exposure became Talks, and Talks became Media (talks, interviews, press).
+      { source: "/exposure", destination: "/media", permanent: true },
+      { source: "/talks", destination: "/media", permanent: true },
       // Writing is hidden for now; old writing URLs go home. Temporary, so a
       // writing index can come back later without cached redirects in the way.
       { source: "/articles", destination: "/", permanent: false },

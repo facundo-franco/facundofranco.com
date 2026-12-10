@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { pageMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/schema";
-import { ROLE, SCOUTHALO_URL } from "@/lib/site";
+import { BIO, BIO_LINE, EMAIL, ROLE, SCOUTHALO_URL, mailto } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: `About Facundo Franco — ${ROLE}`,
@@ -16,13 +16,22 @@ export const metadata: Metadata = pageMetadata({
   ogType: "profile",
 });
 
-// At a glance: only facts the chapters below already tell.
+// At a glance: only facts this site already tells (the chapters below, the
+// story, /media).
 const GLANCE = [
   { term: "Born", value: "Montevideo, 2001" },
   { term: "Grew up", value: "Punta del Este, Uruguay" },
   { term: "Studied", value: "Business at the University of Palermo, Buenos Aires · one semester" },
   { term: "Operated", value: "E-commerce on Mercado Libre, Montevideo · about a year and a half" },
   { term: "Now", value: `${ROLE}, full-time` },
+  {
+    term: "Spoke",
+    value: (
+      <span className="role-cta">
+        <Link href="/media">First public talk, a DataCamp webinar · September 2026</Link>
+      </span>
+    ),
+  },
   { term: "Based", value: "Currently based in Uruguay. Next stop: San Francisco." },
 ] as const;
 
@@ -266,6 +275,56 @@ export default function AboutPage() {
             >
               Visit ScoutHalo ↗
             </a>
+          </div>
+        </Reveal>
+
+        {/* For journalists, hosts and organizers: the bio in the third person,
+            photos and logo to download, and who to write to. */}
+        <Reveal as="section" className="profile-chapter" id="press">
+          <p className="eyebrow">Press</p>
+          <h2 className="profile-heading">Bio and photos.</h2>
+          <p className="profile-next-text">
+            For articles, interviews, and event pages. Use the version that fits.
+          </p>
+          <dl className="glance-list press-list">
+            <div>
+              <dt>One line</dt>
+              <dd>{BIO_LINE}</dd>
+            </div>
+            <div>
+              <dt>Short bio</dt>
+              <dd>{BIO}</dd>
+            </div>
+            <div>
+              <dt>Photos</dt>
+              <dd className="role-cta press-downloads">
+                <a href="/images/facundo-franco-founder-scouthalo.png" download="facundo-franco-portrait.png">
+                  Portrait · PNG, 1254 × 1254
+                </a>
+                <a href="/images/facundo-franco-about.jpg" download="facundo-franco-buenos-aires-2026.jpg">
+                  Buenos Aires, 2026 · JPG, 1578 × 1475
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Logo</dt>
+              <dd className="role-cta press-downloads">
+                <a href="/press/scouthalo-logo.png" download="scouthalo-logo.png">
+                  ScoutHalo · PNG, 1254 × 1254
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd className="role-cta">
+                <a href={mailto("Press")}>{EMAIL}</a>
+              </dd>
+            </div>
+          </dl>
+          <div className="cta-row">
+            <Link href="/media" className="cta-link">
+              Talks, interviews, and press →
+            </Link>
           </div>
         </Reveal>
       </div>

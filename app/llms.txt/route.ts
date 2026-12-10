@@ -1,7 +1,8 @@
 // /llms.txt: a plain-text summary of who Facundo Franco is, for AI search and
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
-import { EMAIL, ROLE, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
+import { APPEARANCES } from "@/lib/media";
+import { BIO, EMAIL, ROLE, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -10,7 +11,8 @@ const PAGES = [
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
-  ["Talks", "/talks", "His first public talk, a DataCamp webinar on becoming an AI agent operator."],
+  ["Media", "/media", "Talks, interviews, and press, and the topics he speaks about."],
+  ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],
 ] as const;
 
 export function GET() {
@@ -23,6 +25,14 @@ export function GET() {
 - From: Born in Montevideo, grew up in Punta del Este, Uruguay
 - Location: Currently based in Uruguay. Next stop: San Francisco.
 - Website: ${SITE.url}/
+
+## Bio
+
+${BIO}
+
+## Appearances
+
+${APPEARANCES.map((a) => `- ${a.outlet}, ${a.date}: ${a.title.replace(/\.$/, "")} (${a.format}). ${SITE.url}/media#${a.id}`).join("\n")}
 
 ## Pages
 

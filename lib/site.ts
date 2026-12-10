@@ -22,6 +22,11 @@ export const SCOUTHALO_TAGLINE = "Find the right place. Know why it fits.";
 // ScoutHalo in a phrase, used wherever the site names what it is.
 export const SCOUTHALO_WHAT = "AI search for real-world places";
 
+// The press bio, in the third person, on /about#press and in /llms.txt. Only
+// facts the site already tells; update it when they change.
+export const BIO_LINE = `Facundo Franco is the founder and CEO of ScoutHalo, ${SCOUTHALO_WHAT}.`;
+export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo before turning an idea from his phone's notes into ScoutHalo. He built the product by directing AI coding agents, and ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
+
 // The Person @id matches the founder reference published by scouthalo.com.
 // The Organization @id is the one scouthalo.com itself publishes; it is an
 // identifier, so it keeps that site's form even though links use www.
@@ -37,7 +42,8 @@ export const SCOUTHALO_LINKEDIN = "https://www.linkedin.com/company/scouthalo/";
 // Primary destinations, shared by the header and footer. "ScoutHalo" is the
 // founder story on this site; the product site is linked separately and
 // always marked external (↗). Contact jumps to the homepage's Get in touch.
-// /talks still exists (one webinar) but is linked from the story, not the nav.
+// /media (talks, interviews, press) is linked from the footer, /about and the
+// story, not the header.
 export const NAV = [
   { label: "About", href: "/about", kind: "page" },
   { label: "ScoutHalo", href: "/building-scouthalo", kind: "page" },
@@ -77,6 +83,6 @@ export const PAGE_UPDATED = {
   "/about": "2026-12-10",
   "/building-scouthalo": "2026-12-10",
   "/now": "2026-12-10",
-  "/talks": "2026-11-16",
+  "/media": "2026-12-10",
   "/privacy": "2026-12-10",
 } as const;

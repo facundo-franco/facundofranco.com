@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     route("/building-scouthalo", "monthly", 0.8),
     { ...route("/about", "monthly", 0.8), images: img("/images/facundo-franco-about.jpg") },
     route("/now", "monthly", 0.8),
-    route("/talks", "monthly", 0.6),
+    route("/media", "monthly", 0.7),
     route("/privacy", "yearly", 0.3),
   ];
 

@@ -1,1 +1,0 @@
-Talks: Facundo Franco's first public talk, a DataCamp webinar on building ScoutHalo with AI agents.

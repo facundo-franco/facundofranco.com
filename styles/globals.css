@@ -1327,6 +1327,22 @@ button {
   }
 }
 
+/* /about#press: the glance list, one column, downloads stacked */
+.press-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 22px;
+}
+
+.press-downloads {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+#press .cta-row {
+  margin-top: 26px;
+}
+
 /* Why ScoutHalo: the thread from chapter 01, set as a pull quote */
 .profile-pullquote {
   margin-top: 30px;
@@ -1596,6 +1612,23 @@ button {
   gap: 24px;
 
   margin-top: clamp(36px, 4.5vw, 60px);
+}
+
+/* /media: speaking topics under the appearances, in the /now role-list style */
+.media-topics {
+  max-width: 760px;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.media-topics .role-list {
+  margin-top: 24px;
+}
+
+/* The list's last hairline already separates the invite */
+.media-topics .talks-invite {
+  margin-top: 22px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .talks-invite {

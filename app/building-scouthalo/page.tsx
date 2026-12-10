@@ -261,7 +261,7 @@ export default function StoryPage() {
           Two days later, I joined a DataCamp webinar on becoming an AI agent operator, talking
           about what I&apos;d learned building ScoutHalo. It was my first time speaking in
           public.{" "}
-          <Link href="/talks">More about the webinar</Link>.
+          <Link href="/media#datacamp-ai-agent-operator">More about the webinar</Link>.
         </p>
       </StoryChapter>
 

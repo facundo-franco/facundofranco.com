@@ -28,9 +28,10 @@ app/             routes: layout, pages, sitemap.ts, robots.ts, not-found
 components/      shared UI + small client components (Reveal, Portrait, Header…)
 content/writing/ articles as .mdx (drafts gitignored)
 lib/             site constants, schema (JSON-LD), metadata, writing loader,
-                 journey.ts (homepage timeline), talks.ts (talks; /talks is linked from
-                 the story, not the nav)
+                 journey.ts (homepage timeline), media.ts (talks, TV, podcasts,
+                 interviews and press on /media, plus speaking topics)
 public/images/   images (portrait)
+public/press/    press-kit downloads (ScoutHalo logo as PNG)
 scripts/         og-cards.cjs — renders the social preview cards
 styles/          globals.css — the design system
 ```
@@ -106,8 +107,8 @@ Unfinished drafts are also gitignored so they never reach the public repo.
 - `sitemap.xml` and `robots.txt` are generated (`app/sitemap.ts`, `app/robots.ts`).
 - The home page (hero, 01 What I'm building, 02 The journey, 03 Now,
   04 Get in touch) plus `/about`, `/building-scouthalo`, `/now`,
-  `/talks`, `/privacy` and any published article pages. Old URLs redirect in
-  `next.config.mjs` (`/story → /building-scouthalo`, `/exposure → /talks`,
+  `/media`, `/privacy` and any published article pages. Old URLs redirect in
+  `next.config.mjs` (`/story → /building-scouthalo`, `/talks`, `/exposure → /media`,
   `/about.html → /about`; `/writing`, `/articles → /`).
   URLs have no trailing slash (`/about/` redirects to `/about`).
 
