@@ -21,6 +21,9 @@ export function personNode(): Node {
     description: `${ROLE}, ${SCOUTHALO_WHAT}.`,
     // ScoutHalo's side of the relationship is Organization.founder (below).
     worksFor: { "@id": IDS.scouthalo },
+    // Where he lives now. San Francisco is the next stop, not a residence, so
+    // it stays out of structured data until the move happens.
+    homeLocation: { "@type": "Country", name: "Uruguay" },
     knowsAbout: ["AI search", "Location discovery", "Product development", "AI-assisted software development", "E-commerce operations"],
     sameAs: SAME_AS,
   };

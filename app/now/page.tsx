@@ -8,7 +8,7 @@ import { EMAIL, NOW_UPDATED, SCOUTHALO_URL, mailto } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Now — Facundo Franco",
   description:
-    "Facundo Franco's current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers.",
+    "Facundo Franco's current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers. Currently based in Uruguay. Next stop: San Francisco.",
   path: "/now",
 });
 
@@ -21,7 +21,7 @@ const STATUS = [
   { term: "Users", value: "A small number so far, no paying customers yet" },
   { term: "Team", value: "Sole founder, full-time" },
   { term: "Company", value: "ScoutHalo, Inc. · Delaware, September 2026" },
-  { term: "Based", value: "Uruguay · open to relocating, Los Angeles preferred" },
+  { term: "Based", value: "Currently based in Uruguay. Next stop: San Francisco." },
 ] as const;
 
 // Areas where the first people would own the most. Not open positions: no
@@ -193,13 +193,11 @@ export default function NowPage() {
 
         <Priority id="location" index="05 · Location" title="Where I'll build.">
           <p>
-            I&apos;m based in Uruguay today. I&apos;m open to relocating wherever gives ScoutHalo
-            the best chance to succeed: where the right people, investors, and customers are.
+            Currently based in Uruguay. Next stop: San Francisco.
           </p>
           <p>
-            Los Angeles is where I&apos;d most like to go, and a potential base for ScoutHalo.
-            I haven&apos;t settled on a neighborhood, and nothing is confirmed. San Francisco is
-            still a real alternative, and the decision will follow what&apos;s best for the company.
+            I want to build ScoutHalo where the right people, investors, and customers are. I
+            haven&apos;t moved yet, and this page will say so when I do.
           </p>
         </Priority>
 
@@ -208,7 +206,7 @@ export default function NowPage() {
           <h2 className="profile-heading">This page will change.</h2>
           <p className="profile-next-text">
             As things happen — funding, the first people on the team, the first paying
-            customers, a decision on where to build — I&apos;ll update it here.
+            customers, the move to San Francisco — I&apos;ll update it here.
           </p>
           <div className="cta-row">
             <Link href="/#contact" className="cta-link">

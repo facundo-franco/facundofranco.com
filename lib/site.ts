@@ -67,15 +67,15 @@ export const X_HANDLE = "@facundofranco_";
 
 // The /now page's "last updated" stamp, also shown in the homepage's Now
 // section. Update it whenever a priority moves.
-export const NOW_UPDATED = "November 2026";
+export const NOW_UPDATED = "December 2026";
 
 // Last meaningful content change per page (ISO dates). Feeds sitemap.xml and
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
-  "/": "2026-11-16",
-  "/about": "2026-11-16",
+  "/": "2026-12-10",
+  "/about": "2026-12-10",
   "/building-scouthalo": "2026-11-16",
-  "/now": "2026-11-16",
+  "/now": "2026-12-10",
   "/talks": "2026-11-16",
   "/privacy": "2026-10-24",
 } as const;
