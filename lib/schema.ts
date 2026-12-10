@@ -1,6 +1,6 @@
 // Reusable JSON-LD builders. One canonical Person, one ScoutHalo Organization,
 // referenced by @id, never duplicated by hand.
-import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_LINKEDIN, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
+import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
 
@@ -39,6 +39,8 @@ export function personNode(): Node {
     birthPlace: { "@type": "Place", name: "Montevideo, Uruguay" },
     knowsAbout: ["AI search", "Location discovery", "Product development", "AI-assisted software development", "E-commerce operations"],
     sameAs: SAME_AS,
+    // scouthalo.com/about describes the same Person under the same @id.
+    subjectOf: { "@type": "AboutPage", "@id": `${SCOUTHALO_ABOUT}#webpage`, url: SCOUTHALO_ABOUT },
   };
 }
 
@@ -52,17 +54,19 @@ export function organizationNode(): Node {
     foundingDate: "2026-09-09",
     url: `${SCOUTHALO_URL}/`,
     slogan: SCOUTHALO_TAGLINE,
+    // The logo scouthalo.com itself publishes, so both sites name one image.
     logo: {
       "@type": "ImageObject",
-      url: `${SITE.url}/images/scouthalo-mark.webp`,
-      width: 1254,
-      height: 1254,
+      url: `${SCOUTHALO_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     // scouthalo.com's own Organization description, kept word for word.
     description:
       "Find the right real-world place for what you need, and understand whether it actually fits before you go.",
     founder: personRef(),
-    sameAs: [SCOUTHALO_LINKEDIN],
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SCOUTHALO_EMAIL },
+    sameAs: [...SCOUTHALO_SAME_AS],
   };
 }
 

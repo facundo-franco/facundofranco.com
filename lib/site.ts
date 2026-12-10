@@ -38,6 +38,19 @@ export const IDS = {
 
 export const SCOUTHALO_URL = "https://www.scouthalo.com";
 export const SCOUTHALO_LINKEDIN = "https://www.linkedin.com/company/scouthalo/";
+// ScoutHalo's /about, where scouthalo.com describes this same Person (same @id).
+export const SCOUTHALO_ABOUT = `${SCOUTHALO_URL}/about`;
+// ScoutHalo's public profiles, exactly as scouthalo.com's footer and Organization
+// sameAs list them. Keep in step with that site (src/components/marketing/seo.ts).
+export const SCOUTHALO_SAME_AS = [
+  SCOUTHALO_LINKEDIN,
+  "https://x.com/scouthalo_ai",
+  "https://www.instagram.com/scouthalo.ai/",
+  "https://www.tiktok.com/@scouthalo.ai",
+  "https://www.facebook.com/scouthalo/",
+  "https://www.youtube.com/@ScoutHalo",
+] as const;
+export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 
 // Primary destinations, shared by the header and footer. "ScoutHalo" is the
 // founder story on this site; the product site is linked separately and

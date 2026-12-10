@@ -2,7 +2,7 @@
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
 import { APPEARANCES } from "@/lib/media";
-import { BIO, EMAIL, ROLE, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
+import { BIO, EMAIL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -21,7 +21,7 @@ export function GET() {
 > ${SITE.description}
 
 - Role: ${ROLE}
-- ScoutHalo: ${SCOUTHALO_WHAT}. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
+- ScoutHalo: ${SCOUTHALO_WHAT}. The idea dates from October 2025; the first version, ScoutNYC, was built in March 2026 and became ScoutHalo in May 2026. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
 - From: Born in Montevideo, grew up in Punta del Este, Uruguay
 - Location: Currently based in Uruguay. Next stop: San Francisco.
 - Website: ${SITE.url}/
@@ -43,6 +43,8 @@ ${PAGES.map(([name, path, text]) => `- [${name}](${SITE.url}${path}): ${text}`).
 ${SOCIALS.map((s) => `- [${s.label}](${s.href})`).join("\n")}
 - [ScoutHalo](${SCOUTHALO_URL}/)
 - [ScoutHalo on LinkedIn](${SCOUTHALO_LINKEDIN})
+- [ScoutHalo on X](https://x.com/scouthalo_ai)
+- [About ScoutHalo and its founder](${SCOUTHALO_ABOUT})
 
 ## Contact
 
