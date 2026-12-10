@@ -7,6 +7,7 @@ import "@/styles/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
+import OutboundTracking from "@/components/OutboundTracking";
 import { baseMetadata } from "@/lib/metadata";
 
 const inter = Inter({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <Analytics />
+        <OutboundTracking />
         <SpeedInsights />
       </body>
     </html>

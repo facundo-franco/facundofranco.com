@@ -16,8 +16,6 @@ const nextConfig = {
   // Preserve SEO equity from the previous static site's URLs.
   async redirects() {
     return [
-      // Browsers hard-request /favicon.ico regardless of the SVG icon link.
-      { source: "/favicon.ico", destination: "/icon.svg", permanent: false },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/about.html", destination: "/about", permanent: true },
       // The ScoutHalo build story moved from /story to its descriptive URL.
@@ -50,6 +48,7 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",

@@ -66,7 +66,7 @@ export default function ContactSection() {
             {EMAIL}
           </a>
           {linkedin ? (
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="cta-link cta-link-quiet">
+            <a href={linkedin} target="_blank" rel="me noopener noreferrer" className="cta-link cta-link-quiet">
               Or find me on LinkedIn ↗
             </a>
           ) : null}

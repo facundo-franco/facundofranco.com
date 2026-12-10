@@ -70,7 +70,8 @@ export default function PrivacyPage() {
           <p>
             The site uses Vercel Web Analytics and Vercel Speed Insights to understand, in
             aggregate, how it&apos;s used and how quickly it loads. They record things like the
-            pages visited, the referring site, approximate country, and device, browser, and
+            pages visited, the referring site, which outside links are followed (such as
+            ScoutHalo or LinkedIn), approximate country, and device, browser, and
             operating system type, along with performance measurements such as load times.
           </p>
           <p>

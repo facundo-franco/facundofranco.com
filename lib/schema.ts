@@ -1,12 +1,23 @@
 // Reusable JSON-LD builders. One canonical Person, one ScoutHalo Organization,
 // referenced by @id, never duplicated by hand.
-import { IDS, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_LINKEDIN, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
+import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_LINKEDIN, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
 import type { Talk } from "./talks";
 import type { Article } from "./writing";
 
 type Node = Record<string, unknown>;
 
 export const personRef = () => ({ "@id": IDS.person });
+
+// The portrait, as an ImageObject so search engines get its size and subject.
+const personImage = (): Node => ({
+  "@type": "ImageObject",
+  "@id": `${SITE.url}/#portrait`,
+  url: SITE.url + SITE.personImage,
+  contentUrl: SITE.url + SITE.personImage,
+  width: SITE.personImageSize,
+  height: SITE.personImageSize,
+  caption: `Facundo Franco, ${ROLE}`,
+});
 
 export function personNode(): Node {
   return {
@@ -16,7 +27,7 @@ export function personNode(): Node {
     givenName: "Facundo",
     familyName: "Franco",
     url: `${SITE.url}/`,
-    image: SITE.url + SITE.personImage,
+    image: personImage(),
     jobTitle: "Founder & CEO",
     description: `${ROLE}, ${SCOUTHALO_WHAT}.`,
     // ScoutHalo's side of the relationship is Organization.founder (below).
@@ -24,6 +35,8 @@ export function personNode(): Node {
     // Where he lives now. San Francisco is the next stop, not a residence, so
     // it stays out of structured data until the move happens.
     homeLocation: { "@type": "Country", name: "Uruguay" },
+    // As /about states it. Helps tell this Facundo Franco from others.
+    birthPlace: { "@type": "Place", name: "Montevideo, Uruguay" },
     knowsAbout: ["AI search", "Location discovery", "Product development", "AI-assisted software development", "E-commerce operations"],
     sameAs: SAME_AS,
   };
@@ -39,6 +52,12 @@ export function organizationNode(): Node {
     foundingDate: "2026-09-09",
     url: `${SCOUTHALO_URL}/`,
     slogan: SCOUTHALO_TAGLINE,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/images/scouthalo-mark.webp`,
+      width: 1254,
+      height: 1254,
+    },
     // scouthalo.com's own Organization description, kept word for word.
     description:
       "Find the right real-world place for what you need, and understand whether it actually fits before you go.",
@@ -53,6 +72,7 @@ export function websiteNode(): Node {
     "@id": IDS.website,
     url: `${SITE.url}/`,
     name: SITE.name,
+    alternateName: "facundofranco.com",
     description: SITE.description,
     inLanguage: "en",
     publisher: personRef(),
@@ -62,8 +82,27 @@ export function websiteNode(): Node {
 
 const graph = (nodes: Node[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 
+// The homepage is the canonical profile: a ProfilePage about the Person, so
+// name searches have one clear page to resolve to.
 export function homeGraph() {
-  return graph([websiteNode(), personNode(), organizationNode()]);
+  const url = `${SITE.url}/`;
+  return graph([
+    websiteNode(),
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}#webpage`,
+      url,
+      name: SITE.title,
+      description: SITE.description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      mainEntity: personRef(),
+      primaryImageOfPage: { "@id": `${SITE.url}/#portrait` },
+      dateModified: PAGE_UPDATED["/"],
+    },
+    personNode(),
+    organizationNode(),
+  ]);
 }
 
 // /about: a ProfilePage whose subject is the canonical Person.
@@ -78,6 +117,7 @@ export function aboutGraph() {
       inLanguage: "en",
       isPartOf: { "@id": IDS.website },
       mainEntity: personRef(),
+      dateModified: PAGE_UPDATED["/about"],
     },
     personNode(),
     organizationNode(),
@@ -157,7 +197,7 @@ export function talksGraph(talks: Talk[]) {
       ...(t.location === "Online"
         ? {
             eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-            location: { "@type": "VirtualLocation", name: "Online" },
+            location: { "@type": "VirtualLocation", name: "Online", url: `${url}#${t.id}` },
           }
         : t.location
           ? { location: { "@type": "Place", name: t.location } }

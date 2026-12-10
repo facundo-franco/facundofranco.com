@@ -14,10 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   });
 
+  // The portraits, listed with the pages that show them, for image search.
+  const img = (path: string) => [`${SITE.url}${path}`];
+
   const routes: MetadataRoute.Sitemap = [
-    route("/", "monthly", 1),
+    { ...route("/", "monthly", 1), images: img(SITE.ogImage) },
     route("/building-scouthalo", "monthly", 0.8),
-    route("/about", "monthly", 0.8),
+    { ...route("/about", "monthly", 0.8), images: img("/images/facundo-franco-about.jpg") },
     route("/now", "monthly", 0.8),
     route("/talks", "monthly", 0.6),
     route("/privacy", "yearly", 0.3),

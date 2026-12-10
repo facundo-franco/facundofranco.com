@@ -10,11 +10,13 @@ import { storyGraph } from "@/lib/schema";
 import { PAGE_UPDATED, SCOUTHALO_URL } from "@/lib/site";
 
 const TITLE = "Building ScoutHalo — From a note to a product";
+// The <title> carries the author's name, so the page also answers name searches.
+const PAGE_TITLE = "Building ScoutHalo, by Facundo Franco";
 const DESCRIPTION =
   "How a note in Facundo Franco's phone became ScoutHalo: AI search for real-world places, built by directing AI coding agents. Live, and still early.";
 
 export const metadata: Metadata = pageMetadata({
-  title: TITLE,
+  title: PAGE_TITLE,
   description: DESCRIPTION,
   path: "/building-scouthalo",
   ogType: "article",

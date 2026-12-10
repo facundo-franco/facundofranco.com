@@ -86,7 +86,7 @@ export default function Footer() {
                     href={href}
                     aria-label={label}
                     className={isEmail ? "footer-social-email" : undefined}
-                    {...(isEmail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                    {...(isEmail ? {} : { target: "_blank", rel: "me noopener noreferrer" })}
                   >
                     <Icon size={18} stroke={1.5} aria-hidden />
                     <span className="footer-social-label">{label}</span>

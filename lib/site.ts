@@ -5,11 +5,12 @@ export const SITE = {
   name: "Facundo Franco",
   title: "Facundo Franco — Founder & CEO of ScoutHalo",
   description:
-    "Facundo Franco is the founder and CEO of ScoutHalo, AI search for real-world places. The story so far, what's built, and what comes next.",
+    "Facundo Franco is a founder from Uruguay and the CEO of ScoutHalo, AI search for real-world places. The story so far, what's built, and what comes next.",
   ogImage: "/images/facundo-franco-founder-scouthalo.png",
   // 800px copy of the portrait for structured data and small avatars (the
   // original PNG is ~2 MB and is only ever served through next/image).
   personImage: "/images/facundo-franco-800.jpg",
+  personImageSize: 800,
 } as const;
 
 // Founder role, used verbatim wherever the site names it.
@@ -74,8 +75,8 @@ export const NOW_UPDATED = "December 2026";
 export const PAGE_UPDATED = {
   "/": "2026-12-10",
   "/about": "2026-12-10",
-  "/building-scouthalo": "2026-11-16",
+  "/building-scouthalo": "2026-12-10",
   "/now": "2026-12-10",
   "/talks": "2026-11-16",
-  "/privacy": "2026-10-24",
+  "/privacy": "2026-12-10",
 } as const;
