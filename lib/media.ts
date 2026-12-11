@@ -81,7 +81,8 @@ export const APPEARANCES: Appearance[] = [
 export const TOPICS = [
   {
     title: "Building with AI coding agents",
-    text: "How a self-taught builder with no engineering degree took ScoutHalo from concept to a functioning product in about five months, coordinating up to five parallel AI coding agents, occasionally seven.",
+    text: "How a self-taught builder, trained through Udemy and about 20 hands-on projects, took ScoutHalo from concept to a functioning product in about five months, coordinating up to five parallel AI coding agents, occasionally seven.",
+    link: { href: "/engineering", label: "How ScoutHalo is built" },
   },
   {
     title: "AI search for the physical world",

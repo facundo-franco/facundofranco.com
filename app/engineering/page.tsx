@@ -64,8 +64,9 @@ const PATH: {
   when: string;
   title: string;
   text: string;
-  start: number;
-  end: number;
+  /** Omitted when the period's dates aren't confirmed: the row then shows no bar. */
+  start?: number;
+  end?: number;
   tone: "infra" | "muted" | "sella" | "halo";
   approx?: boolean;
   ongoing?: boolean;
@@ -81,11 +82,9 @@ const PATH: {
     approx: true,
   },
   {
-    when: "From 2024 · about 1.5 years",
+    when: "About 1.5 years",
     title: "Commercial Experience",
     text: "Professional experience in digital commerce, customer behavior and business operations.",
-    start: 0.25,
-    end: 0.625,
     tone: "muted",
     approx: true,
     link: { href: "/about#operating", label: "Operating on Mercado Libre" },
@@ -111,7 +110,7 @@ const PATH: {
   {
     when: "Apr–Sep 2026",
     title: "ScoutHalo",
-    text: "Approximately five months of focused development toward a functioning AI-powered platform.",
+    text: "Focused development toward the first functioning version, which keeps evolving.",
     start: 0.8125,
     end: 0.9375,
     tone: "halo",
@@ -176,8 +175,8 @@ const GEOSPATIAL: { name: string; status?: Status }[] = [
   { name: "Interactive 2D mapping" },
   { name: "Geographic search interpretation" },
   { name: "Verified map coordinates" },
-  { name: "Landmark-oriented viewpoint exploration" },
-  { name: "3D building visualization", status: "experimental" },
+  { name: "Landmark-oriented viewpoint exploration", status: "flagged" },
+  { name: "3D building visualization", status: "flagged" },
   { name: "Photorealistic 3D environment", status: "prototype" },
 ];
 
@@ -448,7 +447,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="02 · Progression"
-            title="How the capabilities built up."
+            title="From technical foundations to product execution."
             titleId="progression-title"
             intro="Not a straight line: several periods overlap."
           />
@@ -475,7 +474,7 @@ export default function EngineeringPage() {
                       {p.link ? (
                         <>
                           {" "}
-                          <Link href={p.link.href} className="eng-path-link">
+                          <Link href={p.link.href}>
                             {p.link.label} →
                           </Link>
                         </>
@@ -483,10 +482,12 @@ export default function EngineeringPage() {
                     </p>
                   </div>
                   <div className="eng-path-track" aria-hidden="true">
-                    <span
-                      className={`eng-path-bar${p.approx ? " is-approx" : ""}`}
-                      style={{ "--s": p.start, "--e": p.end } as CSSProperties}
-                    />
+                    {p.start !== undefined && p.end !== undefined ? (
+                      <span
+                        className={`eng-path-bar${p.approx ? " is-approx" : ""}`}
+                        style={{ "--s": p.start, "--e": p.end } as CSSProperties}
+                      />
+                    ) : null}
                     {p.ongoing ? (
                       <span
                         className="eng-path-ongoing"
@@ -498,7 +499,7 @@ export default function EngineeringPage() {
               ))}
             </ol>
             <p className="eng-caption eng-path-caption">
-              Approximate periods. ScoutHalo keeps evolving after its first functioning version.
+              Approximate periods.
             </p>
           </Reveal>
         </div>

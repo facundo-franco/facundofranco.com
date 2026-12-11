@@ -3397,7 +3397,8 @@ button {
 
 .eng-prose a:not([class]),
 .eng-path-text a,
-.eng-scouthalo-stage a {
+.eng-scouthalo-stage a,
+.role-focus a {
   color: var(--cyan);
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
@@ -3408,7 +3409,8 @@ button {
 
 .eng-prose a:not([class]):hover,
 .eng-path-text a:hover,
-.eng-scouthalo-stage a:hover {
+.eng-scouthalo-stage a:hover,
+.role-focus a:hover {
   color: var(--text);
   text-decoration-color: currentColor;
 }

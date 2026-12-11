@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  IconBrandGithub,
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandX,
@@ -7,7 +8,7 @@ import {
   IconMail,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
-import { EMAIL, NAV, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SOCIALS } from "@/lib/site";
+import { EMAIL, GITHUB_URL, NAV, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SOCIALS } from "@/lib/site";
 
 type IconProps = { size?: number; stroke?: number; "aria-hidden"?: boolean };
 
@@ -26,6 +27,7 @@ const hrefOf = (label: string) => SOCIALS.find((c) => c.label === label)?.href ?
 const FOOTER_SOCIALS: { label: string; href: string; Icon: ComponentType<IconProps> }[] = [
   { label: "X", href: hrefOf("X"), Icon: IconBrandX },
   { label: "LinkedIn", href: hrefOf("LinkedIn"), Icon: IconBrandLinkedin },
+  { label: "GitHub", href: GITHUB_URL, Icon: IconBrandGithub },
   { label: "Instagram", href: hrefOf("Instagram"), Icon: IconBrandInstagram },
   { label: "YouTube", href: hrefOf("YouTube"), Icon: IconBrandYoutube },
   { label: "Email", href: `mailto:${EMAIL}`, Icon: IconMail },

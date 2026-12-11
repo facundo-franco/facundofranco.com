@@ -49,7 +49,17 @@ export default function MediaPage() {
             {TOPICS.map((t) => (
               <li key={t.title}>
                 <p className="role-title">{t.title}</p>
-                <p className="role-focus">{t.text}</p>
+                <p className="role-focus">
+                  {t.text}
+                  {"link" in t ? (
+                    <>
+                      {" "}
+                      <Link href={t.link.href}>
+                        {t.link.label} →
+                      </Link>
+                    </>
+                  ) : null}
+                </p>
               </li>
             ))}
           </ul>

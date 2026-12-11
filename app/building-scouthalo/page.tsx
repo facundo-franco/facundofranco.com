@@ -142,9 +142,9 @@ export default function StoryPage() {
           <>
             <p>The idea eventually became something I wanted to test.</p>
             <p>
-              I&apos;m not a professionally trained software engineer. What I had was
-              self-taught: Udemy courses and about 20 hands-on projects around 2023–2024. AI gave
-              me a way to build something far bigger with it.
+              I learned software development on my own: Udemy courses and about 20 hands-on
+              projects around 2023–2024, from full-stack apps to interactive maps. AI gave me a way
+              to build something far bigger on that foundation.
               The first version was called ScoutNYC. The plan was simple: start with one city,
               build a useful collection of shoot locations, then expand to Los Angeles, Miami, and
               beyond.

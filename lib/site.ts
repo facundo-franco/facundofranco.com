@@ -80,6 +80,10 @@ export const SOCIALS = [
   { label: "YouTube", href: "https://www.youtube.com/@facundofrancon" },
 ] as const;
 
+// GitHub profile, linked from the footer's Connect icons only (not in sameAs,
+// which scouthalo.com mirrors).
+export const GITHUB_URL = "https://github.com/Facundo-Franco";
+
 export const SAME_AS: string[] = SOCIALS.map((s) => s.href);
 
 // X handle, credited on shared links (twitter:creator).
