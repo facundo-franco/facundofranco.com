@@ -60,6 +60,7 @@ export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 export const NAV = [
   { label: "About", href: "/about", kind: "page" },
   { label: "ScoutHalo", href: "/building-scouthalo", kind: "page" },
+  { label: "Engineering & Product", href: "/engineering", kind: "page" },
   { label: "Now", href: "/now", kind: "page" },
   { label: "Contact", href: "/#contact", kind: "connect" },
 ] as const;
@@ -95,6 +96,7 @@ export const PAGE_UPDATED = {
   "/": "2026-12-10",
   "/about": "2026-12-10",
   "/building-scouthalo": "2026-12-10",
+  "/engineering": "2026-12-11",
   "/now": "2026-12-10",
   "/media": "2026-12-10",
   "/privacy": "2026-12-10",

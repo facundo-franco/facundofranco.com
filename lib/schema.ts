@@ -254,3 +254,26 @@ export function mediaGraph(items: Appearance[]) {
     personNode(),
   ]);
 }
+
+// /engineering: a WebPage about the Person's technical background and the
+// systems behind ScoutHalo.
+export function engineeringGraph({ name, description }: { name: string; description: string }) {
+  const url = `${SITE.url}/engineering`;
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": IDS.website },
+      about: personRef(),
+      mentions: { "@id": IDS.scouthalo },
+      author: personRef(),
+      dateModified: PAGE_UPDATED["/engineering"],
+    },
+    personNode(),
+    organizationNode(),
+  ]);
+}

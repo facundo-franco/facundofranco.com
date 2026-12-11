@@ -10,6 +10,7 @@ const PAGES = [
   ["Home", "/", "Who Facundo Franco is, what he is building, and how to get in touch."],
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
+  ["Engineering & Product", "/engineering", "His technical background, AI-native engineering approach, and the systems, engineering figures and internal evaluations behind ScoutHalo, plus Sella, an earlier AI sales assistant prototype."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
   ["Media", "/media", "Talks, interviews, and press, and the topics he speaks about."],
   ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],

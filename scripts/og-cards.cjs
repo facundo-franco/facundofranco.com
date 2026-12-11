@@ -23,6 +23,8 @@ const CARDS = [
   { file: 'building-scouthalo', eyebrow: 'Building ScoutHalo', title: 'From a note<br>to a product.', size: 96,
     sub: 'How an idea in my Notes became ScoutNYC, and then ScoutHalo.',
     photo: { src: '/images/scouthalo-build-room-uruguay-2026.jpg', w: 255, h: 340, pos: 'center' } },
+  { file: 'engineering', eyebrow: 'Engineering &amp; Product', title: 'AI-native<br>engineering.', size: 112,
+    sub: 'The technical background and the systems behind ScoutHalo.' },
   { file: 'now', eyebrow: 'Now', title: 'Now.', size: 136,
     sub: 'Preparing to raise, building a founding team, and finding ScoutHalo’s first customers.',
     photo: { src: '/images/scouthalo-home-mobile-october-2026.webp', w: 240, h: 345, pos: 'center top' } },

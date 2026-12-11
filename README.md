@@ -101,12 +101,15 @@ Unfinished drafts are also gitignored so they never reach the public repo.
 - Structured data via reusable helpers (`lib/schema.ts`): `WebSite`, one
   canonical `#facundo-franco` Person (the same @id scouthalo.com references)
   and the ScoutHalo `#organization` on the home page, a `ProfilePage` on
-  `/about`, and an `Article` on `/building-scouthalo`. Sitemap dates come from
+  `/about`, an `Article` on `/building-scouthalo`, and a `WebPage` on
+  `/engineering`. Every figure on `/engineering` is founder-supplied (an internal
+  repository audit, plus founder-reported timeline and agent count); change them
+  only at the source, never round up. Sitemap dates come from
   `PAGE_UPDATED` in `lib/site.ts`; bump a page's date when its content changes.
   `sameAs` lists only the profiles the site links to (`SOCIALS` in `lib/site.ts`).
 - `sitemap.xml` and `robots.txt` are generated (`app/sitemap.ts`, `app/robots.ts`).
 - The home page (hero, 01 What I'm building, 02 The journey, 03 Now,
-  04 Get in touch) plus `/about`, `/building-scouthalo`, `/now`,
+  04 Get in touch) plus `/about`, `/building-scouthalo`, `/engineering`, `/now`,
   `/media`, `/privacy` and any published article pages. Old URLs redirect in
   `next.config.mjs` (`/story → /building-scouthalo`, `/talks`, `/exposure → /media`,
   `/about.html → /about`; `/writing`, `/articles → /`).

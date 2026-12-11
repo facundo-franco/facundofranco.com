@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [
     { ...route("/", "monthly", 1), images: img(SITE.ogImage) },
     route("/building-scouthalo", "monthly", 0.8),
+    route("/engineering", "monthly", 0.8),
     { ...route("/about", "monthly", 0.8), images: img("/images/facundo-franco-about.jpg") },
     route("/now", "monthly", 0.8),
     route("/media", "monthly", 0.7),
