@@ -29,7 +29,7 @@ const CARDS = [
     sub: 'Preparing to raise, building a founding team, and finding ScoutHalo’s first customers.',
     photo: { src: '/images/scouthalo-home-mobile-october-2026.webp', w: 240, h: 345, pos: 'center top' } },
   { file: 'privacy', eyebrow: 'Legal', title: 'Privacy.', size: 136,
-    sub: 'No accounts, forms, or cookies —<br>just privacy-friendly analytics and email.' },
+    sub: 'No accounts, forms, or cookies.<br>Just privacy-friendly analytics and email.' },
   { file: 'media', eyebrow: 'Media &amp; appearances', title: 'Media.', size: 136,
     sub: 'Talks, interviews, and press with Facundo Franco, founder of ScoutHalo.' },
 ];

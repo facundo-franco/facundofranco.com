@@ -2,7 +2,7 @@
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
 import { APPEARANCES } from "@/lib/media";
-import { BIO, EMAIL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
+import { BIO, EMAIL, GITHUB_URL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -10,7 +10,7 @@ const PAGES = [
   ["Home", "/", "Who Facundo Franco is, what he is building, and how to get in touch."],
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
-  ["Engineering & Product", "/engineering", "His self-taught technical background, Sella (his first AI product, a 2026 prototype), and the systems, engineering figures, internal evaluations and AI-native workflow behind ScoutHalo."],
+  ["Engineering & Product", "/engineering", "His self-taught technical background, Sella (his first AI product, a prototype built between March and June 2026), and the systems, engineering figures, internal evaluations and AI-native workflow behind ScoutHalo."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
   ["Media", "/media", "Talks, interviews, and press, and the topics he speaks about."],
   ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],
@@ -42,6 +42,7 @@ ${PAGES.map(([name, path, text]) => `- [${name}](${SITE.url}${path}): ${text}`).
 ## Profiles
 
 ${SOCIALS.map((s) => `- [${s.label}](${s.href})`).join("\n")}
+- [GitHub](${GITHUB_URL})
 - [ScoutHalo](${SCOUTHALO_URL}/)
 - [ScoutHalo on LinkedIn](${SCOUTHALO_LINKEDIN})
 - [ScoutHalo on X](https://x.com/scouthalo_ai)

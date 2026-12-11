@@ -25,13 +25,16 @@ const CAPABILITIES = [
   },
 ] as const;
 
-const USE_CASES = [
-  "Going out",
-  "Travel",
-  "Work & study",
-  "Experiences",
-  "Venues",
-  "Creators & production",
+// Engineering & Product preview: evidence of independent execution, each
+// figure as stated on /engineering (internal repository audit and evaluation).
+const ENGINEERING_EVIDENCE = [
+  { value: "~5 months", label: "Focused development, April–September 2026", tone: "halo" },
+  { value: "580", label: "Unit test files", tone: "quality" },
+  {
+    value: "37/37",
+    label: "Correct landmark visibility confirmations in an internal benchmark",
+    tone: "quality",
+  },
 ] as const;
 
 // The product, presented editorially: the London product preview video beside
@@ -105,24 +108,38 @@ export default function ShowcaseSection() {
               </div>
             </dl>
 
-            <div className="showcase-uses">
-              <p className="showcase-uses-label">One search for</p>
-              <ul className="showcase-chips">
-                {USE_CASES.map((u) => (
-                  <li key={u}>{u}</li>
+            <aside className="showcase-eng" aria-labelledby="showcase-eng-title">
+              <p className="showcase-eng-label">Engineering &amp; Product</p>
+              <h3 className="showcase-eng-title" id="showcase-eng-title">
+                From concept to a functioning platform.
+              </h3>
+              <p className="showcase-eng-text">
+                Built independently through an AI-native development approach.
+              </p>
+              <dl className="showcase-eng-metrics">
+                {ENGINEERING_EVIDENCE.map((m) => (
+                  <div key={m.value} className={`is-${m.tone}`}>
+                    <dt>{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
                 ))}
-              </ul>
-              <div className="cta-row">
-                <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                  Visit scouthalo.com ↗
-                </a>
-                <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
-                  How it started →
-                </Link>
-                <Link href="/engineering" className="cta-link cta-link-quiet">
-                  How it&apos;s built →
-                </Link>
-              </div>
+              </dl>
+              <p className="showcase-eng-note">
+                The benchmark is an internal evaluation across four cities, not a general accuracy
+                rate.
+              </p>
+              <Link href="/engineering" className="cta-link showcase-eng-cta">
+                Explore Engineering &amp; Product →
+              </Link>
+            </aside>
+
+            <div className="cta-row">
+              <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
+                Visit scouthalo.com ↗
+              </a>
+              <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
+                How it started →
+              </Link>
             </div>
           </div>
         </div>

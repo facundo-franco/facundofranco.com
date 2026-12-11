@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy — Facundo Franco",
+  title: "Privacy | Facundo Franco",
   description:
-    "How facundofranco.com handles data: no accounts, forms, or cookies — just privacy-friendly analytics and email.",
+    "How facundofranco.com handles data: no accounts, forms, or cookies, just privacy-friendly analytics and email.",
   path: "/privacy",
 });
 
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
 
         <Section id="changes" index="08" title="Changes to this policy">
           <p>
-            If the way this site handles data changes — for example, if I add a newsletter —
+            If the way this site handles data changes (for example, if I add a newsletter),
             I&apos;ll update this page and the date at the top.
           </p>
         </Section>

@@ -6,7 +6,7 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: "%s — Facundo Franco",
+    template: "%s | Facundo Franco",
   },
   description: SITE.description,
   applicationName: "Facundo Franco",

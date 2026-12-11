@@ -1,7 +1,7 @@
 import { ogImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { getArticleBySlug, getStaticSlugs } from "@/lib/writing";
 
-export const alt = "Facundo Franco — Writing";
+export const alt = "Facundo Franco · Writing";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

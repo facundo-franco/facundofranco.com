@@ -1,6 +1,6 @@
 // The founder timeline on the homepage, oldest first. Dates are only those on
 // record: the original note, the ScoutHalo repository history (ScoutNYC v1
-// built 30 Mar 2026; rebranded ScoutHalo 28 May 2026 — development dates, not
+// built 30 Mar 2026; rebranded ScoutHalo 28 May 2026; development dates, not
 // public launches), the build-room photo, the Delaware certificate of
 // incorporation (9 Sep 2026). Anything undated uses neutral chronology
 // ("Before", "Today", "Next"). The DataCamp webinar is told on /media, /about and
@@ -57,18 +57,10 @@ export const JOURNEY: Milestone[] = [
     },
   },
   {
-    id: "scouthalo",
-    when: "May 2026",
-    title: "ScoutHalo",
-    text: "A new name, and a better approach: let AI find and evaluate places instead of adding them by hand.",
-    href: "/building-scouthalo#all-in",
-    image: { src: "/images/scouthalo-mark.webp", alt: "The ScoutHalo mark.", contain: true },
-  },
-  {
     id: "all-in",
     when: "Apr–Sep 2026",
-    title: "Focused build",
-    text: "About five months of focused development, mostly from one small room in Uruguay. The first functioning version by Aug–Sep.",
+    title: "ScoutHalo",
+    text: "Renamed in May, and rebuilt so AI finds and evaluates places. About five months of focused development; the first functioning version by Aug–Sep.",
     href: "/building-scouthalo#all-in",
     image: {
       src: "/images/scouthalo-build-room-uruguay-2026.jpg",

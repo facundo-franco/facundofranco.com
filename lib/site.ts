@@ -3,7 +3,7 @@
 export const SITE = {
   url: "https://facundofranco.com",
   name: "Facundo Franco",
-  title: "Facundo Franco — Founder & CEO of ScoutHalo",
+  title: "Facundo Franco | Founder & CEO of ScoutHalo",
   description:
     "Facundo Franco is a founder from Uruguay and the CEO of ScoutHalo, AI search for real-world places. The story so far, what's built, and what comes next.",
   ogImage: "/images/facundo-franco-founder-scouthalo.png",
@@ -25,7 +25,7 @@ export const SCOUTHALO_WHAT = "AI search for real-world places";
 // The press bio, in the third person, on /about#press and in /llms.txt. Only
 // facts the site already tells; update it when they change.
 export const BIO_LINE = `Facundo Franco is the founder and CEO of ScoutHalo, ${SCOUTHALO_WHAT}.`;
-export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he taught himself software development through Udemy courses and about 20 hands-on projects around 2023–2024, and spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo. In 2026 he built Sella, his first AI product, and then ScoutHalo, developed over about five months of focused work, from April to September 2026, by directing AI coding agents. ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
+export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he taught himself software development through Udemy courses and about 20 hands-on projects around 2023–2024, and spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo. From March to June 2026 he built Sella, his first AI product, a sales assistant for e-commerce, while starting ScoutHalo, which he developed over about five months of focused work, from April to September 2026, by directing AI coding agents. ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
 
 // The Person @id matches the founder reference published by scouthalo.com.
 // The Organization @id is the one scouthalo.com itself publishes; it is an
@@ -59,7 +59,7 @@ export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 // story, not the header.
 export const NAV = [
   { label: "About", href: "/about", kind: "page" },
-  { label: "ScoutHalo", href: "/building-scouthalo", kind: "page" },
+  { label: "Building ScoutHalo", href: "/building-scouthalo", kind: "page" },
   { label: "Engineering & Product", href: "/engineering", kind: "page" },
   { label: "Now", href: "/now", kind: "page" },
   { label: "Contact", href: "/#contact", kind: "connect" },
@@ -97,11 +97,11 @@ export const NOW_UPDATED = "December 2026";
 // Last meaningful content change per page (ISO dates). Feeds sitemap.xml and
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
-  "/": "2026-12-10",
-  "/about": "2026-12-10",
-  "/building-scouthalo": "2026-12-10",
+  "/": "2026-12-11",
+  "/about": "2026-12-11",
+  "/building-scouthalo": "2026-12-11",
   "/engineering": "2026-12-11",
-  "/now": "2026-12-10",
-  "/media": "2026-12-10",
-  "/privacy": "2026-12-10",
+  "/now": "2026-12-11",
+  "/media": "2026-12-11",
+  "/privacy": "2026-12-11",
 } as const;

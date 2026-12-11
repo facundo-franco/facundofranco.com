@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { storyGraph } from "@/lib/schema";
 import { PAGE_UPDATED, SCOUTHALO_URL } from "@/lib/site";
 
-const TITLE = "Building ScoutHalo — From a note to a product";
+const TITLE = "Building ScoutHalo: from a note to a product";
 // The <title> carries the author's name, so the page also answers name searches.
-const PAGE_TITLE = "Building ScoutHalo, by Facundo Franco";
+const PAGE_TITLE = "Building ScoutHalo | Facundo Franco";
 const DESCRIPTION =
   "How a note in Facundo Franco's phone became ScoutHalo: AI search for real-world places, built by directing AI coding agents. Live, and still early.";
 
@@ -62,8 +62,7 @@ const SCOUTNYC_SLIDES: CarouselSlide[] = [
 const CHRONOLOGY = [
   { when: "Oct 2025", what: "The note", href: "#the-idea" },
   { when: "Mar 2026", what: "ScoutNYC built", href: "#the-first-version" },
-  { when: "May 2026", what: "Rebranded ScoutHalo", href: "#all-in" },
-  { when: "Apr–Sep 2026", what: "Focused build", href: "#all-in" },
+  { when: "Apr–Sep 2026", what: "ScoutHalo, focused build", href: "#all-in" },
   { when: "Sep 2026", what: "ScoutHalo, Inc.", href: "#incorporated" },
   { when: "Today", what: "Live, and early", href: "#today" },
   { when: "Next", what: "Where it's going", href: "#where-its-going" },
@@ -116,12 +115,12 @@ export default function StoryPage() {
           width: 924,
           height: 2000,
           alt: "Screenshot of the original iPhone note, dated 9 October 2025, reading: “App para encontrar lugares especificos para cada creador de contenido.”",
-          caption: "Original note — 9 October 2025",
+          caption: "Original note, 9 October 2025",
           priority: true,
         }}
       >
         <p>
-          That summer — Uruguay&apos;s summer of 2025–26 — I was working at a friend&apos;s pub.
+          That summer, Uruguay&apos;s summer of 2025–26, I was working at a friend&apos;s pub.
           When the season ended, I wasn&apos;t entirely sure what I was going to do next.
         </p>
         <p>
@@ -154,14 +153,14 @@ export default function StoryPage() {
         aside={
           <StoryCarousel
             label="Screenshots of the original ScoutNYC website"
-            caption="ScoutNYC — built March 2026"
+            caption="ScoutNYC, built March 2026"
             slides={SCOUTNYC_SLIDES}
           />
         }
       >
         <p>
           I built the first website and started adding locations manually. Each one needed the
-          information I thought a creator would need to actually use it — where to shoot, how to
+          information I thought a creator would need to actually use it: where to shoot, how to
           frame it, when to go, and what could go wrong.
         </p>
         <p>It worked well enough to prove the concept to myself.</p>
@@ -200,7 +199,7 @@ export default function StoryPage() {
           width: 1500,
           height: 2000,
           alt: "The small room where ScoutHalo was built: a desk with a computer and chair beside a bed, under a window.",
-          caption: "Where I built ScoutHalo — Uruguay, Jun–Aug 2026.",
+          caption: "Where I built ScoutHalo: Uruguay, Jun–Aug 2026.",
         }}
       >
         <p>
@@ -209,15 +208,15 @@ export default function StoryPage() {
           go all in.
         </p>
         <p>
-          I spent most of that winter in Uruguay in one small room, with a bed next to my desk and
-          a computer. For about three months, most days started when I woke up and ended when I
-          went to sleep.
-        </p>
-        <p>
           From April to September 2026 I worked on it with full focus: about five months that
           took ScoutHalo from experiments to its first functioning version, around August and
-          September. Along the way I also built Sella, my first AI product, a sales assistant
-          for e-commerce that I put in front of potential customers myself.
+          September. In its early months I was also working on Sella, my first AI product, a sales
+          assistant for e-commerce that I put in front of potential customers myself.
+        </p>
+        <p>
+          The most intensive stretch of those five months was the winter, from June to August.
+          I spent it in one small room in Uruguay, with a bed next to my desk and a computer. For
+          about three months, most days started when I woke up and ended when I went to sleep.
         </p>
         <p>
           Most of ScoutHalo&apos;s code was written by AI. I built it by directing Claude Code,
@@ -259,7 +258,7 @@ export default function StoryPage() {
           width: 900,
           height: 1067,
           alt: "The State of Delaware's certification of the certificate of incorporation of ScoutHalo, Inc., filed on September 9, 2026. Administrative identifiers are hidden.",
-          caption: "Delaware certificate — 9 September 2026 · identifiers hidden",
+          caption: "Delaware certificate, 9 September 2026 · identifiers hidden",
         }}
       >
         <p>
@@ -293,13 +292,13 @@ export default function StoryPage() {
           width: 924,
           height: 1327,
           alt: "ScoutHalo's homepage on a phone: “AI search for places and things to do. Describe what you need. Find the right place.” above a search box with the example “Rooftop bar with sunset views for drinks with friends in Lisbon.”",
-          caption: "ScoutHalo — scouthalo.com, October 2026.",
+          caption: "scouthalo.com, October 2026.",
         }}
       >
         <p>
           You describe what you need in a sentence, or start from a photo. ScoutHalo finds real
           places, explains why each one fits and what to confirm before you go, and helps you
-          save, compare, and decide — whether it&apos;s a dinner, a trip, a place to work, a
+          save, compare, and decide, whether it&apos;s a dinner, a trip, a place to work, a
           venue, or an experience.
         </p>
         <p>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
@@ -45,10 +44,10 @@ const INDEX = [
 // The strongest evidence, shown in the hero.
 const PROOF = [
   { value: "~5 months", label: "Focused development, Apr–Sep 2026", href: "#metrics" },
-  { value: "1", label: "Independent founder", href: "#metrics" },
+  { value: "1", label: "Independent founder" },
   { value: "580", label: "Unit test files", href: "#metrics" },
   { value: "37/37", label: "Correct confirmed landmark views, internal benchmark", href: "#evidence" },
-] as const;
+] as const satisfies readonly { value: string; label: string; href?: string }[];
 
 // Areas of technical study, grouped by layer of the stack.
 const STUDY = [
@@ -74,7 +73,7 @@ const PATH: {
 }[] = [
   {
     when: "2023–2024",
-    title: "Technical Foundation",
+    title: "Technical foundation",
     text: "Self-directed software development training and approximately 20 hands-on projects.",
     start: 0,
     end: 0.5,
@@ -83,7 +82,7 @@ const PATH: {
   },
   {
     when: "About 1.5 years",
-    title: "Commercial Experience",
+    title: "Commercial experience",
     text: "Professional experience in digital commerce, customer behavior and business operations.",
     tone: "muted",
     approx: true,
@@ -91,7 +90,7 @@ const PATH: {
   },
   {
     when: "Early 2026",
-    title: "AI Exploration",
+    title: "AI exploration",
     text: "Discovering the potential of AI-native software development and experimenting with new development workflows.",
     start: 0.75,
     end: 0.8125,
@@ -99,11 +98,12 @@ const PATH: {
     approx: true,
   },
   {
-    when: "2026",
+    when: "Mar–Jun 2026",
     title: "Sella",
-    text: "First hands-on AI product initiative, combining market research, development, interactive demonstrations and direct customer outreach.",
-    start: 0.85,
-    end: 0.866,
+    text: "My introduction to independent AI product development: market research, a working demonstration and direct customer outreach.",
+    start: 0.7917,
+    end: 0.875,
+    approx: true,
     tone: "sella",
     link: { href: "#sella", label: "About Sella" },
   },
@@ -133,7 +133,9 @@ const SELLA_CAPABILITIES = [
   "Simulated checkout handover",
 ] as const;
 
-const SELLA_STACK = ["JavaScript", "Node.js", "Express", "Anthropic Claude"] as const;
+// From the Sella-AI and sella-agent repositories: an OpenAI model in the
+// March–April version, Anthropic Claude in the June backend.
+const SELLA_STACK = ["JavaScript", "Node.js", "Express", "OpenAI API", "Anthropic Claude"] as const;
 
 const SELLA_FLOW = [
   { step: "Understand", text: "What the customer needs" },
@@ -356,7 +358,7 @@ export default function EngineeringPage() {
               <div key={p.label}>
                 <dt>{p.label}</dt>
                 <dd>
-                  <a href={p.href}>{p.value}</a>
+                  {"href" in p ? <a href={p.href}>{p.value}</a> : <span>{p.value}</span>}
                 </dd>
               </div>
             ))}
@@ -382,7 +384,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="01 · Foundation"
-            title="The Technical Foundation"
+            title="The technical foundation."
             titleId="foundation-title"
           />
 
@@ -510,7 +512,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="03 · First AI product"
-            title="Sella: My First AI Product"
+            title="Sella, my first AI product."
             titleId="sella-title"
           />
 
@@ -520,7 +522,7 @@ export default function EngineeringPage() {
                 <div className="eng-sella-id">
                   <p className="eng-sella-name">Sella</p>
                   <p className="eng-sella-status">
-                    <span className="eng-sella-badge">2026 · Functioning demonstration</span>
+                    <span className="eng-sella-badge">Mar–Jun 2026 · Functioning demonstration</span>
                   </p>
                 </div>
                 <p className="eng-sella-headline">AI designed to sell, not just respond.</p>
@@ -538,9 +540,10 @@ export default function EngineeringPage() {
                     personalized Loom videos explaining the problem and the solution.
                   </p>
                   <p className="eng-sella-emphasis">
-                    It was the first time I spotted a market opportunity, built an AI product
-                    alone and put it in front of customers, and it gave me the confidence to
-                    commit to ScoutHalo.
+                    Sella was my introduction to building an AI product on my own: finding a market
+                    opportunity, building the product and putting it in front of customers. Its
+                    development overlapped with ScoutHalo&apos;s early months, and what I learned
+                    shaped my commitment to ScoutHalo.
                   </p>
                 </div>
               </div>
@@ -585,10 +588,11 @@ export default function EngineeringPage() {
                   <span className="eng-sella-metric-value">
                     3<span className="eng-unit">days</span>
                   </span>
-                  <span className="eng-sella-metric-label">Backend development</span>
+                  <span className="eng-sella-metric-label">Claude backend, June 2026</span>
                 </p>
                 <p className="eng-caption">
-                  Commits dated 9–11 June 2026, overlapping ScoutHalo&apos;s focused build.
+                  Initial experiments from late March 2026 and a landing-page update in May, then
+                  the Claude-based backend over three days, 9–11 June.
                 </p>
                 <dl className="eng-sella-limits">
                   <div>
@@ -618,59 +622,37 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="04 · ScoutHalo"
-            title="Building ScoutHalo"
+            title="Building ScoutHalo."
             titleId="scouthalo-title"
-            intro="Approximately five months of focused development, April–September 2026."
           />
 
-          <div className="eng-scouthalo-body">
-            <Reveal className="eng-prose">
-              <p className="eng-lead">
-                I independently built ScoutHalo, AI search for real-world places, leading its
-                product strategy, creative direction, design and development through an AI-native
-                engineering workflow.
-              </p>
-              <p>
-                Underneath, it is a location intelligence platform: custom search intelligence,
-                real-world evidence, visual analysis, mapping, personalization and planning tools.
-                After earlier ideas and experiments, the first functioning version came together
-                around August–September 2026, and it keeps evolving.
-              </p>
-              <p className="eng-scouthalo-stage">
-                <span className="eng-cap-label">Stage</span>
-                <span>
-                  Live and early.{" "}
-                  <Link href="/now">Status and priorities on Now</Link>.
-                </span>
-              </p>
-              <div className="cta-row">
-                <a
-                  href={SCOUTHALO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button-halo"
-                >
-                  Visit scouthalo.com ↗
-                </a>
-                <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
-                  The founder story →
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal as="figure" className="eng-product-figure" delay={120}>
-              <div className="eng-product-frame">
-                <Image
-                  src="/images/scouthalo-home-mobile-october-2026.webp"
-                  width={924}
-                  height={1327}
-                  sizes="(max-width: 720px) 80vw, 320px"
-                  alt="ScoutHalo's homepage on a phone: “AI search for places and things to do. Describe what you need. Find the right place.” above a search box with the example “Rooftop bar with sunset views for drinks with friends in Lisbon.”"
-                />
-              </div>
-              <figcaption className="chapter-caption">scouthalo.com, October 2026</figcaption>
-            </Reveal>
-          </div>
+          <Reveal className="eng-prose eng-scouthalo-summary">
+            <p className="eng-lead">
+              ScoutHalo is AI search for real-world places. I built it independently over about
+              five months of focused development, April–September 2026, leading its product
+              strategy, design and development.
+            </p>
+            <p>
+              Underneath, it is a location intelligence platform, and the systems below are what
+              make it work. The first functioning version came together around August–September
+              2026, and it keeps evolving.
+            </p>
+            <p className="eng-scouthalo-stage">
+              <span className="eng-cap-label">Stage</span>
+              <span>
+                Live and early.{" "}
+                <Link href="/now">Status and priorities on Now</Link>.
+              </span>
+            </p>
+            <div className="cta-row">
+              <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
+                Visit scouthalo.com ↗
+              </a>
+              <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
+                The founder story →
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -760,7 +742,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="06 · Systems"
-            title="The Systems Behind ScoutHalo"
+            title="The systems behind ScoutHalo."
             titleId="systems-title"
             intro="Beyond the interface, ScoutHalo combines custom-built intelligence, geospatial systems and full-stack infrastructure to make the physical world more searchable and understandable."
           />
@@ -769,7 +751,7 @@ export default function EngineeringPage() {
             {/* 01 Search & ranking */}
             <Reveal as="article" className="eng-system eng-system-pipeline">
               <div>
-                <SystemHead index="01" title="Search & Ranking" />
+                <SystemHead index="01" title="Search and ranking" />
                 <p className="eng-system-text">
                   A custom multi-source search architecture combining deterministic ranking,
                   AI-powered analysis, structured evidence and real-world data.
@@ -794,7 +776,7 @@ export default function EngineeringPage() {
             {/* 02 Landmark visibility: featured */}
             <Reveal as="article" className="eng-system eng-system-featured">
               <div className="eng-landmark-copy">
-                <SystemHead index="02" title="Landmark Visibility Intelligence" />
+                <SystemHead index="02" title="Landmark visibility intelligence" />
                 <p className="eng-system-text">
                   Finds locations with views of specific landmarks, combining geographic
                   information, visual analysis and source verification.
@@ -828,7 +810,7 @@ export default function EngineeringPage() {
             {/* 03–05: open columns, no boxes */}
             <div className="eng-systems-open">
               <Reveal as="article" className="eng-open">
-                <SystemHead index="03" title="Evidence & Verification" />
+                <SystemHead index="03" title="Evidence and verification" />
                 <blockquote className="eng-principle">
                   <p>Intelligence is only valuable when it can be trusted.</p>
                 </blockquote>
@@ -843,7 +825,7 @@ export default function EngineeringPage() {
               </Reveal>
 
               <Reveal as="article" className="eng-open" delay={80}>
-                <SystemHead index="04" title="Knowledge Infrastructure" />
+                <SystemHead index="04" title="Knowledge infrastructure" />
                 <p className="eng-system-text">
                   A continuously enriched location knowledge graph with canonical identities,
                   historical evidence and automated, scheduled data acquisition.
@@ -855,7 +837,7 @@ export default function EngineeringPage() {
               </Reveal>
 
               <Reveal as="article" className="eng-open" delay={160}>
-                <SystemHead index="05" title="Geospatial Reasoning" />
+                <SystemHead index="05" title="Geospatial reasoning" />
                 <Why>
                   Many requests are spatial at heart, so geography has to be interpreted and
                   verified, not just displayed.
@@ -888,7 +870,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="07 · Evaluation"
-            title="Engineering Through Evidence"
+            title="Engineering through evidence."
             titleId="evidence-title"
             intro="Building intelligent systems requires more than implementation. It requires continuous evaluation, measurable performance and an understanding of where systems succeed or fail."
           />
@@ -961,7 +943,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="08 · Method"
-            title="An AI-Native Approach to Building"
+            title="An AI-native approach to building."
             titleId="ai-title"
           />
 
@@ -1021,7 +1003,7 @@ export default function EngineeringPage() {
         <div className="container">
           <SectionHeader
             eyebrow="09 · Stack"
-            title="Technology & Infrastructure"
+            title="Technology and infrastructure."
             titleId="stack-title"
             intro="The third-party technologies that ScoutHalo's own systems, described above, are built on."
           />

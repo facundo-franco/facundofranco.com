@@ -10,7 +10,7 @@ import { mediaGraph } from "@/lib/schema";
 import { EMAIL, mailto } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Facundo Franco: Talks, Interviews & Press",
+  title: "Talks, Interviews & Press | Facundo Franco",
   description:
     "Talks, interviews, and press featuring Facundo Franco, founder and CEO of ScoutHalo, starting with a DataCamp webinar on building ScoutHalo with AI agents. Topics and how to reach him.",
   path: "/media",
@@ -30,7 +30,7 @@ export default function MediaPage() {
             Media.
           </h1>
           <p className="talks-intro reveal-load" style={d(140)}>
-            Talks, interviews, and press, newest first.
+            Talks, interviews, and press.
           </p>
         </header>
 

@@ -9,7 +9,7 @@ import { aboutGraph } from "@/lib/schema";
 import { BIO, BIO_LINE, EMAIL, ROLE, SCOUTHALO_URL, mailto } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: `About Facundo Franco — ${ROLE}`,
+  title: "About | Facundo Franco",
   description:
     "Facundo Franco's path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time.",
   path: "/about",
@@ -95,7 +95,7 @@ export default function AboutPage() {
               fetchPriority="high"
             />
           </div>
-          <figcaption className="profile-photo-caption">Buenos Aires, Argentina — 2026</figcaption>
+          <figcaption className="profile-photo-caption">Buenos Aires, Argentina, 2026</figcaption>
         </figure>
       </div>
 
@@ -263,7 +263,7 @@ export default function AboutPage() {
                 quality={90}
               />
             </div>
-            <figcaption className="profile-photo-caption">The note — 9 October 2025</figcaption>
+            <figcaption className="profile-photo-caption">The note, 9 October 2025</figcaption>
           </figure>
         </Chapter>
 

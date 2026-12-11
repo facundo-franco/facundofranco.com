@@ -62,6 +62,9 @@ export const APPEARANCES: Appearance[] = [
     date: "September 11, 2026",
     isoDate: "2026-09-11",
     location: "Online",
+    // DataCamp's official on-demand page; the replay opens after a free sign-up.
+    url: "https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator",
+    urlLabel: "Watch on DataCamp",
     // The live-session frame from Facundo's post on X, cropped to the session
     // itself. Its on-screen counter is a moment in time, so the caption says
     // when; the full post stays one click away.

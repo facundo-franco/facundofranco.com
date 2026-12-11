@@ -26,7 +26,7 @@ export async function generateMetadata({
   const a = getArticleBySlug(slug);
   if (!a) return {};
   const meta = pageMetadata({
-    title: `${a.title} — Facundo Franco`,
+    title: `${a.title} | Facundo Franco`,
     description: a.description,
     path: `/writing/${a.slug}`,
     ogType: "article",
@@ -49,7 +49,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           {a.draft ? (
             <p className="draft-banner">
-              <strong>Draft</strong> · Working draft — not yet published
+              <strong>Draft</strong> · Working draft, not yet published
             </p>
           ) : null}
 

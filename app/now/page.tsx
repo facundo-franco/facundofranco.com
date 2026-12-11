@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { EMAIL, NOW_UPDATED, SCOUTHALO_URL, mailto } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Now — Facundo Franco",
+  title: "Now | Facundo Franco",
   description:
     "Facundo Franco's current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers. Currently based in Uruguay. Next stop: San Francisco.",
   path: "/now",
@@ -80,7 +80,7 @@ export default function NowPage() {
             Now.
           </h1>
           <p className="now-page-updated reveal-load" style={d(120)}>
-            Last updated — {NOW_UPDATED}
+            Last updated · {NOW_UPDATED}
           </p>
           <p className="profile-intro reveal-load" style={d(180)}>
             ScoutHalo works, and people can pay for it. Nobody has yet. That&apos;s the honest
@@ -164,7 +164,7 @@ export default function NowPage() {
             <Link href="/engineering">Engineering &amp; Product</Link>.
           </p>
           <p className="role-cta">
-            <a href={mailto("Founding team — ScoutHalo")}>{EMAIL}</a>
+            <a href={mailto("Founding team, ScoutHalo")}>{EMAIL}</a>
           </p>
         </Priority>
 
@@ -187,8 +187,8 @@ export default function NowPage() {
             test in front of it.
           </p>
           <p>
-            That means finding out who needs it most — travelers, people planning a night out,
-            remote workers, event planners, creators, production teams — and where it&apos;s
+            That means finding out who needs it most (travelers, people planning a night out,
+            remote workers, event planners, creators, production teams) and where it&apos;s
             useful enough that people will pay. I&apos;d rather learn that from real usage and
             real conversations than decide it in advance.
           </p>
@@ -208,8 +208,8 @@ export default function NowPage() {
           <p className="eyebrow">Next</p>
           <h2 className="profile-heading">This page will change.</h2>
           <p className="profile-next-text">
-            As things happen — funding, the first people on the team, the first paying
-            customers, the move to San Francisco — I&apos;ll update it here.
+            As things happen, from funding and the first people on the team to the first paying
+            customers and the move to San Francisco, I&apos;ll update it here.
           </p>
           <div className="cta-row">
             <Link href="/#contact" className="cta-link">
