@@ -3860,6 +3860,25 @@ button {
   text-transform: uppercase;
 }
 
+/* What the projects built: four plain markers under the figure */
+.eng-habits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.eng-habits li {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--label-size-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .eng-figure-note {
   margin-top: 18px;
   padding-top: 16px;
@@ -3876,7 +3895,7 @@ button {
 
 .eng-study-layers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 14px;
   border-top: 1px solid var(--border);
 }
@@ -3909,25 +3928,6 @@ button {
   font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 500;
   letter-spacing: -0.02em;
-}
-
-/* Creative foundation: a quieter footnote to the engineering story */
-.eng-creative {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 12px clamp(30px, 5vw, 72px);
-  align-items: baseline;
-
-  margin-top: clamp(32px, 3.4vw, 44px);
-  padding-top: 20px;
-  border-top: 1px solid var(--border-soft);
-}
-
-.eng-creative-text {
-  max-width: 680px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
 }
 
 /* ---- 02 Progression: capabilities on a shared time axis ------------------ */
@@ -4142,6 +4142,19 @@ button {
 
 .eng-sella-emphasis {
   color: var(--text);
+}
+
+/* Sella's link, in its own warm accent: clear, but below ScoutHalo's primary */
+.eng-sella-button {
+  border-color: var(--sella-line);
+  background: var(--sella-soft);
+  color: var(--sella);
+}
+
+.eng-sella-button:hover {
+  border-color: var(--sella);
+  background: var(--sella);
+  color: #140d05;
 }
 
 .eng-sella-figure {
@@ -5353,9 +5366,22 @@ button {
       "agt  agt";
   }
 
+  .eng-study-layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eng-study-layer:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .eng-study-layer:nth-child(n + 3) {
+    margin-top: 18px;
+    border-top: 1px solid var(--border-soft);
+  }
+
   .eng-practices,
-  .eng-platform,
-  .eng-creative {
+  .eng-platform {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -5413,6 +5439,11 @@ button {
   .eng-study-layer + .eng-study-layer {
     padding: 14px 0 0;
     border-left: 0;
+  }
+
+  .eng-study-layer:nth-child(n + 3) {
+    margin-top: 0;
+    border-top: 0;
   }
 
   .eng-study-layer ul {

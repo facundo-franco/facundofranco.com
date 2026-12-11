@@ -37,6 +37,8 @@ export const IDS = {
 } as const;
 
 export const SCOUTHALO_URL = "https://www.scouthalo.com";
+// Sella, the first AI product (Mar–Jun 2026): a functioning demonstration.
+export const SELLA_URL = "https://sellahq.com";
 export const SCOUTHALO_LINKEDIN = "https://www.linkedin.com/company/scouthalo/";
 // ScoutHalo's /about, where scouthalo.com describes this same Person (same @id).
 export const SCOUTHALO_ABOUT = `${SCOUTHALO_URL}/about`;

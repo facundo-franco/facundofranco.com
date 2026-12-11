@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { HeroDiagram, LandmarkDiagram } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { SCOUTHALO_URL } from "@/lib/site";
+import { SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 
 const TITLE = "Engineering & Product | Facundo Franco";
 const DESCRIPTION =
@@ -49,12 +49,16 @@ const PROOF = [
   { value: "37/37", label: "Correct confirmed landmark views, internal benchmark", href: "#evidence" },
 ] as const satisfies readonly { value: string; label: string; href?: string }[];
 
-// Areas of technical study, grouped by layer of the stack.
+// Areas of study, grouped by layer of the stack, plus the creative courses.
 const STUDY = [
   { layer: "Interface", items: ["HTML & CSS", "JavaScript", "React & Next.js"] },
   { layer: "Server & data", items: ["Node.js & Express", "MongoDB", "REST APIs & GraphQL"] },
   { layer: "Cloud & place", items: ["Cloud computing", "Leaflet & geospatial apps"] },
+  { layer: "Creative", items: ["Adobe Photoshop", "Adobe Premiere Pro"] },
 ] as const;
+
+// What working through the projects alone built.
+const HABITS = ["Discipline", "Persistence", "Problem-solving", "Independent learning"] as const;
 
 // Capabilities over time, on a shared 2023–2027 axis (0 = Jan 2023,
 // 1 = Jan 2027). E-commerce uses the dates the site already states: from
@@ -343,8 +347,8 @@ export default function EngineeringPage() {
             </h1>
             <p className="eng-hero-intro reveal-load" style={d(160)}>
               My background spans software development, e&#8209;commerce and visual design.
-              Today, I combine these disciplines to independently build AI-native products,
-              including ScoutHalo.
+              Today, I combine these disciplines to independently build AI-native products:
+              first Sella, now ScoutHalo.
             </p>
           </div>
           <div className="eng-hero-visual reveal-load" style={d(200)}>
@@ -391,14 +395,14 @@ export default function EngineeringPage() {
           <div className="eng-foundation">
             <Reveal className="eng-prose">
               <p className="eng-lead">
-                My technical background comes from self-directed software development training
-                on Udemy and approximately 20 hands-on projects, completed around 2023–2024.
+                Self-directed software development training on Udemy and approximately 20
+                hands-on projects, around 2023–2024: full-stack applications, interactive
+                interfaces and geospatial experiences with Leaflet.
               </p>
               <p>
-                The projects covered full-stack applications, interactive interfaces and
-                geospatial experiences with Leaflet. I have no engineering degree or professional
-                engineering job; combined with e-commerce and visual design, this foundation is
-                what lets me build AI products through an AI-native approach.{" "}
+                With no engineering degree or professional engineering job, I worked through them
+                on my own. That built the discipline, persistence, problem-solving and independent
+                learning I still rely on to build AI products today.{" "}
                 <Link href="/about">The longer story is on About</Link>.
               </p>
             </Reveal>
@@ -408,16 +412,18 @@ export default function EngineeringPage() {
                 <span className="eng-big-number">~20</span>
                 <span className="eng-big-caption">hands-on development projects</span>
               </p>
-              <p className="eng-figure-note">
-                2023–2024 · self-directed, through Udemy. Learning projects, not commercial
-                products.
-              </p>
+              <ul className="eng-habits" aria-label="What the projects built">
+                {HABITS.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <p className="eng-figure-note">Learning projects, not commercial products.</p>
             </Reveal>
           </div>
 
           <Reveal className="eng-study" delay={80}>
             <h3 className="eng-cap-label" id="study-title">
-              Areas of technical study
+              Areas of study
             </h3>
             <div className="eng-study-layers" role="list" aria-labelledby="study-title">
               {STUDY.map((g) => (
@@ -431,15 +437,6 @@ export default function EngineeringPage() {
                 </div>
               ))}
             </div>
-          </Reveal>
-
-          <Reveal className="eng-creative" delay={80}>
-            <p className="eng-cap-label">Creative foundation</p>
-            <p className="eng-creative-text">
-              Courses in Adobe Photoshop and Adobe Premiere Pro added visual design, creative
-              production and digital storytelling, which still shape how I approach product
-              design, branding and user experience.
-            </p>
           </Reveal>
         </div>
       </section>
@@ -546,6 +543,16 @@ export default function EngineeringPage() {
                     shaped my commitment to ScoutHalo.
                   </p>
                 </div>
+                <div className="cta-row">
+                  <a
+                    href={SELLA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button eng-sella-button"
+                  >
+                    Visit Sella ↗
+                  </a>
+                </div>
               </div>
 
               <figure className="eng-sella-figure">
@@ -645,8 +652,13 @@ export default function EngineeringPage() {
               </span>
             </p>
             <div className="cta-row">
-              <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                Visit scouthalo.com ↗
+              <a
+                href={SCOUTHALO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                Visit ScoutHalo ↗
               </a>
               <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
                 The founder story →
