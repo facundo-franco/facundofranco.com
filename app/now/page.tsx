@@ -159,7 +159,9 @@ export default function NowPage() {
           </dl>
 
           <p>
-            If one of these sounds like you, tell me which, and what you&apos;ve built.
+            If one of these sounds like you, tell me which, and what you&apos;ve built. The
+            systems you&apos;d be working on are described on{" "}
+            <Link href="/engineering">Engineering &amp; Product</Link>.
           </p>
           <p className="role-cta">
             <a href={mailto("Founding team — ScoutHalo")}>{EMAIL}</a>
@@ -174,7 +176,8 @@ export default function NowPage() {
           </p>
           <p>
             I want those improvements to come from how people actually use ScoutHalo, not from
-            what I assume they need.
+            what I assume they need.{" "}
+            <Link href="/engineering#systems">What&apos;s already built</Link>.
           </p>
         </Priority>
 

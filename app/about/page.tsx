@@ -22,6 +22,7 @@ const GLANCE = [
   { term: "Born", value: "Montevideo, 2001" },
   { term: "Grew up", value: "Punta del Este, Uruguay" },
   { term: "Studied", value: "Business at the University of Palermo, Buenos Aires · one semester" },
+  { term: "Learned to build", value: "Software development, self-taught on Udemy · about 20 projects, 2023–2024" },
   { term: "Operated", value: "E-commerce on Mercado Libre, Montevideo · about a year and a half" },
   { term: "Now", value: `${ROLE}, full-time` },
   {
@@ -177,6 +178,15 @@ export default function AboutPage() {
             I liked building things, testing ideas, and figuring out how businesses actually
             worked.
           </p>
+          <p>
+            Around 2023 and 2024, that turned into learning to build software myself. Through
+            Udemy courses I worked my way from HTML, CSS and JavaScript to React, Next.js,
+            Node.js, Express and MongoDB, and completed about 20 projects along the way,
+            including interactive maps built with Leaflet. I also took courses in Photoshop and
+            Premiere Pro. There was no degree and no developer job at the end of it, but it
+            changed what I believed I could make on my own.{" "}
+            <Link href="/engineering#foundation">More on that foundation</Link>.
+          </p>
         </Chapter>
 
         <Chapter
@@ -237,8 +247,10 @@ export default function AboutPage() {
             next.
           </p>
           <p>
-            An idea I&apos;d written down months earlier was still sitting in my Notes. I decided
-            to give it a shot.
+            My interest in AI had started with ChatGPT. Early in 2026, watching people on X build
+            real software with AI coding agents, I realised the skills I already had were enough
+            to start. An idea I&apos;d written down months earlier was still sitting in my Notes.
+            I decided to give it a shot.
           </p>
           <figure className="profile-figure">
             <div className="profile-figure-frame">
@@ -266,6 +278,9 @@ export default function AboutPage() {
           <div className="cta-row">
             <Link href="/building-scouthalo" className="cta-link">
               Building ScoutHalo →
+            </Link>
+            <Link href="/engineering" className="cta-link cta-link-quiet">
+              How I build →
             </Link>
             <a
               href={SCOUTHALO_URL}

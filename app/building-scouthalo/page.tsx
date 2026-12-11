@@ -63,7 +63,7 @@ const CHRONOLOGY = [
   { when: "Oct 2025", what: "The note", href: "#the-idea" },
   { when: "Mar 2026", what: "ScoutNYC built", href: "#the-first-version" },
   { when: "May 2026", what: "Rebranded ScoutHalo", href: "#all-in" },
-  { when: "Jun–Aug 2026", what: "All in", href: "#all-in" },
+  { when: "Apr–Sep 2026", what: "Focused build", href: "#all-in" },
   { when: "Sep 2026", what: "ScoutHalo, Inc.", href: "#incorporated" },
   { when: "Today", what: "Live, and early", href: "#today" },
   { when: "Next", what: "Where it's going", href: "#where-its-going" },
@@ -142,8 +142,9 @@ export default function StoryPage() {
           <>
             <p>The idea eventually became something I wanted to test.</p>
             <p>
-              I&apos;m not a software engineer. I had some basic coding experience, and AI gave me
-              a way to start building it myself.
+              I&apos;m not a professionally trained software engineer. What I had was
+              self-taught: Udemy courses and about 20 hands-on projects around 2023–2024. AI gave
+              me a way to build something far bigger with it.
               The first version was called ScoutNYC. The plan was simple: start with one city,
               build a useful collection of shoot locations, then expand to Los Angeles, Miami, and
               beyond.
@@ -173,14 +174,13 @@ export default function StoryPage() {
           the world wasn&apos;t going to happen that way.
         </p>
         <p>
-          At the time I also needed to make money and had other projects competing for my
-          attention, so I put it aside.
+          I needed a different way to build it, and AI was about to give me one.
         </p>
       </StoryChapter>
 
       <StoryChapter
         id="all-in"
-        eyebrow="03 · Jun–Aug 2026"
+        eyebrow="03 · Apr–Sep 2026"
         title="Then I went all in."
         lead={
           <>
@@ -214,9 +214,16 @@ export default function StoryPage() {
           went to sleep.
         </p>
         <p>
-          I was learning as I built. Most of ScoutHalo&apos;s code was written by AI: I built it by
-          directing Claude Code and ChatGPT, and some days I had as many as four Claude Code
-          agents working in parallel on different parts of the product.
+          From April to September 2026 I worked on it with full focus: about five months that
+          took ScoutHalo from experiments to its first functioning version, around August and
+          September. Along the way I also built Sella, my first AI product, a sales assistant
+          for e-commerce that I put in front of potential customers myself.
+        </p>
+        <p>
+          Most of ScoutHalo&apos;s code was written by AI. I built it by directing Claude Code,
+          with ChatGPT as a reasoning partner, usually coordinating up to five parallel AI coding
+          agents during intensive development, occasionally scaling to seven.{" "}
+          <Link href="/engineering#ai-native">How that workflow works</Link>.
         </p>
         <p>
           My job was everything around the code. Deciding what ScoutHalo should be and who it was
@@ -232,7 +239,8 @@ export default function StoryPage() {
         <p>
           That support gave me something incredibly valuable: time. I used it to turn the rough
           idea I&apos;d written in Notes into the first real version of ScoutHalo, and it&apos;s
-          why I could make the decision to work on it full-time, which I still do.
+          why I could make the decision to work on it full-time, which I still do. The product
+          has kept evolving since.
         </p>
       </StoryChapter>
 
@@ -337,6 +345,9 @@ export default function StoryPage() {
           </a>
           <Link href="/now" className="cta-link cta-link-quiet">
             What I&apos;m focused on now →
+          </Link>
+          <Link href="/engineering#systems" className="cta-link cta-link-quiet">
+            The systems behind it →
           </Link>
         </div>
       </StoryChapter>

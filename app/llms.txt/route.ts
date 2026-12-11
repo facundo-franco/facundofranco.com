@@ -10,7 +10,7 @@ const PAGES = [
   ["Home", "/", "Who Facundo Franco is, what he is building, and how to get in touch."],
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
-  ["Engineering & Product", "/engineering", "His technical background, AI-native engineering approach, and the systems, engineering figures and internal evaluations behind ScoutHalo, plus Sella, an earlier AI sales assistant prototype."],
+  ["Engineering & Product", "/engineering", "His self-taught technical background, Sella (his first AI product, a 2026 prototype), and the systems, engineering figures, internal evaluations and AI-native workflow behind ScoutHalo."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
   ["Media", "/media", "Talks, interviews, and press, and the topics he speaks about."],
   ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],
@@ -22,7 +22,7 @@ export function GET() {
 > ${SITE.description}
 
 - Role: ${ROLE}
-- ScoutHalo: ${SCOUTHALO_WHAT}. The idea dates from October 2025; the first version, ScoutNYC, was built in March 2026 and became ScoutHalo in May 2026. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
+- ScoutHalo: ${SCOUTHALO_WHAT}. The idea dates from October 2025; the first version, ScoutNYC, was built in March 2026 and became ScoutHalo in May 2026. Focused development ran from about April to September 2026 (about five months), reaching its first functioning version around August–September 2026; it continues to evolve. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
 - From: Born in Montevideo, grew up in Punta del Este, Uruguay
 - Location: Currently based in Uruguay. Next stop: San Francisco.
 - Website: ${SITE.url}/

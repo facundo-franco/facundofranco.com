@@ -21,9 +21,10 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description reveal-load" style={d(80)}>
-            I&apos;m a founder from Uruguay. After years of trying ideas and learning to run a
-            business from the inside, I&apos;m building <strong>ScoutHalo</strong> full-time: AI
-            search that finds real-world places for what you need, and tells you why they fit.
+            I&apos;m a founder from Uruguay, with a background in software development,
+            e-commerce and visual design. Today I&apos;m building <strong>ScoutHalo</strong>{" "}
+            full-time: AI search that finds real-world places for what you need, and tells you
+            why they fit.
           </p>
 
           <div className="hero-actions reveal-load" style={d(160)}>

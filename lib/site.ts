@@ -25,7 +25,7 @@ export const SCOUTHALO_WHAT = "AI search for real-world places";
 // The press bio, in the third person, on /about#press and in /llms.txt. Only
 // facts the site already tells; update it when they change.
 export const BIO_LINE = `Facundo Franco is the founder and CEO of ScoutHalo, ${SCOUTHALO_WHAT}.`;
-export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo before turning an idea from his phone's notes into ScoutHalo. He built the product by directing AI coding agents, and ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
+export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he taught himself software development through Udemy courses and about 20 hands-on projects around 2023–2024, and spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo. In 2026 he built Sella, his first AI product, and then ScoutHalo, developed over about five months of focused work, from April to September 2026, by directing AI coding agents. ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
 
 // The Person @id matches the founder reference published by scouthalo.com.
 // The Organization @id is the one scouthalo.com itself publishes; it is an

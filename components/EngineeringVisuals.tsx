@@ -94,8 +94,7 @@ export function HeroDiagram() {
         <text x="40" y="74" className="eng-svg-label-dim">intent · constraints</text>
         <text x="480" y="58" textAnchor="end">EVIDENCE</text>
         <text x="480" y="74" textAnchor="end" className="eng-svg-label-dim">sources · confidence</text>
-        <text x="40" y="470">40.7484° N</text>
-        <text x="40" y="486">73.9857° W</text>
+        <text x="40" y="486">CANDIDATES</text>
         <text x="480" y="486" textAnchor="end">PLACE</text>
       </g>
     </svg>

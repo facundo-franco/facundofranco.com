@@ -66,9 +66,9 @@ export const JOURNEY: Milestone[] = [
   },
   {
     id: "all-in",
-    when: "Jun–Aug 2026",
-    title: "All in",
-    text: "Three months full-time in one small room in Uruguay, building the first real version.",
+    when: "Apr–Sep 2026",
+    title: "Focused build",
+    text: "About five months of focused development, mostly from one small room in Uruguay. The first functioning version by Aug–Sep.",
     href: "/building-scouthalo#all-in",
     image: {
       src: "/images/scouthalo-build-room-uruguay-2026.jpg",

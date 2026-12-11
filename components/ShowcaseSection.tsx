@@ -119,6 +119,9 @@ export default function ShowcaseSection() {
                 <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
                   How it started →
                 </Link>
+                <Link href="/engineering" className="cta-link cta-link-quiet">
+                  How it&apos;s built →
+                </Link>
               </div>
             </div>
           </div>
