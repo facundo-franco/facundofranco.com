@@ -65,11 +65,13 @@ export const IDS = {
   person: `${SITE.url}/#facundo-franco`,
   website: `${SITE.url}/#website`,
   scouthalo: "https://scouthalo.com/#organization",
+  sella: `${SITE.url}/engineering#sella`,
 } as const;
 
 export const SCOUTHALO_URL = "https://www.scouthalo.com";
 // Sella, the first AI product (Mar–Jun 2026): a functioning demonstration.
 export const SELLA_URL = "https://sellahq.com";
+export const SELLA_REPO = "https://github.com/facundo-franco/Sella-AI";
 export const SCOUTHALO_LINKEDIN = "https://www.linkedin.com/company/scouthalo/";
 // ScoutHalo's /about, where scouthalo.com describes this same Person (same @id).
 export const SCOUTHALO_ABOUT = `${SCOUTHALO_URL}/about`;
@@ -117,7 +119,7 @@ export const SOCIALS = [
 
 // Profiles linked from the footer's Connect icons only (not in sameAs, which
 // scouthalo.com mirrors).
-export const GITHUB_URL = "https://github.com/Facundo-Franco";
+export const GITHUB_URL = "https://github.com/facundo-franco";
 export const TIKTOK_URL = "https://www.tiktok.com/@facundofranco_1";
 export const FACEBOOK_URL = "https://www.facebook.com/@facundofrancon";
 

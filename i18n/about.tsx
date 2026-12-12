@@ -70,6 +70,14 @@ const en: AboutCopy = {
     { term: "Studied", value: "Business at the University of Palermo, Buenos Aires · one semester" },
     { term: "Learned to build", value: "Software development, self-taught on Udemy · about 20 projects, 2023–2024" },
     { term: "Operated", value: "E-commerce on Mercado Libre, Montevideo · about a year and a half" },
+    {
+      term: "First AI product",
+      value: (
+        <span className="role-cta">
+          <Link href={href("en", "/engineering#sella")}>Sella, an AI sales assistant prototype · Mar–Jun 2026</Link>
+        </span>
+      ),
+    },
     { term: "Now", value: `${ROLE_L.en}, full-time` },
     {
       term: "Spoke",
@@ -233,7 +241,7 @@ const en: AboutCopy = {
             next.
           </p>
           <p>
-            My interest in AI had started with ChatGPT. Early in 2026, watching people on X build
+            My interest in AI had started with ChatGPT in 2025. Early in 2026, watching people on X build
             real software with AI coding agents, I realised the skills I already had were enough
             to start. An idea I&apos;d written down months earlier was still sitting in my Notes.
             I decided to give it a shot.
@@ -288,6 +296,14 @@ const es: AboutCopy = {
     { term: "Estudié", value: "Administración de Empresas en la Universidad de Palermo, Buenos Aires · un semestre" },
     { term: "Aprendí a construir", value: "Desarrollo de software, de forma autodidacta en Udemy · unos 20 proyectos, 2023–2024" },
     { term: "Operé", value: "E-commerce en Mercado Libre, Montevideo · alrededor de un año y medio" },
+    {
+      term: "Primer producto de IA",
+      value: (
+        <span className="role-cta">
+          <Link href={href("es", "/engineering#sella")}>Sella, un prototipo de asistente de ventas con IA · mar–jun 2026</Link>
+        </span>
+      ),
+    },
     { term: "Hoy", value: `${ROLE_L.es}, a tiempo completo` },
     {
       term: "Charlas",
@@ -458,7 +474,7 @@ const es: AboutCopy = {
             venía después.
           </p>
           <p>
-            Mi interés por la IA había empezado con ChatGPT. A comienzos de 2026, viendo en X a
+            Mi interés por la IA había empezado con ChatGPT en 2025. A comienzos de 2026, viendo en X a
             personas que construían software real con agentes de programación con IA, me di cuenta
             de que las habilidades que ya tenía alcanzaban para empezar. Una idea que había
             anotado meses antes seguía guardada en mis Notas. Decidí intentarlo.

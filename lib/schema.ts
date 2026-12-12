@@ -2,7 +2,7 @@
 // referenced by @id, never duplicated by hand. Person and Organization stay in
 // English on both languages: scouthalo.com publishes the same nodes, word for
 // word. Page nodes carry each language's URL, name and inLanguage.
-import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
+import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
 import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
@@ -217,7 +217,7 @@ function appearanceNode(a: Appearance, pageUrl: string): Node {
       description: a.summary,
       startDate: a.isoDate,
       url: a.url ?? id,
-      organizer: { "@type": "Organization", name: a.outlet },
+      organizer: { "@type": "Organization", name: a.outlet, ...(a.outletUrl ? { url: a.outletUrl } : {}) },
       performer: personRef(),
       ...(a.location === "Online"
         ? {
@@ -267,6 +267,22 @@ export function mediaGraph(items: Appearance[], locale: Locale) {
   ]);
 }
 
+// Sella, the first AI product: a prototype built Mar–Jun 2026 (from its
+// repositories' commit history). Development dates only; no launch is claimed.
+function sellaNode(): Node {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": IDS.sella,
+    name: "Sella",
+    url: SELLA_URL,
+    description: "An AI sales assistant prototype for e-commerce, built between March and June 2026.",
+    applicationCategory: "BusinessApplication",
+    dateCreated: "2026-03",
+    creator: personRef(),
+    sameAs: [SELLA_REPO],
+  };
+}
+
 // /engineering: a WebPage about the Person's technical background and the
 // systems behind ScoutHalo.
 export function engineeringGraph({
@@ -289,10 +305,11 @@ export function engineeringGraph({
       inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       about: personRef(),
-      mentions: { "@id": IDS.scouthalo },
+      mentions: [{ "@id": IDS.scouthalo }, { "@id": IDS.sella }],
       author: personRef(),
       dateModified: PAGE_UPDATED["/engineering"],
     },
+    sellaNode(),
     personNode(),
     organizationNode(),
   ]);

@@ -255,9 +255,9 @@ const en: EngineeringCopy = {
         linkLabel: "Operating on Mercado Libre",
       },
       {
-        when: "Early 2026",
-        title: "AI exploration",
-        text: "Discovering the potential of AI-native software development and experimenting with new development workflows.",
+        when: "2025",
+        title: "AI exploration and product conception",
+        text: "Exploring what AI could do, and writing down the idea that became ScoutHalo on 9 October 2025.",
       },
       {
         when: "Mar–Jun 2026",
@@ -285,8 +285,8 @@ const en: EngineeringCopy = {
     body: (
       <>
         <p>
-          My interest in AI began with ChatGPT and grew in early 2026 as I followed the AI-native
-          development scene on X. Researching conversational commerce across Uruguay and
+          My interest in AI began with ChatGPT and grew through 2025. In early 2026 I followed the
+          AI-native development scene on X. Researching conversational commerce across Uruguay and
           Argentina, I found an opening: most chatbots answered questions rather than helping
           close sales.
         </p>
@@ -610,9 +610,9 @@ const es: EngineeringCopy = {
         linkLabel: "Operar en Mercado Libre",
       },
       {
-        when: "Comienzos de 2026",
-        title: "Exploración de la IA",
-        text: "Descubrir el potencial del desarrollo de software nativo de IA y experimentar con nuevos flujos de trabajo.",
+        when: "2025",
+        title: "Exploración de la IA y concepción de producto",
+        text: "Explorar lo que la IA podía hacer y anotar, el 9 de octubre de 2025, la idea que se convirtió en ScoutHalo.",
       },
       {
         when: "Mar–jun 2026",
@@ -637,8 +637,8 @@ const es: EngineeringCopy = {
     body: (
       <>
         <p>
-          Mi interés por la IA empezó con ChatGPT y creció a comienzos de 2026, mientras seguía
-          en X la escena del desarrollo nativo de IA. Investigando el comercio conversacional en
+          Mi interés por la IA empezó con ChatGPT y creció a lo largo de 2025. A comienzos de 2026
+          seguía en X la escena del desarrollo nativo de IA. Investigando el comercio conversacional en
           Uruguay y Argentina, encontré una oportunidad: la mayoría de los chatbots respondían
           preguntas en lugar de ayudar a cerrar ventas.
         </p>

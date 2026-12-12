@@ -14,6 +14,8 @@ export type Appearance = {
   kind: AppearanceKind;
   /** The organizer, channel, show or publication. */
   outlet: string;
+  /** The outlet's own site, for structured data. */
+  outletUrl?: string;
   /** Display title, in the site's sentence style (ends with a full stop). */
   title: string;
   /** Short label beside the outlet, e.g. "Webinar · First public talk". */
@@ -49,6 +51,7 @@ type AppearanceSource = {
   id: string;
   kind: AppearanceKind;
   outlet: string;
+  outletUrl?: string;
   title: Localized;
   format: Localized;
   summary: Localized;
@@ -84,6 +87,7 @@ const APPEARANCES: AppearanceSource[] = [
     id: "datacamp-ai-agent-operator",
     kind: "webinar",
     outlet: "DataCamp",
+    outletUrl: "https://www.datacamp.com",
     title: {
       en: "Becoming an AI Agent Operator.",
       es: "Cómo convertirse en operador de agentes de IA.",
@@ -122,6 +126,7 @@ export function appearances(locale: Locale): Appearance[] {
     id: a.id,
     kind: a.kind,
     outlet: a.outlet,
+    ...(a.outletUrl ? { outletUrl: a.outletUrl } : {}),
     title: a.title[locale],
     format: a.format[locale],
     summary: a.summary[locale],

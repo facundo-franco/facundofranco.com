@@ -40,7 +40,7 @@ const PATH: {
 }[] = [
   { start: 0, end: 0.5 },
   { link: "/about#operating" },
-  { start: 0.75, end: 0.8125 },
+  { start: 0.5, end: 0.75 },
   { start: 0.7917, end: 0.875, link: "#sella" },
   { start: 0.8125, end: 0.9375, current: true, ongoing: true, link: "#building-scouthalo" },
 ];
