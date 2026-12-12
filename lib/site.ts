@@ -87,10 +87,10 @@ export const SCOUTHALO_SAME_AS = [
 ] as const;
 export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 
-// agentoperator.io: Facundo's essay on the Agent Operator role. The apex is
-// its canonical URL (www redirects there). Its Article and DefinedTerm @ids
+// agentoperator.io: Facundo's essay on the Agent Operator role. The www host
+// is its canonical URL. Its Article and DefinedTerm @ids
 // are the ones that site publishes, and it names this site's Person as author.
-export const AGENT_OPERATOR_URL = "https://agentoperator.io/";
+export const AGENT_OPERATOR_URL = "https://www.agentoperator.io/";
 export const AGENT_OPERATOR_IDS = {
   website: `${AGENT_OPERATOR_URL}#website`,
   article: `${AGENT_OPERATOR_URL}#article`,
