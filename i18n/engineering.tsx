@@ -138,6 +138,14 @@ export type EngineeringCopy = {
     workflow: { stage: string; detail: string[] }[];
     agents: string;
     loop: string;
+    // The Agent Operator thesis, published on agentoperator.io. A pointer to
+    // the essay, not a summary of it.
+    thesis: {
+      title: string;
+      principle: string;
+      text: ReactNode;
+      read: string;
+    };
   };
   stack: {
     eyebrow: string;
@@ -498,6 +506,19 @@ const en: EngineeringCopy = {
     ],
     agents: "Up to 5 parallel agents · occasionally 7",
     loop: "Production feeds back into the next decision.",
+    thesis: {
+      title: "The Agent Operator Thesis",
+      principle: "The model is a commodity. The operator is not.",
+      text: (
+        <>
+          My experience building AI-native products led me to develop a thesis around the
+          emerging Agent Operator role: a discipline centered on agent orchestration, systems
+          thinking, verification and execution. I began articulating it publicly in 2026 and
+          discussed it in DataCamp&apos;s webinar <cite>How to Become an AI Agent Operator</cite>.
+        </>
+      ),
+      read: "Read the Agent Operator thesis ↗",
+    },
   },
   stack: {
     eyebrow: "09 · Stack",
@@ -855,6 +876,20 @@ const es: EngineeringCopy = {
     ],
     agents: "Hasta 5 agentes en paralelo · en ocasiones 7",
     loop: "Lo que pasa en producción informa la siguiente decisión.",
+    thesis: {
+      title: "La tesis del Agent Operator",
+      principle: "El modelo es un commodity. El operador no.",
+      text: (
+        <>
+          Mi experiencia construyendo productos nativos de IA me llevó a desarrollar una tesis
+          sobre el rol emergente del Agent Operator: una disciplina centrada en la orquestación de
+          agentes, el pensamiento sistémico, la verificación y la ejecución. Empecé a articularla
+          públicamente en 2026 y hablé de ella en el webinar de DataCamp{" "}
+          <cite lang="en">How to Become an AI Agent Operator</cite>.
+        </>
+      ),
+      read: "Leer la tesis del Agent Operator ↗",
+    },
   },
   stack: {
     eyebrow: "09 · Stack",

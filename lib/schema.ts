@@ -2,7 +2,7 @@
 // referenced by @id, never duplicated by hand. Person and Organization stay in
 // English on both languages: scouthalo.com publishes the same nodes, word for
 // word. Page nodes carry each language's URL, name and inLanguage.
-import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
+import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_URL, IDS, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
 import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
@@ -40,7 +40,7 @@ export function personNode(): Node {
     homeLocation: { "@type": "Country", name: "Uruguay" },
     // As /about states it. Helps tell this Facundo Franco from others.
     birthPlace: { "@type": "Place", name: "Montevideo, Uruguay" },
-    knowsAbout: ["AI search", "Location discovery", "Product development", "AI-assisted software development", "E-commerce operations"],
+    knowsAbout: ["AI search", "Location discovery", "Product development", "AI-assisted software development", "Agent Operator", "E-commerce operations"],
     sameAs: SAME_AS,
     // scouthalo.com/about describes the same Person under the same @id.
     subjectOf: { "@type": "AboutPage", "@id": `${SCOUTHALO_ABOUT}#webpage`, url: SCOUTHALO_ABOUT },
@@ -283,6 +283,24 @@ function sellaNode(): Node {
   };
 }
 
+// The Agent Operator essay on agentoperator.io, by the same Person. That site
+// publishes the full Article and DefinedTerm under these @ids; this node only
+// states the authorship link so both graphs resolve to one author.
+function agentOperatorNode(): Node {
+  return {
+    "@type": "Article",
+    "@id": AGENT_OPERATOR_IDS.article,
+    headline: "The model is a commodity. The operator is not.",
+    alternativeHeadline: "Agent Operator: The Emerging Discipline of AI-Native Engineering",
+    url: AGENT_OPERATOR_URL,
+    inLanguage: "en",
+    author: personRef(),
+    isPartOf: { "@type": "WebSite", "@id": AGENT_OPERATOR_IDS.website, url: AGENT_OPERATOR_URL, name: "Agent Operator" },
+    about: { "@type": "DefinedTerm", "@id": AGENT_OPERATOR_IDS.term, name: "Agent Operator" },
+    mentions: { "@id": IDS.scouthalo },
+  };
+}
+
 // /engineering: a WebPage about the Person's technical background and the
 // systems behind ScoutHalo.
 export function engineeringGraph({
@@ -305,11 +323,12 @@ export function engineeringGraph({
       inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       about: personRef(),
-      mentions: [{ "@id": IDS.scouthalo }, { "@id": IDS.sella }],
+      mentions: [{ "@id": IDS.scouthalo }, { "@id": IDS.sella }, { "@id": AGENT_OPERATOR_IDS.article }],
       author: personRef(),
       dateModified: PAGE_UPDATED["/engineering"],
     },
     sellaNode(),
+    agentOperatorNode(),
     personNode(),
     organizationNode(),
   ]);

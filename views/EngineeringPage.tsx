@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { HeroDiagram, LandmarkDiagram } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
+import { AGENT_OPERATOR_URL, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
@@ -626,6 +626,31 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
                 <div className="eng-prose">
                   <p className="eng-lead">{t.method.lead}</p>
                   {t.method.body}
+                </div>
+              </Split>
+            </div>
+
+            {/* The thesis this method led to, published on agentoperator.io. */}
+            <div className="eng-block eng-thesis" id="agent-operator-thesis">
+              <Split
+                aside={
+                  <blockquote className="eng-principle" cite={AGENT_OPERATOR_URL}>
+                    <p>{t.method.thesis.principle}</p>
+                  </blockquote>
+                }
+              >
+                <h3 className="eng-subhead">{t.method.thesis.title}</h3>
+                <p className="eng-text">{t.method.thesis.text}</p>
+                <div className="cta-row">
+                  <a
+                    href={AGENT_OPERATOR_URL}
+                    hrefLang="en"
+                    target="_blank"
+                    rel="noopener"
+                    className="cta-link"
+                  >
+                    {t.method.thesis.read}
+                  </a>
                 </div>
               </Split>
             </div>
