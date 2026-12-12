@@ -87,12 +87,10 @@ export type EngineeringCopy = {
   metrics: {
     eyebrow: string;
     title: string;
-    time: { kicker: string; unit: string; label: ReactNode; months: string[] };
+    time: { kicker: string; unit: string; label: ReactNode };
     quality: { kicker: string; unit: string; e2e: string };
     scale: { kicker: string; loc: string; pages: string; routes: string; tables: string; note: string };
     agents: { kicker: string; label: string; occasionally: string };
-    legendLabel: string;
-    legend: [string, string, string];
     caption: string;
   };
   systems: {
@@ -362,7 +360,6 @@ const en: EngineeringCopy = {
           founder.
         </>
       ),
-      months: ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
     },
     quality: { kicker: "Engineering quality", unit: "Unit test files", e2e: "End-to-end test specifications" },
     scale: {
@@ -378,8 +375,6 @@ const en: EngineeringCopy = {
       label: "Parallel AI coding agents in regular intensive development",
       occasionally: "occasionally 7",
     },
-    legendLabel: "Colour key",
-    legend: ["Execution", "Quality", "Scale"],
     caption:
       "Engineering figures based on an internal ScoutHalo repository audit. Development timeline and agent usage are founder-reported.",
   },
@@ -718,7 +713,6 @@ const es: EngineeringCopy = {
           fundador independiente.
         </>
       ),
-      months: ["Abr", "May", "Jun", "Jul", "Ago", "Sep"],
     },
     quality: {
       kicker: "Calidad de ingeniería",
@@ -738,8 +732,6 @@ const es: EngineeringCopy = {
       label: "Agentes de programación con IA en paralelo durante el desarrollo intensivo habitual",
       occasionally: "en ocasiones 7",
     },
-    legendLabel: "Clave de colores",
-    legend: ["Ejecución", "Calidad", "Escala"],
     caption:
       "Cifras de ingeniería basadas en una auditoría interna del repositorio de ScoutHalo. La cronología de desarrollo y el uso de agentes son datos informados por el fundador.",
   },
