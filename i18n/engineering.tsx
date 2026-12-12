@@ -217,7 +217,7 @@ const en: EngineeringCopy = {
   foundation: {
     eyebrow: "01 · Foundation",
     title: "The technical foundation.",
-    lead: "Self-directed software development training on Udemy and approximately 20 hands-on projects, around 2023–2024: full-stack applications, interactive interfaces and geospatial experiences with Leaflet.",
+    lead: "Self-directed software development training on Udemy and approximately 20 hands-on projects, from 2022 to 2024: full-stack applications, interactive interfaces and geospatial experiences with Leaflet.",
     body: (
       <p>
         With no engineering degree or professional engineering job, I worked through them on my
@@ -244,7 +244,7 @@ const en: EngineeringCopy = {
     intro: "Not a straight line: several periods overlap.",
     path: [
       {
-        when: "2023–2024",
+        when: "2022–2024",
         title: "Technical foundation",
         text: "Self-directed software development training and approximately 20 hands-on projects.",
       },
@@ -572,7 +572,7 @@ const es: EngineeringCopy = {
   foundation: {
     eyebrow: "01 · Base",
     title: "La base técnica.",
-    lead: "Formación autodidacta en desarrollo de software en Udemy y unos 20 proyectos prácticos, entre 2023 y 2024: aplicaciones full-stack, interfaces interactivas y experiencias geoespaciales con Leaflet.",
+    lead: "Formación autodidacta en desarrollo de software en Udemy y unos 20 proyectos prácticos, entre 2022 y 2024: aplicaciones full-stack, interfaces interactivas y experiencias geoespaciales con Leaflet.",
     body: (
       <p>
         Sin un título de ingeniería ni un trabajo profesional como ingeniero, los completé por mi
@@ -599,7 +599,7 @@ const es: EngineeringCopy = {
     intro: "No fue una línea recta: varias etapas se superponen.",
     path: [
       {
-        when: "2023–2024",
+        when: "2022–2024",
         title: "Base técnica",
         text: "Formación autodidacta en desarrollo de software y unos 20 proyectos prácticos.",
       },

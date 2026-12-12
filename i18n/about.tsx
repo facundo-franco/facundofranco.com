@@ -68,7 +68,7 @@ const en: AboutCopy = {
     { term: "Born", value: "Montevideo, 2001" },
     { term: "Grew up", value: "Punta del Este, Uruguay" },
     { term: "Studied", value: "Business at the University of Palermo, Buenos Aires · one semester" },
-    { term: "Learned to build", value: "Software development, self-taught on Udemy · about 20 projects, 2023–2024" },
+    { term: "Learned to build", value: "Software development, self-taught on Udemy · about 20 projects, 2022–2024" },
     { term: "Operated", value: "E-commerce on Mercado Libre, Montevideo · about a year and a half" },
     {
       term: "First AI product",
@@ -165,7 +165,7 @@ const en: AboutCopy = {
             worked.
           </p>
           <p>
-            Around 2023 and 2024, that turned into learning to build software myself. Through
+            From 2022 to 2024, that turned into learning to build software myself. Through
             Udemy courses I worked my way from HTML, CSS and JavaScript to React, Next.js,
             Node.js, Express and MongoDB, and completed about 20 projects along the way,
             including interactive maps built with Leaflet. I also took courses in Photoshop and
@@ -294,7 +294,7 @@ const es: AboutCopy = {
     { term: "Nací", value: "Montevideo, 2001" },
     { term: "Crecí", value: "Punta del Este, Uruguay" },
     { term: "Estudié", value: "Administración de Empresas en la Universidad de Palermo, Buenos Aires · un semestre" },
-    { term: "Aprendí a construir", value: "Desarrollo de software, de forma autodidacta en Udemy · unos 20 proyectos, 2023–2024" },
+    { term: "Aprendí a construir", value: "Desarrollo de software, de forma autodidacta en Udemy · unos 20 proyectos, 2022–2024" },
     { term: "Operé", value: "E-commerce en Mercado Libre, Montevideo · alrededor de un año y medio" },
     {
       term: "Primer producto de IA",
@@ -394,7 +394,7 @@ const es: AboutCopy = {
             los negocios.
           </p>
           <p>
-            Entre 2023 y 2024, eso se convirtió en aprender a desarrollar software por mi cuenta.
+            Entre 2022 y 2024, eso se convirtió en aprender a desarrollar software por mi cuenta.
             Con cursos de Udemy pasé de HTML, CSS y JavaScript a React, Next.js, Node.js, Express
             y MongoDB, y en el camino completé unos 20 proyectos, entre ellos mapas interactivos
             hechos con Leaflet. También hice cursos de Photoshop y Premiere Pro. Al final no hubo

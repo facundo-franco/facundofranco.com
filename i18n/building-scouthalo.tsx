@@ -102,7 +102,7 @@ const en: StoryCopy = {
           <p>The idea eventually became something I wanted to test.</p>
           <p>
             I learned software development on my own: Udemy courses and about 20 hands-on projects
-            around 2023–2024, from full-stack apps to interactive maps. AI gave me a way to build
+            from 2022 to 2024, from full-stack apps to interactive maps. AI gave me a way to build
             something far bigger on that foundation. The first version was called ScoutNYC. The
             plan was simple: start with one city, build a useful collection of shoot locations,
             then expand to Los Angeles, Miami, and beyond.
@@ -361,7 +361,7 @@ const es: StoryCopy = {
           <p>Con el tiempo, la idea se volvió algo que quería poner a prueba.</p>
           <p>
             Aprendí desarrollo de software por mi cuenta: cursos de Udemy y unos 20 proyectos
-            prácticos entre 2023 y 2024, desde aplicaciones full-stack hasta mapas interactivos. La
+            prácticos entre 2022 y 2024, desde aplicaciones full-stack hasta mapas interactivos. La
             IA me dio la forma de construir algo mucho más grande sobre esa base. La primera
             versión se llamó ScoutNYC. El plan era simple: empezar con una ciudad, armar una
             colección útil de locaciones de rodaje y después expandirme a Los Ángeles, Miami y

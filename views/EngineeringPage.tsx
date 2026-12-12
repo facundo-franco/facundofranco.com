@@ -25,7 +25,7 @@ export const metadataFor = (locale: Locale): Metadata =>
 // Above-the-fold: CSS entrance (reveal-load), same as the other page heroes.
 const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// Capabilities over time, on a shared 2023–2027 axis (0 = Jan 2023,
+// Capabilities over time, on a shared 2022–2027 axis (0 = Jan 2022,
 // 1 = Jan 2027). E-commerce uses the dates the site already states: from
 // around 2024, for about a year and a half. Periods overlap on purpose. Same
 // order as progression.path in the copy. All periods are approximate.
@@ -38,14 +38,14 @@ const PATH: {
   ongoing?: boolean;
   link?: string;
 }[] = [
-  { start: 0, end: 0.5 },
+  { start: 0, end: 0.6 },
   { link: "/about#operating" },
-  { start: 0.5, end: 0.75 },
-  { start: 0.7917, end: 0.875, link: "#sella" },
-  { start: 0.8125, end: 0.9375, current: true, ongoing: true, link: "#building-scouthalo" },
+  { start: 0.6, end: 0.8 },
+  { start: 0.8333, end: 0.9, link: "#sella" },
+  { start: 0.85, end: 0.95, current: true, ongoing: true, link: "#building-scouthalo" },
 ];
 
-const AXIS = ["2023", "2024", "2025", "2026"] as const;
+const AXIS = ["2022", "2023", "2024", "2025", "2026"] as const;
 
 // Secondary evaluation results, beside the headline 37/37.
 const EVAL = [
@@ -263,7 +263,7 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
                 <span />
                 <div className="eng-path-years">
                   {AXIS.map((y, i) => (
-                    <span key={y} style={{ "--s": i / 4 } as CSSProperties}>
+                    <span key={y} style={{ "--s": i / AXIS.length } as CSSProperties}>
                       {y}
                     </span>
                   ))}

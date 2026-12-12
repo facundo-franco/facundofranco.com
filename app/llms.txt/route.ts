@@ -24,7 +24,7 @@ export function GET() {
 - Role: ${ROLE}
 - ScoutHalo: ${SCOUTHALO_WHAT}. The idea dates from October 2025; the first version, ScoutNYC, was built in March 2026 and became ScoutHalo in May 2026. Focused development ran from about April to September 2026 (about five months), reaching its first functioning version around August–September 2026; it continues to evolve. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
 - Sella: his first AI product, an AI sales assistant prototype for e-commerce, built between March and June 2026 (${SELLA_URL}; notes: ${SELLA_REPO}). It did not reach paying customers.
-- Path: self-taught software development, around 2023–2024; AI exploration and the ScoutHalo idea, 2025; Sella, his first AI product, 2026; ScoutHalo, his company and current focus.
+- Path: self-taught software development, 2022–2024; AI exploration and the ScoutHalo idea, 2025; Sella, his first AI product, 2026; ScoutHalo, his company and current focus.
 - From: Born in Montevideo, grew up in Punta del Este, Uruguay
 - Location: Currently based in Uruguay. Next stop: San Francisco.
 - Website: ${SITE.url}/
