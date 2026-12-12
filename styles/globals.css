@@ -2080,6 +2080,23 @@ button {
   color: var(--cyan);
 }
 
+/* Three columns: the identity column fills the row's height and the language
+   control sits at its foot, level with the last links beside it */
+@media (min-width: 941px) {
+  .footer-brand {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Centred on the last link rows (40px) rather than flush with their foot */
+  .footer-brand .lang-switch {
+    margin-top: auto;
+    margin-bottom: -3px;
+  }
+}
+
 @media (max-width: 940px) {
   .footer-content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
