@@ -1,7 +1,7 @@
 // /llms.txt: a plain-text summary of who Facundo Franco is, for AI search and
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
-import { APPEARANCES } from "@/lib/media";
+import { appearances } from "@/lib/media";
 import { BIO, EMAIL, GITHUB_URL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -33,11 +33,15 @@ ${BIO}
 
 ## Appearances
 
-${APPEARANCES.map((a) => `- ${a.outlet}, ${a.date}: ${a.title.replace(/\.$/, "")} (${a.format}). ${SITE.url}/media#${a.id}`).join("\n")}
+${appearances("en").map((a) => `- ${a.outlet}, ${a.date}: ${a.title.replace(/\.$/, "")} (${a.format}). ${SITE.url}/media#${a.id}`).join("\n")}
 
 ## Pages
 
 ${PAGES.map(([name, path, text]) => `- [${name}](${SITE.url}${path}): ${text}`).join("\n")}
+
+## Español
+
+The whole site is also available in Spanish under ${SITE.url}/es (for example ${SITE.url}/es/about).
 
 ## Profiles
 

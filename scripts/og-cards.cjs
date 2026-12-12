@@ -6,7 +6,9 @@
 //   (BASE=http://localhost:3123 if the build runs on another port)
 //
 // Then copy /tmp/og/<name>.jpg to the route as opengraph-image.jpg and
-// twitter-image.jpg ("home" → app/). Requires Playwright (not a dependency).
+// twitter-image.jpg: English cards to app/(en)/<name>/ ("home" → app/(en)/),
+// Spanish ones ("es-<name>") to app/es/<name>/ ("es-home" → app/es/). Keep
+// the two sets in step. Requires Playwright (not a dependency).
 const { chromium } = require(process.env.PW || "playwright");
 const OUT = process.env.OUT || ".";
 // Sized for the X feed, where a 1200px card shows at ~516px (desktop) and
@@ -29,9 +31,29 @@ const CARDS = [
     sub: 'Preparing to raise, building a founding team, and finding ScoutHalo’s first customers.',
     photo: { src: '/images/scouthalo-home-mobile-october-2026.webp', w: 240, h: 345, pos: 'center top' } },
   { file: 'privacy', eyebrow: 'Legal', title: 'Privacy.', size: 136,
-    sub: 'No accounts, forms, or cookies.<br>Just privacy-friendly analytics and email.' },
+    sub: 'No accounts, forms, or tracking cookies.<br>Just privacy-friendly analytics and email.' },
   { file: 'media', eyebrow: 'Media &amp; appearances', title: 'Media.', size: 136,
     sub: 'Talks, interviews, and press with Facundo Franco, founder of ScoutHalo.' },
+
+  // Spanish, for app/es/. Same layout and photos; only the words change.
+  { file: 'es-home', title: 'Facundo<br>Franco.', size: 136,
+    role: 'Fundador y CEO de ScoutHalo', sub: 'Búsqueda con IA de lugares reales.',
+    photo: { src: '/images/facundo-franco-founder-scouthalo.png', w: 260, h: 325, pos: 'center 23%', filter: 'saturate(0.72) contrast(1.04) brightness(0.9)' } },
+  { file: 'es-about', eyebrow: 'Sobre mí', title: 'Facundo<br>Franco.', size: 120,
+    sub: 'De Punta del Este, Uruguay, a fundar ScoutHalo.',
+    photo: { src: '/images/facundo-franco-about.jpg', w: 300, h: 280, pos: 'center' } },
+  { file: 'es-building-scouthalo', eyebrow: 'Creando ScoutHalo', title: 'De una nota<br>a un producto.', size: 92,
+    sub: 'Cómo una idea en mis Notas se convirtió en ScoutNYC, y después en ScoutHalo.',
+    photo: { src: '/images/scouthalo-build-room-uruguay-2026.jpg', w: 255, h: 340, pos: 'center' } },
+  { file: 'es-engineering', eyebrow: 'Ingeniería y producto', title: 'Ingeniería<br>nativa de IA.', size: 104,
+    sub: 'La formación técnica y los sistemas detrás de ScoutHalo.' },
+  { file: 'es-now', eyebrow: 'Ahora', title: 'Ahora.', size: 136,
+    sub: 'Preparando la ronda, formando un equipo fundador y buscando los primeros clientes de ScoutHalo.',
+    photo: { src: '/images/scouthalo-home-mobile-october-2026.webp', w: 240, h: 345, pos: 'center top' } },
+  { file: 'es-privacy', eyebrow: 'Legal', title: 'Privacidad.', size: 128,
+    sub: 'Sin cuentas, formularios ni rastreo.<br>Solo analítica respetuosa y email.' },
+  { file: 'es-media', eyebrow: 'Medios y apariciones', title: 'Medios.', size: 136,
+    sub: 'Charlas, entrevistas y prensa con Facundo Franco, fundador de ScoutHalo.' },
 ];
 const css = `
   html, body { margin: 0 !important; padding: 0 !important; background: #090d10 !important; }

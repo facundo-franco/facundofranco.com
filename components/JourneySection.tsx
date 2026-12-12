@@ -1,26 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { JOURNEY } from "@/lib/journey";
+import { journey } from "@/lib/journey";
+import { href, type Locale } from "@/lib/i18n";
+import { home } from "@/i18n/home";
 import SectionHeader from "./SectionHeader";
 
 // The founder timeline: one line from the first operating job to what comes next.
 // A horizontal rail on desktop, a vertical list on mobile. Each stop links to
 // its full story. The rail fits its container at every width, so it is not a
 // keyboard-focusable scroll region.
-export default function JourneySection() {
+export default function JourneySection({ locale }: { locale: Locale }) {
+  const t = home[locale].journey;
   return (
     <section className="section journey" id="journey" aria-labelledby="journey-title">
       <div className="container">
         <SectionHeader
-          eyebrow="02 · The journey"
-          title="From a note to a company."
+          eyebrow={t.eyebrow}
+          title={t.title}
           titleId="journey-title"
-          intro="How ScoutHalo came together, in the order it happened. Each step links to the full story."
+          intro={t.intro}
         />
 
         <div className="journey-track">
           <ol className="journey-list">
-            {JOURNEY.map((m) => (
+            {journey(locale).map((m) => (
               <li key={m.id} className={`journey-stop${m.next ? " journey-stop-next" : ""}`}>
                 <p className="journey-when">{m.when}</p>
                 <div className="journey-media" aria-hidden={m.image ? undefined : true}>
@@ -44,7 +47,7 @@ export default function JourneySection() {
                 </div>
                 <h3 className="journey-title">
                   {/* The whole stop is clickable through this link */}
-                  <Link href={m.href} className="journey-link">
+                  <Link href={href(locale, m.href)} className="journey-link">
                     {m.title}
                   </Link>
                 </h3>
@@ -55,11 +58,11 @@ export default function JourneySection() {
         </div>
 
         <div className="cta-row journey-ctas">
-          <Link href="/about" className="cta-link">
-            Read my story →
+          <Link href={href(locale, "/about")} className="cta-link">
+            {t.story}
           </Link>
-          <Link href="/building-scouthalo" className="cta-link cta-link-quiet">
-            How ScoutHalo was built →
+          <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
+            {t.built}
           </Link>
         </div>
       </div>

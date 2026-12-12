@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, TouchEvent } from "react";
+import type { Locale } from "@/lib/i18n";
+import { common } from "@/i18n/common";
 
 export type CarouselSlide = {
   src: string;
@@ -17,11 +19,14 @@ export default function StoryCarousel({
   slides,
   caption,
   label,
+  locale,
 }: {
   slides: CarouselSlide[];
   caption?: string;
   label: string;
+  locale: Locale;
 }) {
+  const t = common[locale].carousel;
   const [index, setIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const last = slides.length - 1;
@@ -77,7 +82,7 @@ export default function StoryCarousel({
               className={`story-carousel-slide${i === index ? " is-active" : ""}`}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${slides.length}`}
+              aria-label={`${i + 1} ${t.of} ${slides.length}`}
               aria-hidden={i !== index}
             >
               {/* Same width as the chapter figures; high quality keeps screenshot text crisp. */}
@@ -99,7 +104,7 @@ export default function StoryCarousel({
               type="button"
               className="story-carousel-arrow story-carousel-arrow-prev"
               onClick={() => go(index - 1)}
-              aria-label="Previous screenshot"
+              aria-label={t.previous}
             >
               <Chevron direction="left" />
             </button>
@@ -109,7 +114,7 @@ export default function StoryCarousel({
               type="button"
               className="story-carousel-arrow story-carousel-arrow-next"
               onClick={() => go(index + 1)}
-              aria-label="Next screenshot"
+              aria-label={t.next}
             >
               <Chevron direction="right" />
             </button>

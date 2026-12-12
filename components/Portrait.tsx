@@ -3,9 +3,17 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import { ROLE, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
-export default function Portrait({ priority = false, delay = 120 }: { priority?: boolean; delay?: number }) {
+export default function Portrait({
+  priority = false,
+  delay = 120,
+  alt,
+}: {
+  priority?: boolean;
+  delay?: number;
+  alt: string;
+}) {
   const figureRef = useRef<HTMLElement>(null);
 
   // Entrance is CSS (reveal-load); this effect only adds the subtle parallax.
@@ -49,7 +57,7 @@ export default function Portrait({ priority = false, delay = 120 }: { priority?:
       <div className="portrait-frame">
         <Image
           src={SITE.ogImage}
-          alt={`Facundo Franco, ${ROLE}`}
+          alt={alt}
           fill
           priority={priority}
           fetchPriority={priority ? "high" : undefined}

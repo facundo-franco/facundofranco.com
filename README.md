@@ -24,7 +24,11 @@ npm run lint
 ## Project structure
 
 ```
-app/             routes: layout, pages, sitemap.ts, robots.ts, not-found
+app/(en)/        English routes (URLs unchanged: /, /about, …) + articles
+app/es/          Spanish routes under /es, same slugs
+views/           one shared view per page, rendered by both language trees
+i18n/            all page copy, English and Spanish side by side
+middleware.ts    remembered-language redirects + Spanish 404s
 components/      shared UI + small client components (Reveal, Portrait, Header…)
 content/writing/ articles as .mdx (drafts gitignored)
 lib/             site constants, schema (JSON-LD), metadata, writing loader,
@@ -89,6 +93,32 @@ data with the author referencing the canonical Person.
 - visible only in local `npm run dev` for preview.
 
 Unfinished drafts are also gitignored so they never reach the public repo.
+
+## Languages
+
+The site is in English (default, at `/`) and Spanish (at `/es`).
+
+- **Copy** lives in `i18n/<page>.ts(x)`, with `en` and `es` in one file. The
+  Spanish object is typed from the English one, so a key missing in either
+  language fails the build. Shared data with words in it (`NAV`, `journey.ts`,
+  `media.ts`) uses `{ en, es }` pairs (`Localized` in `lib/i18n.ts`).
+- **Pages** are written once in `views/<Name>Page.tsx` and take a `locale`.
+  `app/(en)/<route>/page.tsx` and `app/es/<route>/page.tsx` are three-line
+  wrappers.
+- **Links** go through `href(locale, "/about")`, which adds `/es` when needed.
+- **Adding a page:** write the view and its `i18n` file, add both wrappers,
+  and add the route to `PAGE_UPDATED` in `lib/site.ts` (the sitemap reads it,
+  and the middleware serves a Spanish 404 for any `/es` path not listed there).
+  Add its social cards in both languages in `scripts/og-cards.cjs`.
+- **Language choice:** the EN / ES switcher in the header and footer stores a
+  `lang` cookie (one year). The middleware then sends that visitor to their
+  language on every page. With no cookie, visitors whose browser prefers
+  Spanish see a small dismissible suggestion. Articles (`/writing/…`) are
+  English only and never redirect.
+- **SEO:** each page has a canonical in its own language, `hreflang` links
+  (en, es, x-default → English), `og:locale`, and both languages in
+  `sitemap.xml`. The Person and Organization JSON-LD stays in English so it
+  matches scouthalo.com.
 
 ## SEO
 

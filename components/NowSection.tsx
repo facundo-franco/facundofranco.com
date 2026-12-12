@@ -1,27 +1,26 @@
 import Link from "next/link";
 import { NOW_UPDATED } from "@/lib/site";
+import { formatDate, href, type Locale } from "@/lib/i18n";
+import { common } from "@/i18n/common";
+import { home } from "@/i18n/home";
 import SectionHeader from "./SectionHeader";
 
-// Current priorities in four lines; the detail lives on /now. Plans, not results.
-const PRIORITIES = [
-  { index: "01", label: "Funding", value: "Preparing to raise the first round, to give ScoutHalo real runway." },
-  { index: "02", label: "Founding team", value: "Finding exceptional early people who want real ownership." },
-  { index: "03", label: "Product", value: "Improving ScoutHalo from how people actually use it." },
-  { index: "04", label: "Customers", value: "Finding the first paying customers, and validating that the demand is real." },
-] as const;
-
-export default function NowSection() {
+// Current priorities in four lines; the detail lives on /now. Copy in i18n/home.ts.
+export default function NowSection({ locale }: { locale: Locale }) {
+  const t = home[locale].now;
   return (
     <section className="section section-compact now" id="now" aria-labelledby="now-title">
       <div className="container">
-        <SectionHeader eyebrow="03 · Now" title="Now." titleId="now-title">
-          <p className="now-updated">Last updated · {NOW_UPDATED}</p>
+        <SectionHeader eyebrow={t.eyebrow} title={t.title} titleId="now-title">
+          <p className="now-updated">
+            {common[locale].lastUpdated} · {formatDate(locale, NOW_UPDATED)}
+          </p>
           <p className="now-lead-text">
-            The product exists. These four things decide what happens to it next.
+            {t.lead}
           </p>
 
           <ol className="now-roadmap">
-            {PRIORITIES.map((p) => (
+            {t.priorities.map((p) => (
               <li key={p.index} className="now-step">
                 <p className="now-step-head">
                   <span className="now-step-index">{p.index}</span>
@@ -33,8 +32,8 @@ export default function NowSection() {
           </ol>
 
           <div className="cta-row">
-            <Link href="/now" className="cta-link">
-              Read the full update →
+            <Link href={href(locale, "/now")} className="cta-link">
+              {t.cta}
             </Link>
           </div>
         </SectionHeader>

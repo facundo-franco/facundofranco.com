@@ -578,8 +578,9 @@ button {
   background: var(--cyan-soft);
 }
 
-/* Five destinations on narrower desktops: tighter gaps and type, no wrapping */
-@media (min-width: 721px) and (max-width: 1000px) {
+/* Five destinations plus EN / ES on narrower desktops: tighter gaps and type,
+   no wrapping */
+@media (min-width: 721px) and (max-width: 1180px) {
   .nav {
     gap: 24px;
   }
@@ -598,6 +599,12 @@ button {
   }
 }
 
+@media (min-width: 721px) and (max-width: 1000px) {
+  .nav-links {
+    gap: 18px;
+  }
+}
+
 /* Five destinations, one of them long, on the narrowest desktops */
 @media (min-width: 721px) and (max-width: 880px) {
   .nav-links {
@@ -610,9 +617,64 @@ button {
   }
 }
 
-/* Narrowest desktops: the FF mark stands in for the name, which stays
-   available to screen readers, so the full menu fits on one line */
-@media (min-width: 721px) and (max-width: 799px) {
+/* Language switcher: EN / ES in small mono, current language in full white.
+   In the header it sits after the menu; on phones, beside the menu button. */
+.nav-links {
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.lang-switch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+
+  color: var(--subtle);
+  text-decoration: none;
+
+  transition: color var(--dur) ease;
+}
+
+.lang-switch a:hover {
+  color: var(--cyan);
+}
+
+.lang-switch a[aria-current] {
+  color: var(--text);
+}
+
+.lang-switch-sep {
+  color: var(--border);
+}
+
+.lang-switch-header {
+  flex: none;
+  margin-left: -6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border-soft);
+}
+
+/* Narrow desktops: the FF mark stands in for the name, which stays
+   available to screen readers, so the full menu fits on one line.
+   The Spanish labels are longer, so Spanish needs this sooner. */
+@media (min-width: 721px) and (max-width: 940px) {
   .brand-name {
     position: absolute;
     width: 1px;
@@ -620,6 +682,28 @@ button {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1060px) {
+  html[lang="es"] .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 800px) {
+  html[lang="es"] .nav-links {
+    gap: 12px;
+  }
+
+  html[lang="es"] .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.05em;
   }
 }
 
@@ -1983,6 +2067,15 @@ button {
   color: var(--cyan);
 }
 
+.footer-legal .lang-switch {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.footer-legal .lang-switch a[aria-current] {
+  color: var(--text);
+}
+
 @media (max-width: 940px) {
   .footer-content {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3265,6 +3358,13 @@ button {
 
   .nav-toggle {
     display: inline-grid;
+  }
+
+  .lang-switch-header {
+    margin-left: auto;
+    margin-right: -8px;
+    padding-left: 0;
+    border-left: 0;
   }
 
   /* Menu panel: opaque, full width, directly under the header */
@@ -5496,5 +5596,99 @@ button {
 
   .eng-geo-list li {
     align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Spanish suggestion: a small card in the corner, shown once to visitors whose
+   browser prefers Spanish. Never covers the header or the hero copy.
+   -------------------------------------------------------------------------- */
+.lang-suggest {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 90;
+
+  width: min(340px, calc(100vw - 32px));
+  padding: 18px 20px 14px;
+
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(99, 217, 232, 0.55);
+  background: var(--surface);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+
+  animation: lang-suggest-in 420ms var(--ease) both;
+}
+
+.lang-suggest-text {
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.lang-suggest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.lang-suggest-go,
+.lang-suggest-dismiss {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition: color var(--dur) ease;
+}
+
+.lang-suggest-go {
+  color: var(--cyan);
+}
+
+.lang-suggest-go:hover {
+  color: var(--text);
+}
+
+.lang-suggest-dismiss {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--subtle);
+  cursor: pointer;
+}
+
+.lang-suggest-dismiss:hover {
+  color: var(--text);
+}
+
+@keyframes lang-suggest-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-suggest {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .lang-suggest {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
   }
 }

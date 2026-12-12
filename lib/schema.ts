@@ -1,6 +1,9 @@
 // Reusable JSON-LD builders. One canonical Person, one ScoutHalo Organization,
-// referenced by @id, never duplicated by hand.
-import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE } from "./site";
+// referenced by @id, never duplicated by hand. Person and Organization stay in
+// English on both languages: scouthalo.com publishes the same nodes, word for
+// word. Page nodes carry each language's URL, name and inLanguage.
+import { IDS, PAGE_UPDATED, ROLE, SAME_AS, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
+import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
 
@@ -78,7 +81,7 @@ export function websiteNode(): Node {
     name: SITE.name,
     alternateName: "facundofranco.com",
     description: SITE.description,
-    inLanguage: "en",
+    inLanguage: [...LOCALES],
     publisher: personRef(),
     about: personRef(),
   };
@@ -88,17 +91,21 @@ const graph = (nodes: Node[]) => ({ "@context": "https://schema.org", "@graph": 
 
 // The homepage is the canonical profile: a ProfilePage about the Person, so
 // name searches have one clear page to resolve to.
-export function homeGraph() {
-  const url = `${SITE.url}/`;
+// The page's URL in a language, and the URL of every language version.
+const pageUrl = (locale: Locale, path: string) => SITE.url + href(locale, path);
+const lang = (locale: Locale) => HTML_LANG[locale];
+
+export function homeGraph(locale: Locale) {
+  const url = pageUrl(locale, "/");
   return graph([
     websiteNode(),
     {
       "@type": "ProfilePage",
       "@id": `${url}#webpage`,
       url,
-      name: SITE.title,
-      description: SITE.description,
-      inLanguage: "en",
+      name: SITE_L[locale].title,
+      description: SITE_L[locale].description,
+      inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       mainEntity: personRef(),
       primaryImageOfPage: { "@id": `${SITE.url}/#portrait` },
@@ -110,15 +117,15 @@ export function homeGraph() {
 }
 
 // /about: a ProfilePage whose subject is the canonical Person.
-export function aboutGraph() {
-  const url = `${SITE.url}/about`;
+export function aboutGraph(locale: Locale) {
+  const url = pageUrl(locale, "/about");
   return graph([
     {
       "@type": "ProfilePage",
       "@id": `${url}#webpage`,
       url,
-      name: "About Facundo Franco",
-      inLanguage: "en",
+      name: locale === "es" ? "Sobre Facundo Franco" : "About Facundo Franco",
+      inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       mainEntity: personRef(),
       dateModified: PAGE_UPDATED["/about"],
@@ -130,19 +137,21 @@ export function aboutGraph() {
 
 // /building-scouthalo: the founder story, as an Article by the Person.
 export function storyGraph({
+  locale,
   headline,
   description,
   image,
   datePublished,
   dateModified,
 }: {
+  locale: Locale;
   headline: string;
   description: string;
   image: string;
   datePublished: string;
   dateModified: string;
 }) {
-  const url = `${SITE.url}/building-scouthalo`;
+  const url = pageUrl(locale, "/building-scouthalo");
   return graph([
     {
       "@type": "Article",
@@ -154,7 +163,7 @@ export function storyGraph({
       image: SITE.url + image,
       datePublished,
       dateModified,
-      inLanguage: "en",
+      inLanguage: lang(locale),
       author: personRef(),
       publisher: personRef(),
       about: { "@id": IDS.scouthalo },
@@ -236,15 +245,18 @@ function appearanceNode(a: Appearance, pageUrl: string): Node {
   };
 }
 
-export function mediaGraph(items: Appearance[]) {
-  const url = `${SITE.url}/media`;
+export function mediaGraph(items: Appearance[], locale: Locale) {
+  const url = pageUrl(locale, "/media");
   return graph([
     {
       "@type": "CollectionPage",
       "@id": `${url}#webpage`,
       url,
-      name: "Facundo Franco: Talks, Interviews & Press",
-      inLanguage: "en",
+      name:
+        locale === "es"
+          ? "Facundo Franco: charlas, entrevistas y prensa"
+          : "Facundo Franco: Talks, Interviews & Press",
+      inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       about: personRef(),
       hasPart: items.map((a) => ({ "@id": `${url}#${a.id}` })),
@@ -257,8 +269,16 @@ export function mediaGraph(items: Appearance[]) {
 
 // /engineering: a WebPage about the Person's technical background and the
 // systems behind ScoutHalo.
-export function engineeringGraph({ name, description }: { name: string; description: string }) {
-  const url = `${SITE.url}/engineering`;
+export function engineeringGraph({
+  name,
+  description,
+  locale,
+}: {
+  name: string;
+  description: string;
+  locale: Locale;
+}) {
+  const url = pageUrl(locale, "/engineering");
   return graph([
     {
       "@type": "WebPage",
@@ -266,7 +286,7 @@ export function engineeringGraph({ name, description }: { name: string; descript
       url,
       name,
       description,
-      inLanguage: "en",
+      inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       about: personRef(),
       mentions: { "@id": IDS.scouthalo },

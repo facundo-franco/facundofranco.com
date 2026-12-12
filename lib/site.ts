@@ -1,4 +1,7 @@
 // Central site constants. Everything that could change lives here.
+// English values feed structured data (shared with scouthalo.com, so they stay
+// in English); the *_L versions are the same facts in every language.
+import type { Localized } from "./i18n";
 
 export const SITE = {
   url: "https://facundofranco.com",
@@ -15,17 +18,45 @@ export const SITE = {
 
 // Founder role, used verbatim wherever the site names it.
 export const ROLE = "Founder & CEO of ScoutHalo";
+export const ROLE_L: Localized = { en: ROLE, es: "Fundador y CEO de ScoutHalo" };
 
 // ScoutHalo's one-line positioning, as scouthalo.com states it (Nov 2026).
 export const SCOUTHALO_TAGLINE = "Find the right place. Know why it fits.";
+export const SCOUTHALO_TAGLINE_L: Localized = {
+  en: SCOUTHALO_TAGLINE,
+  es: "Encuentra el lugar indicado. Entiende por qué encaja.",
+};
 
 // ScoutHalo in a phrase, used wherever the site names what it is.
 export const SCOUTHALO_WHAT = "AI search for real-world places";
+export const SCOUTHALO_WHAT_L: Localized = {
+  en: SCOUTHALO_WHAT,
+  es: "búsqueda con IA de lugares reales",
+};
 
 // The press bio, in the third person, on /about#press and in /llms.txt. Only
 // facts the site already tells; update it when they change.
 export const BIO_LINE = `Facundo Franco is the founder and CEO of ScoutHalo, ${SCOUTHALO_WHAT}.`;
 export const BIO = `${BIO_LINE} Born in Montevideo in 2001 and raised in Punta del Este, Uruguay, he taught himself software development through Udemy courses and about 20 hands-on projects around 2023–2024, and spent a year and a half running day-to-day operations for a Mercado Libre seller in Montevideo. From March to June 2026 he built Sella, his first AI product, a sales assistant for e-commerce, while starting ScoutHalo, which he developed over about five months of focused work, from April to September 2026, by directing AI coding agents. ScoutHalo, Inc. was incorporated in Delaware in September 2026. That month he gave his first public talk, a DataCamp webinar on becoming an AI agent operator. He is currently based in Uruguay. Next stop: San Francisco.`;
+
+// The press bio in Spanish, on /es/about#press. Same facts as BIO.
+export const BIO_L: Localized<{ line: string; bio: string }> = {
+  en: { line: BIO_LINE, bio: BIO },
+  es: {
+    line: `Facundo Franco es el fundador y CEO de ScoutHalo, ${SCOUTHALO_WHAT_L.es}.`,
+    bio: `Facundo Franco es el fundador y CEO de ScoutHalo, ${SCOUTHALO_WHAT_L.es}. Nacido en Montevideo en 2001 y criado en Punta del Este, Uruguay, aprendió desarrollo de software por su cuenta con cursos de Udemy y unos 20 proyectos prácticos entre 2023 y 2024, y pasó un año y medio a cargo de las operaciones diarias de un vendedor de Mercado Libre en Montevideo. Entre marzo y junio de 2026 creó Sella, su primer producto de IA, un asistente de ventas para e-commerce, mientras empezaba ScoutHalo, que desarrolló durante unos cinco meses de trabajo concentrado, de abril a septiembre de 2026, dirigiendo agentes de programación con IA. ScoutHalo, Inc. se constituyó en Delaware en septiembre de 2026. Ese mismo mes dio su primera charla pública, un webinar de DataCamp sobre cómo convertirse en operador de agentes de IA. Actualmente vive en Uruguay. Próxima parada: San Francisco.`,
+  },
+};
+
+// The site's own title and description, per language.
+export const SITE_L: Localized<{ title: string; description: string }> = {
+  en: { title: SITE.title, description: SITE.description },
+  es: {
+    title: "Facundo Franco | Fundador y CEO de ScoutHalo",
+    description:
+      "Facundo Franco es un fundador uruguayo y el CEO de ScoutHalo, búsqueda con IA de lugares reales. La historia hasta ahora, lo que está construido y lo que viene.",
+  },
+};
 
 // The Person @id matches the founder reference published by scouthalo.com.
 // The Organization @id is the one scouthalo.com itself publishes; it is an
@@ -59,13 +90,15 @@ export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 // always marked external (↗). Contact jumps to the homepage's Get in touch.
 // /media (talks, interviews, press) is linked from the footer, /about and the
 // story, not the header.
-export const NAV = [
-  { label: "About", href: "/about", kind: "page" },
-  { label: "Building ScoutHalo", href: "/building-scouthalo", kind: "page" },
-  { label: "Engineering & Product", href: "/engineering", kind: "page" },
-  { label: "Now", href: "/now", kind: "page" },
-  { label: "Contact", href: "/#contact", kind: "connect" },
-] as const;
+// Paths are the English ones; components localize them with href() from
+// lib/i18n.
+export const NAV: { label: Localized; href: string; kind: "page" | "connect" }[] = [
+  { label: { en: "About", es: "Sobre mí" }, href: "/about", kind: "page" },
+  { label: { en: "Building ScoutHalo", es: "Creando ScoutHalo" }, href: "/building-scouthalo", kind: "page" },
+  { label: { en: "Engineering & Product", es: "Ingeniería y producto" }, href: "/engineering", kind: "page" },
+  { label: { en: "Now", es: "Ahora" }, href: "/now", kind: "page" },
+  { label: { en: "Contact", es: "Contacto" }, href: "/#contact", kind: "connect" },
+];
 
 // Prefilled subjects so each audience's email is easy to triage.
 export const mailto = (subject?: string) =>
@@ -92,18 +125,19 @@ export const SAME_AS: string[] = SOCIALS.map((s) => s.href);
 export const X_HANDLE = "@facundofranco_";
 
 
-// The /now page's "last updated" stamp, also shown in the homepage's Now
-// section. Update it whenever a priority moves.
-export const NOW_UPDATED = "December 2026";
+// The /now page's "last updated" stamp (year-month), also shown in the
+// homepage's Now section, formatted per language. Update it whenever a
+// priority moves.
+export const NOW_UPDATED = "2026-12";
 
 // Last meaningful content change per page (ISO dates). Feeds sitemap.xml and
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
-  "/": "2026-12-11",
-  "/about": "2026-12-11",
-  "/building-scouthalo": "2026-12-11",
-  "/engineering": "2026-12-11",
-  "/now": "2026-12-11",
-  "/media": "2026-12-11",
-  "/privacy": "2026-12-11",
+  "/": "2026-12-12",
+  "/about": "2026-12-12",
+  "/building-scouthalo": "2026-12-12",
+  "/engineering": "2026-12-12",
+  "/now": "2026-12-12",
+  "/media": "2026-12-12",
+  "/privacy": "2026-12-12",
 } as const;

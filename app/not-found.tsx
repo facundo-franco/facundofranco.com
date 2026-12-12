@@ -1,46 +1,23 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { SCOUTHALO_URL } from "@/lib/site";
+import Script from "next/script";
+import "@/styles/globals.css";
+import RootDocument from "@/components/RootDocument";
+import NotFoundPage, { notFoundMetadata } from "@/views/NotFoundPage";
 
-// Not indexed, but its links are still followed. (Next also adds its own
-// `noindex` tag to not-found responses; this replaces the inherited default.)
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: true },
-};
-
-const DESTINATIONS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Building ScoutHalo", href: "/building-scouthalo" },
-  { label: "Now", href: "/now" },
-] as const;
+// Any URL that matches no page. English; missing /es/… URLs are sent by
+// middleware.ts to app/es/404, which renders app/es/not-found.tsx instead.
+export const metadata = notFoundMetadata("en");
 
 export default function NotFound() {
   return (
-    <main id="main" className="notfound">
-      <div className="container notfound-inner">
-        <p className="eyebrow">404 · Not found</p>
-        <h1>Nothing here.</h1>
-        <p className="notfound-text">
-          This page doesn&apos;t exist, or it has moved. One of these should get you back on track.
-        </p>
-        <nav className="cta-row" aria-label="Main pages">
-          {DESTINATIONS.map((d) => (
-            <Link key={d.href} href={d.href} className="cta-link">
-              {d.label} →
-            </Link>
-          ))}
-          <a
-            href={SCOUTHALO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-link cta-link-quiet"
-          >
-            scouthalo.com ↗
-          </a>
-        </nav>
-      </div>
-    </main>
+    <RootDocument
+      locale="en"
+      jsClass={
+        <Script id="js-class" strategy="beforeInteractive">
+          {`document.documentElement.className += " js"`}
+        </Script>
+      }
+    >
+      <NotFoundPage locale="en" />
+    </RootDocument>
   );
 }

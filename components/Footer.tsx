@@ -8,18 +8,21 @@ import {
   IconMail,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
-import { EMAIL, GITHUB_URL, NAV, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SOCIALS } from "@/lib/site";
+import { EMAIL, GITHUB_URL, NAV, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SOCIALS } from "@/lib/site";
+import { href, type Locale, type Localized } from "@/lib/i18n";
+import { common } from "@/i18n/common";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 type IconProps = { size?: number; stroke?: number; "aria-hidden"?: boolean };
 
 // The header's pages, then Media (talks, interviews, press), Contact and the
 // product site, marked external.
-const FOOTER_NAV = [
+const FOOTER_NAV: { label: Localized; href: string; kind: "page" | "connect" | "external" }[] = [
   ...NAV.filter((n) => n.kind === "page"),
-  { label: "Media", href: "/media", kind: "page" },
+  { label: { en: "Media", es: "Medios" }, href: "/media", kind: "page" },
   ...NAV.filter((n) => n.kind !== "page"),
-  { label: "scouthalo.com ↗", href: SCOUTHALO_URL, kind: "external" },
-] as const;
+  { label: { en: "scouthalo.com ↗", es: "scouthalo.com ↗" }, href: SCOUTHALO_URL, kind: "external" },
+];
 
 const hrefOf = (label: string) => SOCIALS.find((c) => c.label === label)?.href ?? "";
 
@@ -33,7 +36,8 @@ const FOOTER_SOCIALS: { label: string; href: string; Icon: ComponentType<IconPro
   { label: "Email", href: `mailto:${EMAIL}`, Icon: IconMail },
 ];
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = common[locale].footer;
   return (
     <footer className="site-footer">
       <div className="footer-container">
@@ -46,34 +50,34 @@ export default function Footer() {
               <p className="footer-name">Facundo Franco</p>
             </div>
             <p>
-              Founder &amp; CEO of{" "}
+              {t.founderOf}{" "}
               <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer">
                 ScoutHalo
               </a>
               .
               <br />
-              {SCOUTHALO_TAGLINE}
+              {SCOUTHALO_TAGLINE_L[locale]}
             </p>
           </div>
 
           <div className="footer-group">
-            <p className="footer-label">Navigate</p>
-            <nav className="footer-nav" aria-label="Site">
+            <p className="footer-label">{t.navigate}</p>
+            <nav className="footer-nav" aria-label={t.site}>
               {/* Same destinations as the header, plus the product site */}
               {FOOTER_NAV.map((n) =>
                 n.kind === "page" ? (
-                  <Link key={n.href} href={n.href}>
-                    {n.label}
+                  <Link key={n.href} href={href(locale, n.href)}>
+                    {n.label[locale]}
                   </Link>
                 ) : (
                   <a
                     key={n.href}
-                    href={n.href}
+                    href={href(locale, n.href)}
                     {...(n.kind === "external"
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                   >
-                    {n.label}
+                    {n.label[locale]}
                   </a>
                 )
               )}
@@ -81,20 +85,20 @@ export default function Footer() {
           </div>
 
           <div className="footer-group">
-            <p className="footer-label">Connect</p>
-            <nav className="footer-social" aria-label="Connect">
+            <p className="footer-label">{t.connect}</p>
+            <nav className="footer-social" aria-label={t.connect}>
               {FOOTER_SOCIALS.map(({ label, href, Icon }) => {
                 const isEmail = href.startsWith("mailto:");
                 return (
                   <a
                     key={label}
                     href={href}
-                    aria-label={label}
+                    aria-label={label === "Email" ? t.email : label}
                     className={isEmail ? "footer-social-email" : undefined}
                     {...(isEmail ? {} : { target: "_blank", rel: "me noopener noreferrer" })}
                   >
                     <Icon size={18} stroke={1.5} aria-hidden />
-                    <span className="footer-social-label">{label}</span>
+                    <span className="footer-social-label">{label === "Email" ? t.email : label}</span>
                   </a>
                 );
               })}
@@ -105,8 +109,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Facundo Franco</span>
           <span className="footer-legal">
-            <span>Built from Uruguay.</span>
-            <Link href="/privacy">Privacy</Link>
+            <span>{t.builtFrom}</span>
+            <Link href={href(locale, "/privacy")}>{t.privacy}</Link>
+            <LanguageSwitcher locale={locale} label={common[locale].language} />
           </span>
         </div>
       </div>

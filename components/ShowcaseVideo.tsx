@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { common } from "@/i18n/common";
 
 // Muted, looping product video. It loads nothing until it nears the viewport
 // (preload="none" + poster), plays only while visible, and pauses off-screen.
@@ -11,11 +13,13 @@ export default function ShowcaseVideo({
   sources,
   poster,
   label,
+  locale,
 }: {
   /** In order of preference; the browser downloads only the first it can play. */
   sources: { src: string; type: string }[];
   poster: string;
   label: string;
+  locale: Locale;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -78,7 +82,7 @@ export default function ShowcaseVideo({
         type="button"
         className="showcase-video-toggle icon-button"
         onClick={toggle}
-        aria-label={playing ? "Pause video" : "Play video"}
+        aria-label={playing ? common[locale].video.pause : common[locale].video.play}
       >
         {playing ? (
           <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">

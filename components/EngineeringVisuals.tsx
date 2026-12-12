@@ -4,7 +4,16 @@
 
 // Hero: a place at the centre of concentric search rings, linked to the
 // sources and evidence around it.
-export function HeroDiagram() {
+type HeroLabels = {
+  query: string;
+  queryDetail: string;
+  evidence: string;
+  evidenceDetail: string;
+  candidates: string;
+  place: string;
+};
+
+export function HeroDiagram({ labels }: { labels: HeroLabels }) {
   const c = 260;
   // Nodes on the rings: [angle in degrees, ring radius, verified?]
   const nodes: [number, number, boolean][] = [
@@ -90,12 +99,12 @@ export function HeroDiagram() {
       <circle className="eng-svg-center" cx={c} cy={c} r="7" />
 
       <g className="eng-svg-label">
-        <text x="40" y="58">QUERY</text>
-        <text x="40" y="74" className="eng-svg-label-dim">intent · constraints</text>
-        <text x="480" y="58" textAnchor="end">EVIDENCE</text>
-        <text x="480" y="74" textAnchor="end" className="eng-svg-label-dim">sources · confidence</text>
-        <text x="40" y="486">CANDIDATES</text>
-        <text x="480" y="486" textAnchor="end">PLACE</text>
+        <text x="40" y="58">{labels.query}</text>
+        <text x="40" y="74" className="eng-svg-label-dim">{labels.queryDetail}</text>
+        <text x="480" y="58" textAnchor="end">{labels.evidence}</text>
+        <text x="480" y="74" textAnchor="end" className="eng-svg-label-dim">{labels.evidenceDetail}</text>
+        <text x="40" y="486">{labels.candidates}</text>
+        <text x="480" y="486" textAnchor="end">{labels.place}</text>
       </g>
     </svg>
   );
@@ -103,7 +112,7 @@ export function HeroDiagram() {
 
 // Landmark visibility: candidate places around a landmark, each with a line
 // of sight that is confirmed, unverified or obstructed.
-export function LandmarkDiagram() {
+export function LandmarkDiagram({ label }: { label: string }) {
   const L = { x: 330, y: 92 };
   const confirmed = [
     { x: 92, y: 232 },
@@ -181,7 +190,7 @@ export function LandmarkDiagram() {
       />
 
       <g className="eng-svg-label">
-        <text x={L.x + 22} y={L.y - 26}>LANDMARK</text>
+        <text x={L.x + 22} y={L.y - 26}>{label}</text>
       </g>
     </svg>
   );

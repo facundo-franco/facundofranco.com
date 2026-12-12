@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
-import { ROLE } from "@/lib/site";
+import { ROLE_L } from "@/lib/site";
+import type { Locale } from "@/lib/i18n";
+import { home } from "@/i18n/home";
 import MagneticButton from "./MagneticButton";
 import Portrait from "./Portrait";
 
@@ -7,12 +9,13 @@ import Portrait from "./Portrait";
 // paints immediately.
 const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-export default function Hero() {
+export default function Hero({ locale }: { locale: Locale }) {
+  const t = home[locale].hero;
   return (
     <section className="hero" id="top">
       <div className="container hero-layout">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow reveal-load">{ROLE}</p>
+          <p className="eyebrow hero-eyebrow reveal-load">{ROLE_L[locale]}</p>
 
           {/* The space before <br> keeps the accessible name "Facundo Franco." */}
           <h1 className="reveal-load" style={d(40)}>
@@ -21,23 +24,22 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description reveal-load" style={d(80)}>
-            I&apos;m a founder from Uruguay, with a background in software development,
-            e&#8209;commerce and visual design. Today I&apos;m building <strong>ScoutHalo</strong>{" "}
-            full-time: AI search that finds real-world places for what you need, and tells you
-            why they fit.
+            {t.before}
+            <strong>ScoutHalo</strong>
+            {t.after}
           </p>
 
           <div className="hero-actions reveal-load" style={d(160)}>
             <MagneticButton href="#building" external={false} className="button button-primary">
-              See what I&apos;m building ↓
+              {t.primary}
             </MagneticButton>
             <a href="#contact" className="button button-secondary">
-              Get in touch
+              {t.secondary}
             </a>
           </div>
         </div>
 
-        <Portrait priority delay={120} />
+        <Portrait priority delay={120} alt={`Facundo Franco, ${ROLE_L[locale]}`} />
       </div>
     </section>
   );

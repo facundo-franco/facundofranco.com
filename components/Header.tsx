@@ -5,8 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FocusEvent } from "react";
 import { NAV } from "@/lib/site";
+import { href, type Locale } from "@/lib/i18n";
+import { common } from "@/i18n/common";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
+  const t = common[locale];
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -37,7 +41,7 @@ export default function Header() {
     };
   }, []);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
   // Tabbing out of the header closes the menu instead of leaving it over the page.
   // Only when focus lands on something else: a null relatedTarget can be a click
@@ -49,14 +53,16 @@ export default function Header() {
 
   return (
     <header className={`site-header${open ? " nav-open" : ""}`} onBlur={onBlur}>
-      <nav className="nav container" aria-label="Main navigation">
+      <nav className="nav container" aria-label={t.mainNav}>
         {/* Accessible name is the visible name; the monogram is decorative */}
-        <Link href="/" className="brand">
+        <Link href={href(locale, "/")} className="brand">
           <span className="brand-mark" aria-hidden="true">
             FF
           </span>
           <span className="brand-name">Facundo Franco</span>
         </Link>
+
+        <LanguageSwitcher locale={locale} label={t.language} className="lang-switch-header" />
 
         <button
           ref={toggleRef}
@@ -64,7 +70,7 @@ export default function Header() {
           type="button"
           aria-expanded={open}
           aria-controls="primary-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t.closeMenu : t.openMenu}
           onClick={() => setOpen((o) => !o)}
         >
           <span className="nav-toggle-bar" />
@@ -75,16 +81,16 @@ export default function Header() {
             <li key={item.href} className={item.kind === "connect" ? "nav-connect" : undefined}>
               {item.kind === "page" ? (
                 <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+                  href={href(locale, item.href)}
+                  aria-current={isActive(href(locale, item.href)) ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {item.label}
+                  {item.label[locale]}
                 </Link>
               ) : (
                 // Contact: a hash link to the homepage's Get in touch section
-                <a href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
+                <a href={href(locale, item.href)} onClick={() => setOpen(false)}>
+                  {item.label[locale]}
                 </a>
               )}
             </li>

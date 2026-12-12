@@ -1,59 +1,44 @@
 import Link from "next/link";
 import { EMAIL, SOCIALS, mailto } from "@/lib/site";
+import { href, type Locale } from "@/lib/i18n";
+import { home } from "@/i18n/home";
 import SectionHeader from "./SectionHeader";
 
-// Who I want to hear from, and how. General on purpose: no round size, terms,
-// or traction beyond what the site states elsewhere.
-const AUDIENCES = [
-  {
-    id: "investors",
-    label: "Investors",
-    title: "ScoutHalo's first round.",
-    text: "I'm preparing to raise ScoutHalo's first round, to give it the runway to find its customers and build the team. If you invest at this stage, I'd be glad to talk.",
-    cta: { label: "Email me about investing", href: mailto("Investing in ScoutHalo") },
-  },
-  {
-    id: "founding-team",
-    label: "Founding team",
-    title: "Help build it.",
-    text: "I'm looking for a few exceptional early people who want to own a big part of the product and the company.",
-    cta: { label: "What I'm looking for", href: "/now#team", internal: true },
-  },
-  {
-    id: "founders",
-    label: "Founders",
-    title: "Compare notes.",
-    text: "If you're building something of your own, especially with AI, or you've been where I am now, I'd like to hear from you.",
-    cta: { label: "Say hello", href: mailto("Hello") },
-  },
-] as const;
+// Who I want to hear from, and how (copy in i18n/home.ts). Email subjects
+// stay in English, so messages are easy to triage.
+const CTA: Record<string, { href: string; internal?: boolean }> = {
+  investors: { href: mailto("Investing in ScoutHalo") },
+  "founding-team": { href: "/now#team", internal: true },
+  founders: { href: mailto("Hello") },
+};
 
 const linkedin = SOCIALS.find((s) => s.label === "LinkedIn")?.href;
 
-export default function ContactSection() {
+export default function ContactSection({ locale }: { locale: Locale }) {
+  const t = home[locale].contact;
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
         <SectionHeader
-          eyebrow="04 · Get in touch"
-          title="Get in touch."
+          eyebrow={t.eyebrow}
+          title={t.title}
           titleId="contact-title"
-          intro="Email reaches me directly. Tell me who you are and why you're writing."
+          intro={t.intro}
         />
 
         <ul className="contact-grid">
-          {AUDIENCES.map((a) => (
+          {t.audiences.map((a) => (
             <li key={a.id} className="contact-card">
               <p className="contact-label">{a.label}</p>
               <h3 className="contact-title">{a.title}</h3>
               <p className="contact-text">{a.text}</p>
-              {"internal" in a ? (
-                <Link href={a.cta.href} className="cta-link">
-                  {a.cta.label} →
+              {CTA[a.id].internal ? (
+                <Link href={href(locale, CTA[a.id].href)} className="cta-link">
+                  {a.cta} →
                 </Link>
               ) : (
-                <a href={a.cta.href} className="cta-link">
-                  {a.cta.label} →
+                <a href={CTA[a.id].href} className="cta-link">
+                  {a.cta} →
                 </a>
               )}
             </li>
@@ -61,17 +46,17 @@ export default function ContactSection() {
         </ul>
 
         <div className="contact-direct">
-          <p className="contact-direct-label">Email</p>
+          <p className="contact-direct-label">{t.email}</p>
           <a href={mailto()} className="contact-email">
             {EMAIL}
           </a>
           {linkedin ? (
             <a href={linkedin} target="_blank" rel="me noopener noreferrer" className="cta-link cta-link-quiet">
-              Or find me on LinkedIn ↗
+              {t.linkedin}
             </a>
           ) : null}
-          <Link href="/about#press" className="cta-link cta-link-quiet">
-            Press kit →
+          <Link href={href(locale, "/about#press")} className="cta-link cta-link-quiet">
+            {t.press}
           </Link>
         </div>
       </div>

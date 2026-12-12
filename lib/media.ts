@@ -1,11 +1,14 @@
 // Media and appearances: talks, webinars, TV, podcasts, interviews and press,
 // newest first, listed on /media. Only confirmed facts: a link is set only
 // when it is verified, and no audience figure is shown until its source is
-// confirmed. To add one, add an entry here; the page, its structured data and
-// /llms.txt follow.
+// confirmed. To add one, add an entry here, with its text in English and
+// Spanish; the page, its structured data and /llms.txt follow.
+
+import { formatDate, type Locale, type Localized } from "./i18n";
 
 export type AppearanceKind = "talk" | "webinar" | "tv" | "podcast" | "interview" | "press";
 
+// One appearance in one language: what the page, the schema and llms.txt use.
 export type Appearance = {
   id: string;
   kind: AppearanceKind;
@@ -16,7 +19,7 @@ export type Appearance = {
   /** Short label beside the outlet, e.g. "Webinar · First public talk". */
   format: string;
   summary: string;
-  /** Display date and the same date as ISO, for structured data. */
+  /** Display date, and the same date as ISO, for structured data. */
   date: string;
   isoDate: string;
   /** Overrides the "Date" label, e.g. "Airs" before a broadcast. */
@@ -40,31 +43,61 @@ export type Appearance = {
   };
 };
 
-// The link's label when an entry sets none.
-export const DEFAULT_URL_LABEL: Record<AppearanceKind, string> = {
-  talk: "Watch the recording",
-  webinar: "Watch the recording",
-  tv: "Watch the interview",
-  podcast: "Listen to the episode",
-  interview: "Read the interview",
-  press: "Read the article",
+// As written below: every visible text in each language. The date is given
+// once, as ISO, and formatted per language.
+type AppearanceSource = {
+  id: string;
+  kind: AppearanceKind;
+  outlet: string;
+  title: Localized;
+  format: Localized;
+  summary: Localized;
+  isoDate: string;
+  dateLabel?: Localized;
+  location?: Localized;
+  audience?: { value: Localized; label: Localized };
+  url?: string;
+  urlLabel?: Localized;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: Localized;
+    caption?: Localized;
+    href?: string;
+    hrefLabel?: Localized;
+  };
 };
 
-export const APPEARANCES: Appearance[] = [
+// The link's label when an entry sets none.
+export const DEFAULT_URL_LABEL: Record<AppearanceKind, Localized> = {
+  talk: { en: "Watch the recording", es: "Ver la grabación" },
+  webinar: { en: "Watch the recording", es: "Ver la grabación" },
+  tv: { en: "Watch the interview", es: "Ver la entrevista" },
+  podcast: { en: "Listen to the episode", es: "Escuchar el episodio" },
+  interview: { en: "Read the interview", es: "Leer la entrevista" },
+  press: { en: "Read the article", es: "Leer el artículo" },
+};
+
+const APPEARANCES: AppearanceSource[] = [
   {
     id: "datacamp-ai-agent-operator",
     kind: "webinar",
     outlet: "DataCamp",
-    title: "Becoming an AI Agent Operator.",
-    format: "Webinar · First public talk",
-    summary:
-      "My first time speaking in public: a DataCamp webinar about building and operating AI agents in real-world workflows, where I shared what I'd learned building ScoutHalo by directing AI coding agents.",
-    date: "September 11, 2026",
+    title: {
+      en: "Becoming an AI Agent Operator.",
+      es: "Cómo convertirse en operador de agentes de IA.",
+    },
+    format: { en: "Webinar · First public talk", es: "Webinar · Primera charla pública" },
+    summary: {
+      en: "My first time speaking in public: a DataCamp webinar about building and operating AI agents in real-world workflows, where I shared what I'd learned building ScoutHalo by directing AI coding agents.",
+      es: "La primera vez que hablé en público: un webinar de DataCamp sobre cómo construir y operar agentes de IA en flujos de trabajo reales, donde compartí lo que había aprendido construyendo ScoutHalo al dirigir agentes de programación con IA.",
+    },
     isoDate: "2026-09-11",
-    location: "Online",
+    location: { en: "Online", es: "Online" },
     // DataCamp's official on-demand page; the replay opens after a free sign-up.
     url: "https://www.datacamp.com/resources/webinars/how-to-become-an-ai-agent-operator",
-    urlLabel: "Watch on DataCamp",
+    urlLabel: { en: "Watch on DataCamp", es: "Ver en DataCamp" },
     // The live-session frame from Facundo's post on X, cropped to the session
     // itself. Its on-screen counter is a moment in time, so the caption says
     // when; the full post stays one click away.
@@ -72,27 +105,47 @@ export const APPEARANCES: Appearance[] = [
       src: "/images/datacamp-session-live.png",
       width: 552,
       height: 295,
-      alt: "The live DataCamp webinar “How to Become an AI Agent Operator”, 27 minutes in: four speakers on video, including Facundo Franco, with the audience chat alongside.",
-      caption: "The live session, 27 minutes in.",
+      alt: {
+        en: "The live DataCamp webinar “How to Become an AI Agent Operator”, 27 minutes in: four speakers on video, including Facundo Franco, with the audience chat alongside.",
+        es: "El webinar en vivo de DataCamp “How to Become an AI Agent Operator”, a los 27 minutos: cuatro oradores en video, entre ellos Facundo Franco, con el chat del público al costado.",
+      },
+      caption: { en: "The live session, 27 minutes in.", es: "La sesión en vivo, a los 27 minutos." },
       href: "https://x.com/facundofranco_/status/2098448293063807117",
-      hrefLabel: "View the post on X",
+      hrefLabel: { en: "View the post on X", es: "Ver la publicación en X" },
     },
   },
 ];
 
-// What Facundo speaks about, each grounded in what the site already tells.
-export const TOPICS = [
-  {
-    title: "Building with AI coding agents",
-    text: "How a self-taught builder, trained through Udemy and about 20 hands-on projects, took ScoutHalo from concept to a functioning product in about five months, coordinating up to five parallel AI coding agents, occasionally seven.",
-    link: { href: "/engineering", label: "How ScoutHalo is built" },
-  },
-  {
-    title: "AI search for the physical world",
-    text: "Why maps and reviews can't tell you whether a place fits what you need, and how ScoutHalo uses AI to find real places and explain the fit.",
-  },
-  {
-    title: "Founding from Uruguay",
-    text: "An unconventional path from e-commerce operations to a Delaware company, built from one small room in Uruguay.",
-  },
-] as const;
+/** The appearances in one language, newest first. */
+export function appearances(locale: Locale): Appearance[] {
+  return APPEARANCES.map((a) => ({
+    id: a.id,
+    kind: a.kind,
+    outlet: a.outlet,
+    title: a.title[locale],
+    format: a.format[locale],
+    summary: a.summary[locale],
+    date: formatDate(locale, a.isoDate),
+    isoDate: a.isoDate,
+    ...(a.dateLabel ? { dateLabel: a.dateLabel[locale] } : {}),
+    ...(a.location ? { location: a.location[locale] } : {}),
+    ...(a.audience
+      ? { audience: { value: a.audience.value[locale], label: a.audience.label[locale] } }
+      : {}),
+    ...(a.url ? { url: a.url } : {}),
+    urlLabel: a.urlLabel?.[locale] ?? DEFAULT_URL_LABEL[a.kind][locale],
+    ...(a.image
+      ? {
+          image: {
+            src: a.image.src,
+            width: a.image.width,
+            height: a.image.height,
+            alt: a.image.alt[locale],
+            ...(a.image.caption ? { caption: a.image.caption[locale] } : {}),
+            ...(a.image.href ? { href: a.image.href } : {}),
+            ...(a.image.hrefLabel ? { hrefLabel: a.image.hrefLabel[locale] } : {}),
+          },
+        }
+      : {}),
+  }));
+}
