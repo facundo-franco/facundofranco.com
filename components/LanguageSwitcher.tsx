@@ -5,32 +5,45 @@ import {
   LOCALES,
   LOCALE_COOKIE,
   LOCALE_COOKIE_MAX_AGE,
+  LOCALE_DISMISSED,
   LOCALE_LABEL,
   href,
   type Locale,
 } from "@/lib/i18n";
 
-/** Remembers the visitor's choice; middleware.ts reads it on later visits. */
-export function rememberLocale(locale: Locale) {
-  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax; secure`;
+function setLangCookie(value: string) {
+  document.cookie = `${LOCALE_COOKIE}=${value}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax; secure`;
 }
 
-// EN / ES: links to the same page in each language. Plain <a> on purpose:
-// the two languages have separate root layouts, so switching is a full load,
-// and the cookie is set before it starts. The current section (#hash) is kept.
-export default function LanguageSwitcher({
-  locale,
-  label,
-  className,
-}: {
-  locale: Locale;
-  label: string;
-  className?: string;
-}) {
+/** Remembers the visitor's choice; middleware.ts reads it on later visits. */
+export function rememberLocale(locale: Locale) {
+  setLangCookie(locale);
+}
+
+/** Remembers that the language prompt was closed, without choosing a language. */
+export function rememberDismissal() {
+  setLangCookie(LOCALE_DISMISSED);
+}
+
+/** The same page in another language. Articles are English only: Spanish goes home. */
+export function localeHref(locale: Locale, pathname: string): string {
+  if (locale === "es" && pathname.startsWith("/writing/")) return href("es", "/");
+  return href(locale, pathname);
+}
+
+/** Full load into the other language (separate root layouts), keeping the #section. */
+export function goToLocale(locale: Locale, pathname: string) {
+  window.location.assign(localeHref(locale, pathname) + window.location.hash);
+}
+
+// EN / ES in the footer: links to the same page in each language. Plain <a> on
+// purpose: the two languages have separate root layouts, so switching is a full
+// load, and the cookie is set before it starts.
+export default function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() || "/";
 
   return (
-    <div className={`lang-switch${className ? ` ${className}` : ""}`} role="group" aria-label={label}>
+    <div className="lang-switch" role="group" aria-label={label}>
       {LOCALES.map((l, i) => {
         const current = l === locale;
         return (
@@ -41,7 +54,7 @@ export default function LanguageSwitcher({
               </span>
             ) : null}
             <a
-              href={href(l, pathname)}
+              href={localeHref(l, pathname)}
               hrefLang={l}
               lang={l}
               aria-current={current ? "true" : undefined}
@@ -49,10 +62,9 @@ export default function LanguageSwitcher({
               onClick={(e) => {
                 rememberLocale(l);
                 if (current) return;
-                const hash = window.location.hash;
-                if (hash) {
+                if (window.location.hash) {
                   e.preventDefault();
-                  window.location.assign(href(l, pathname) + hash);
+                  goToLocale(l, pathname);
                 }
               }}
             >

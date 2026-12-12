@@ -16,6 +16,8 @@ export type Localized<T = string> = Record<Locale, T>;
 // suggestion). Read by middleware.ts to keep them in that language.
 export const LOCALE_COOKIE = "lang";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+/** Cookie value for "closed the language prompt": no language chosen, no redirects. */
+export const LOCALE_DISMISSED = "dismissed";
 
 export const LOCALE_LABEL: Record<Locale, { short: string; name: string }> = {
   en: { short: "EN", name: "English" },

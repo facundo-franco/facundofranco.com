@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import OutboundTracking from "@/components/OutboundTracking";
-import LanguageSuggestion from "@/components/LanguageSuggestion";
+import LanguagePrompt from "@/components/LanguagePrompt";
 import { HTML_LANG, type Locale } from "@/lib/i18n";
 import { common } from "@/i18n/common";
 
@@ -50,7 +50,7 @@ export default function RootDocument({
         <Header locale={locale} />
         {children}
         <Footer locale={locale} />
-        {locale === "en" ? <LanguageSuggestion /> : null}
+        <LanguagePrompt locale={locale} />
         <Analytics />
         <OutboundTracking />
         <SpeedInsights />

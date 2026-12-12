@@ -7,7 +7,6 @@ import type { FocusEvent } from "react";
 import { NAV } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { common } from "@/i18n/common";
-import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header({ locale }: { locale: Locale }) {
   const t = common[locale];
@@ -61,8 +60,6 @@ export default function Header({ locale }: { locale: Locale }) {
           </span>
           <span className="brand-name">Facundo Franco</span>
         </Link>
-
-        <LanguageSwitcher locale={locale} label={t.language} className="lang-switch-header" />
 
         <button
           ref={toggleRef}
