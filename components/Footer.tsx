@@ -1,14 +1,15 @@
 import Link from "next/link";
 import {
+  IconBrandFacebook,
   IconBrandGithub,
   IconBrandInstagram,
   IconBrandLinkedin,
+  IconBrandTiktok,
   IconBrandX,
   IconBrandYoutube,
-  IconMail,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
-import { EMAIL, GITHUB_URL, NAV, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SOCIALS } from "@/lib/site";
+import { FACEBOOK_URL, GITHUB_URL, NAV, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SOCIALS, TIKTOK_URL } from "@/lib/site";
 import { href, type Locale, type Localized } from "@/lib/i18n";
 import { common } from "@/i18n/common";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -26,14 +27,15 @@ const FOOTER_NAV: { label: Localized; href: string; kind: "page" | "connect" | "
 
 const hrefOf = (label: string) => SOCIALS.find((c) => c.label === label)?.href ?? "";
 
-// Profiles and email, each with its outline icon.
+// Profiles, each with its outline icon. Email lives in the Contact section.
 const FOOTER_SOCIALS: { label: string; href: string; Icon: ComponentType<IconProps> }[] = [
   { label: "X", href: hrefOf("X"), Icon: IconBrandX },
   { label: "LinkedIn", href: hrefOf("LinkedIn"), Icon: IconBrandLinkedin },
   { label: "GitHub", href: GITHUB_URL, Icon: IconBrandGithub },
   { label: "Instagram", href: hrefOf("Instagram"), Icon: IconBrandInstagram },
   { label: "YouTube", href: hrefOf("YouTube"), Icon: IconBrandYoutube },
-  { label: "Email", href: `mailto:${EMAIL}`, Icon: IconMail },
+  { label: "TikTok", href: TIKTOK_URL, Icon: IconBrandTiktok },
+  { label: "Facebook", href: FACEBOOK_URL, Icon: IconBrandFacebook },
 ];
 
 export default function Footer({ locale }: { locale: Locale }) {
@@ -58,6 +60,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               <br />
               {SCOUTHALO_TAGLINE_L[locale]}
             </p>
+            <LanguageSwitcher locale={locale} label={common[locale].language} />
           </div>
 
           <div className="footer-group">
@@ -87,21 +90,18 @@ export default function Footer({ locale }: { locale: Locale }) {
           <div className="footer-group">
             <p className="footer-label">{t.connect}</p>
             <nav className="footer-social" aria-label={t.connect}>
-              {FOOTER_SOCIALS.map(({ label, href, Icon }) => {
-                const isEmail = href.startsWith("mailto:");
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label === "Email" ? t.email : label}
-                    className={isEmail ? "footer-social-email" : undefined}
-                    {...(isEmail ? {} : { target: "_blank", rel: "me noopener noreferrer" })}
-                  >
-                    <Icon size={18} stroke={1.5} aria-hidden />
-                    <span className="footer-social-label">{label === "Email" ? t.email : label}</span>
-                  </a>
-                );
-              })}
+              {FOOTER_SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                >
+                  <Icon size={18} stroke={1.5} aria-hidden />
+                  <span className="footer-social-label">{label}</span>
+                </a>
+              ))}
             </nav>
           </div>
         </div>
@@ -111,7 +111,6 @@ export default function Footer({ locale }: { locale: Locale }) {
           <span className="footer-legal">
             <span>{t.builtFrom}</span>
             <Link href={href(locale, "/privacy")}>{t.privacy}</Link>
-            <LanguageSwitcher locale={locale} label={common[locale].language} />
           </span>
         </div>
       </div>

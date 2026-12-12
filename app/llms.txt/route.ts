@@ -2,7 +2,7 @@
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
 import { appearances } from "@/lib/media";
-import { BIO, EMAIL, GITHUB_URL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS } from "@/lib/site";
+import { BIO, EMAIL, FACEBOOK_URL, GITHUB_URL, ROLE, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS, TIKTOK_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -47,6 +47,8 @@ The whole site is also available in Spanish under ${SITE.url}/es (for example ${
 
 ${SOCIALS.map((s) => `- [${s.label}](${s.href})`).join("\n")}
 - [GitHub](${GITHUB_URL})
+- [TikTok](${TIKTOK_URL})
+- [Facebook](${FACEBOOK_URL})
 - [ScoutHalo](${SCOUTHALO_URL}/)
 - [ScoutHalo on LinkedIn](${SCOUTHALO_LINKEDIN})
 - [ScoutHalo on X](https://x.com/scouthalo_ai)

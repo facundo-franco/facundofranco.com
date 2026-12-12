@@ -19,9 +19,9 @@ export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 /** Cookie value for "closed the language prompt": no language chosen, no redirects. */
 export const LOCALE_DISMISSED = "dismissed";
 
-export const LOCALE_LABEL: Record<Locale, { short: string; name: string }> = {
-  en: { short: "EN", name: "English" },
-  es: { short: "ES", name: "Español" },
+export const LOCALE_LABEL: Record<Locale, { name: string }> = {
+  en: { name: "English" },
+  es: { name: "Español" },
 };
 
 // Open Graph locales, and the BCP 47 tags for hreflang and inLanguage.

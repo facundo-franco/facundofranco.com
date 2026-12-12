@@ -115,9 +115,11 @@ export const SOCIALS = [
   { label: "YouTube", href: "https://www.youtube.com/@facundofrancon" },
 ] as const;
 
-// GitHub profile, linked from the footer's Connect icons only (not in sameAs,
-// which scouthalo.com mirrors).
+// Profiles linked from the footer's Connect icons only (not in sameAs, which
+// scouthalo.com mirrors).
 export const GITHUB_URL = "https://github.com/Facundo-Franco";
+export const TIKTOK_URL = "https://www.tiktok.com/@facundofranco_1";
+export const FACEBOOK_URL = "https://www.facebook.com/@facundofrancon";
 
 export const SAME_AS: string[] = SOCIALS.map((s) => s.href);
 

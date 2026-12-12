@@ -111,8 +111,8 @@ The site is in English (default, at `/`) and Spanish (at `/es`).
   and the middleware serves a Spanish 404 for any `/es` path not listed there).
   Add its social cards in both languages in `scripts/og-cards.cjs`.
 - **Language choice:** on a first visit, a small prompt in the bottom-right
-  corner offers English or Español (`components/LanguagePrompt.tsx`); the EN / ES
-  switcher in the footer is always there. Choosing stores a `lang` cookie
+  corner offers English or Español (`components/LanguagePrompt.tsx`); the
+  language switcher in the footer, under the bio, is always there. Choosing stores a `lang` cookie
   (one year) and the middleware then sends that visitor to their language on
   every page. Closing the prompt stores `lang=dismissed`: no redirects, and the
   prompt doesn't return. Articles (`/writing/…`) are English only and never

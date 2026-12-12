@@ -1,5 +1,6 @@
 "use client";
 
+import { IconWorld } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import {
   LOCALES,
@@ -36,41 +37,35 @@ export function goToLocale(locale: Locale, pathname: string) {
   window.location.assign(localeHref(locale, pathname) + window.location.hash);
 }
 
-// EN / ES in the footer: links to the same page in each language. Plain <a> on
-// purpose: the two languages have separate root layouts, so switching is a full
-// load, and the cookie is set before it starts.
+// English / Español in the footer: links to the same page in each language.
+// Plain <a> on purpose: the two languages have separate root layouts, so
+// switching is a full load, and the cookie is set before it starts.
 export default function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() || "/";
 
   return (
     <div className="lang-switch" role="group" aria-label={label}>
-      {LOCALES.map((l, i) => {
+      <IconWorld className="lang-switch-icon" size={16} stroke={1.5} aria-hidden />
+      {LOCALES.map((l) => {
         const current = l === locale;
         return (
-          <span key={l} className="lang-switch-item">
-            {i > 0 ? (
-              <span className="lang-switch-sep" aria-hidden="true">
-                /
-              </span>
-            ) : null}
-            <a
-              href={localeHref(l, pathname)}
-              hrefLang={l}
-              lang={l}
-              aria-current={current ? "true" : undefined}
-              aria-label={LOCALE_LABEL[l].name}
-              onClick={(e) => {
-                rememberLocale(l);
-                if (current) return;
-                if (window.location.hash) {
-                  e.preventDefault();
-                  goToLocale(l, pathname);
-                }
-              }}
-            >
-              {LOCALE_LABEL[l].short}
-            </a>
-          </span>
+          <a
+            key={l}
+            href={localeHref(l, pathname)}
+            hrefLang={l}
+            lang={l}
+            aria-current={current ? "true" : undefined}
+            onClick={(e) => {
+              rememberLocale(l);
+              if (current) return;
+              if (window.location.hash) {
+                e.preventDefault();
+                goToLocale(l, pathname);
+              }
+            }}
+          >
+            {LOCALE_LABEL[l].name}
+          </a>
         );
       })}
     </div>
