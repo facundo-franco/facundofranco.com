@@ -4,7 +4,7 @@ import { IconX } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LOCALES, LOCALE_COOKIE, LOCALE_DISMISSED, LOCALE_LABEL, type Locale } from "@/lib/i18n";
-import { chosenLocale, goToLocale, rememberDismissal, rememberLocale } from "./LanguageSwitcher";
+import { chosenLocale, rememberDismissal, rememberLocale, switchLocale } from "./LanguageSwitcher";
 
 // First visit: a compact card offering English or Español, bottom-right on
 // desktop and across the bottom on phones. Choosing remembers the language for
@@ -62,9 +62,12 @@ export default function LanguagePrompt({ locale }: { locale: Locale }) {
               className="lang-prompt-option"
               aria-pressed={current}
               onClick={() => {
-                rememberLocale(l);
-                if (current) setShow(false);
-                else goToLocale(l, pathname);
+                if (current) {
+                  rememberLocale(l);
+                  setShow(false);
+                } else {
+                  switchLocale(l, pathname);
+                }
               }}
             >
               {LOCALE_LABEL[l].name}

@@ -33,9 +33,13 @@ export function chosenLocale(): Locale | null {
  * Set here for an instant switch, then again by the server (app/api/lang) so
  * Safari keeps it for the full year instead of capping it at seven days.
  */
-export function rememberLocale(locale: Locale) {
+export function rememberLocale(locale: Locale): Promise<void> {
   setLangCookie(locale, LOCALE_COOKIE_MAX_AGE);
-  fetch("/api/lang", { method: "POST", body: locale, keepalive: true }).catch(() => {});
+  const saved = fetch("/api/lang", { method: "POST", body: locale, keepalive: true })
+    .then(() => {})
+    .catch(() => {});
+  // Never hold a click for long: the browser cookie already does the job.
+  return Promise.race([saved, new Promise<void>((r) => window.setTimeout(r, 500))]);
 }
 
 /**
@@ -58,6 +62,12 @@ export function goToLocale(locale: Locale, pathname: string) {
   window.location.assign(localeHref(locale, pathname) + window.location.hash);
 }
 
+/** Remembers the language, then loads the page in it. */
+export async function switchLocale(locale: Locale, pathname: string) {
+  await rememberLocale(locale);
+  goToLocale(locale, pathname);
+}
+
 // English / Español in the footer: links to the same page in each language.
 // Plain <a> on purpose: the two languages have separate root layouts, so
 // switching is a full load, and the cookie is set before it starts.
@@ -77,12 +87,14 @@ export default function LanguageSwitcher({ locale, label }: { locale: Locale; la
             lang={l}
             aria-current={current ? "true" : undefined}
             onClick={(e) => {
-              rememberLocale(l);
-              if (current) return;
-              if (window.location.hash) {
-                e.preventDefault();
-                goToLocale(l, pathname);
+              if (current) {
+                rememberLocale(l);
+                return;
               }
+              // Without JS the plain link still works; with it, store the
+              // choice server-side first, and keep any #section.
+              e.preventDefault();
+              switchLocale(l, pathname);
             }}
           >
             {LOCALE_LABEL[l].name}
