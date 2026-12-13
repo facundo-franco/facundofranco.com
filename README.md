@@ -110,12 +110,15 @@ The site is in English (default, at `/`) and Spanish (at `/es`).
   and add the route to `PAGE_UPDATED` in `lib/site.ts` (the sitemap reads it,
   and the middleware serves a Spanish 404 for any `/es` path not listed there).
   Add its social cards in both languages in `scripts/og-cards.cjs`.
-- **Language choice:** on a first visit, a small prompt in the bottom-right
-  corner offers English or Español (`components/LanguagePrompt.tsx`); the
-  language switcher in the footer, under the bio, is always there. Choosing stores a `lang` cookie
-  (one year) and the middleware then sends that visitor to their language on
-  every page. Closing the prompt stores `lang=dismissed`: no redirects, and the
-  prompt doesn't return. Articles (`/writing/…`) are English only and never
+- **Language choice:** on a first visit, a compact prompt (bottom-right on
+  desktop, across the bottom on phones) offers English or Español
+  (`components/LanguagePrompt.tsx`); the language switcher in the footer, under
+  the bio, is always there. Choosing stores a `lang` cookie for a year, set in
+  the browser and again by `app/api/lang` (Safari caps script-set cookies at
+  seven days), and the middleware then sends that visitor to their language on
+  every page; the prompt never returns. Closing the prompt (button, or Esc
+  inside it) stores `lang=closed` for the browser session only: no redirects,
+  and it asks again on a later visit. Articles (`/writing/…`) are English only and never
   redirect.
 - **SEO:** each page has a canonical in its own language, `hreflang` links
   (en, es, x-default → English), `og:locale`, and both languages in

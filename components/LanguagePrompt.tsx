@@ -3,37 +3,30 @@
 import { IconX } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LOCALES, LOCALE_COOKIE, LOCALE_LABEL, type Locale } from "@/lib/i18n";
-import { goToLocale, rememberDismissal, rememberLocale } from "./LanguageSwitcher";
+import { LOCALES, LOCALE_COOKIE, LOCALE_DISMISSED, LOCALE_LABEL, type Locale } from "@/lib/i18n";
+import { chosenLocale, goToLocale, rememberDismissal, rememberLocale } from "./LanguageSwitcher";
 
-// First visit only: a small card in the corner offering English or Español.
-// Picking either, or closing it, sets the lang cookie, so it never returns.
-// The footer switcher stays available for later changes.
+// First visit: a compact card offering English or Español, bottom-right on
+// desktop and across the bottom on phones. Choosing remembers the language for
+// a year and the prompt never returns. Closing it only quiets it for this
+// browser session. The footer switcher stays available for later changes.
 const LABEL = "Language · Idioma";
 const CLOSE: Record<Locale, string> = { en: "Close", es: "Cerrar" };
+
+function closedThisSession() {
+  return document.cookie.split("; ").includes(`${LOCALE_COOKIE}=${LOCALE_DISMISSED}`);
+}
 
 export default function LanguagePrompt({ locale }: { locale: Locale }) {
   const pathname = usePathname() || "/";
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const decided = document.cookie.split("; ").some((c) => c.startsWith(`${LOCALE_COOKIE}=`));
-    if (decided) return;
-    // After the page has settled, so it never competes with the hero.
-    const t = window.setTimeout(() => setShow(true), 1200);
+    if (chosenLocale() || closedThisSession()) return;
+    // A beat after load, so it lands after the hero rather than with it.
+    const t = window.setTimeout(() => setShow(true), 600);
     return () => window.clearTimeout(t);
   }, []);
-
-  useEffect(() => {
-    if (!show) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      rememberDismissal();
-      setShow(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [show]);
 
   function dismiss() {
     rememberDismissal();
@@ -43,7 +36,15 @@ export default function LanguagePrompt({ locale }: { locale: Locale }) {
   if (!show) return null;
 
   return (
-    <aside className="lang-prompt" aria-label={LABEL}>
+    <aside
+      className="lang-prompt"
+      aria-label={LABEL}
+      // Escape closes it only when focus is inside, so closing the mobile
+      // menu (or anything else) with Escape doesn't dismiss it by accident.
+      onKeyDown={(e) => {
+        if (e.key === "Escape") dismiss();
+      }}
+    >
       <div className="lang-prompt-head">
         <p className="lang-prompt-label">{LABEL}</p>
         <button type="button" className="lang-prompt-close" aria-label={CLOSE[locale]} onClick={dismiss}>

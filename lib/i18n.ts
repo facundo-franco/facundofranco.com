@@ -12,12 +12,16 @@ export const DEFAULT_LOCALE: Locale = "en";
 /** A value given in every language, e.g. { en: "About", es: "Sobre mí" }. */
 export type Localized<T = string> = Record<Locale, T>;
 
-// The visitor's chosen language, set only when they pick one (switcher or
-// suggestion). Read by middleware.ts to keep them in that language.
+// The visitor's chosen language, set only when they pick one (footer switcher
+// or the first-visit prompt). Read by middleware.ts to keep them in that language.
 export const LOCALE_COOKIE = "lang";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
-/** Cookie value for "closed the language prompt": no language chosen, no redirects. */
-export const LOCALE_DISMISSED = "dismissed";
+/**
+ * Cookie value for "closed the language prompt without choosing", kept only
+ * for the browser session: no redirects, and the prompt asks again next visit.
+ * (The old year-long value, "dismissed", is ignored so the prompt returns.)
+ */
+export const LOCALE_DISMISSED = "closed";
 
 export const LOCALE_LABEL: Record<Locale, { name: string }> = {
   en: { name: "English" },

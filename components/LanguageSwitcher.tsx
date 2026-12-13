@@ -9,20 +9,41 @@ import {
   LOCALE_DISMISSED,
   LOCALE_LABEL,
   href,
+  isLocale,
   type Locale,
 } from "@/lib/i18n";
 
-function setLangCookie(value: string) {
-  document.cookie = `${LOCALE_COOKIE}=${value}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax; secure`;
+function setLangCookie(value: string, maxAge?: number) {
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  const age = maxAge ? `; max-age=${maxAge}` : "";
+  document.cookie = `${LOCALE_COOKIE}=${value}; path=/${age}; samesite=lax${secure}`;
 }
 
-/** Remembers the visitor's choice; middleware.ts reads it on later visits. */
+/** The chosen language, if the visitor has picked one (not just closed the prompt). */
+export function chosenLocale(): Locale | null {
+  const value = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${LOCALE_COOKIE}=`))
+    ?.slice(LOCALE_COOKIE.length + 1);
+  return isLocale(value) ? value : null;
+}
+
+/**
+ * Remembers the visitor's choice; middleware.ts reads it on later visits.
+ * Set here for an instant switch, then again by the server (app/api/lang) so
+ * Safari keeps it for the full year instead of capping it at seven days.
+ */
 export function rememberLocale(locale: Locale) {
-  setLangCookie(locale);
+  setLangCookie(locale, LOCALE_COOKIE_MAX_AGE);
+  fetch("/api/lang", { method: "POST", body: locale, keepalive: true }).catch(() => {});
 }
 
-/** Remembers that the language prompt was closed, without choosing a language. */
+/**
+ * The prompt was closed without choosing: quiet for the rest of this browser
+ * session only, so it asks again on a later visit until a language is picked.
+ */
 export function rememberDismissal() {
+  if (chosenLocale()) return;
   setLangCookie(LOCALE_DISMISSED);
 }
 

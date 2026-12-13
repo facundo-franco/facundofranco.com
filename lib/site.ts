@@ -153,5 +153,5 @@ export const PAGE_UPDATED = {
   "/engineering": "2026-12-12",
   "/now": "2026-12-12",
   "/media": "2026-12-12",
-  "/privacy": "2026-12-12",
+  "/privacy": "2026-12-13",
 } as const;

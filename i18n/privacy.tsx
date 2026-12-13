@@ -64,9 +64,10 @@ const en: PrivacyCopy = {
         <>
           <p>
             The site sets one cookie, and only when you choose a language or close the language
-            prompt. Called <code>lang</code>, it stores just &ldquo;en&rdquo;, &ldquo;es&rdquo; or
-            &ldquo;dismissed&rdquo; for a year, so the site opens in the language you picked and
-            doesn&apos;t ask again. It isn&apos;t used for anything else or shared with anyone.
+            prompt. Called <code>lang</code>, it stores just &ldquo;en&rdquo; or &ldquo;es&rdquo;
+            for a year, so the site opens in the language you picked and doesn&apos;t ask again.
+            Closing the prompt stores &ldquo;closed&rdquo; until you close your browser. It
+            isn&apos;t used for anything else or shared with anyone.
           </p>
           <p>
             The analytics don&apos;t set cookies, and the site doesn&apos;t use local storage or
@@ -211,9 +212,10 @@ const es: PrivacyCopy = {
         <>
           <p>
             El sitio guarda una sola cookie, y solo cuando eliges un idioma o cierras el aviso de
-            idioma. Se llama <code>lang</code>, guarda únicamente &ldquo;en&rdquo;, &ldquo;es&rdquo;
-            o &ldquo;dismissed&rdquo; durante un año, para que el sitio se abra en el idioma que
-            elegiste y no vuelva a preguntar. No se usa para nada más ni se comparte con nadie.
+            idioma. Se llama <code>lang</code>, guarda únicamente &ldquo;en&rdquo; o &ldquo;es&rdquo;
+            durante un año, para que el sitio se abra en el idioma que elegiste y no vuelva a
+            preguntar. Si cierras el aviso, guarda &ldquo;closed&rdquo; hasta que cierres el
+            navegador. No se usa para nada más ni se comparte con nadie.
           </p>
           <p>
             La analítica no usa cookies, y el sitio no usa almacenamiento local ni otros tipos de

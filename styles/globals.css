@@ -4650,8 +4650,8 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Language prompt: a small card in the bottom-right corner on the first
-   visit. Never covers the header or the hero copy.
+   Language prompt: a compact card on the first visit, bottom-right on
+   desktop and across the bottom edge on phones. Never covers the header.
    -------------------------------------------------------------------------- */
 .lang-prompt {
   position: fixed;
@@ -4659,26 +4659,28 @@ button {
   bottom: clamp(16px, 2.4vw, 32px);
   z-index: 90;
 
-  width: 256px;
-  padding: 6px 8px 14px 18px;
+  width: 280px;
+  padding: 6px 8px 16px 20px;
 
-  border: 1px solid var(--border);
+  border: 1px solid rgba(99, 217, 232, 0.28);
   background: rgba(16, 22, 26, 0.97);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 24px 56px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
   animation: lang-prompt-in 420ms var(--ease) both;
 }
 
-/* Cyan hairline across the top, fading out, like a section rule */
+/* Cyan rule across the top-left, like a section rule */
 .lang-prompt::before {
   content: "";
   position: absolute;
   top: -1px;
   left: -1px;
-  width: 64px;
-  height: 1px;
+  width: 72px;
+  height: 2px;
   background: var(--cyan);
 }
 
@@ -4720,7 +4722,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 4px 10px 0 0;
+  margin: 2px 12px 0 0;
 }
 
 .lang-prompt-option {
@@ -4731,14 +4733,14 @@ button {
   background: transparent;
   color: var(--soft-text);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
 
   transition:
-    color var(--dur) ease,
     border-color var(--dur) ease,
-    background var(--dur) ease;
+    background-color var(--dur) ease,
+    color var(--dur) ease;
 }
 
 .lang-prompt-option:hover {
@@ -4771,45 +4773,25 @@ button {
   }
 }
 
-/* Phones: one slim row in the corner. The visible label goes (the aside
-   keeps it as its accessible name); the two language names say enough. */
+/* Phones: the same card spanning the bottom edge, above the safe area, so
+   the label and both choices read clearly. */
 @media (max-width: 720px) {
   .lang-prompt {
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
-
-    display: flex;
-    align-items: center;
-    gap: 2px;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
 
     width: auto;
-    padding: 6px 2px 6px 6px;
-  }
-
-  .lang-prompt-head {
-    display: contents;
-  }
-
-  .lang-prompt-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+    padding: 4px 6px 14px 16px;
   }
 
   .lang-prompt-options {
-    gap: 6px;
-    margin: 0;
+    gap: 10px;
+    margin-right: 10px;
   }
 
   .lang-prompt-option {
-    min-height: 40px;
-    padding: 0 14px;
-  }
-
-  .lang-prompt-close {
-    order: 1;
+    min-height: 46px;
+    font-size: 16px;
   }
 }
