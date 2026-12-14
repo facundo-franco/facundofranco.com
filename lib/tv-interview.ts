@@ -32,8 +32,11 @@ export const TV = {
     width: 1280,
     height: 720,
   },
-  /** When the excerpt was first published here (VideoObject.uploadDate). */
-  uploadDate: "2026-12-14",
+  /**
+   * When the excerpt was first published here (VideoObject.uploadDate): the
+   * Vercel production deployment of commit a85c778, 14 Dec 2026 00:32:18 UTC.
+   */
+  uploadDate: "2026-12-14T00:32:18Z",
   // The full interview, as published on YouTube in three parts. Part 1 opens
   // at 11:17, where the interview starts.
   parts: [
@@ -41,9 +44,9 @@ export const TV = {
     { n: 2, url: "https://www.youtube.com/watch?v=J_7ONHx7zz8" },
     { n: 3, url: "https://www.youtube.com/watch?v=MZO4rdjjso8" },
   ] as { n: number; url: string; from?: string }[],
-  // Set to true only once English subtitles are confirmed on YouTube; the
-  // pages then say so.
-  englishSubtitles: false,
+  // English subtitles on YouTube, through automatic translation (confirmed
+  // by Facundo, Dec 2026). The pages say so.
+  englishSubtitles: true,
 } as const;
 
 export const tvVideoUrl = () => SITE.url + TV.video.src;

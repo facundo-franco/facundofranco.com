@@ -45,7 +45,7 @@ const en = {
   from: "from",
   onYouTube: "YouTube",
   languageNote: "The interview is in Spanish.",
-  subtitlesNote: "English subtitles are available on YouTube.",
+  subtitlesNote: "English subtitles are available on YouTube through automatic translation.",
   related: "Related",
   relatedLinks: [
     { href: "/building-scouthalo", label: "Building ScoutHalo" },
@@ -107,7 +107,7 @@ const es: TvInterviewCopy = {
   from: "desde",
   onYouTube: "YouTube",
   languageNote: "La entrevista es en español.",
-  subtitlesNote: "En YouTube hay subtítulos en inglés.",
+  subtitlesNote: "En YouTube hay subtítulos en inglés mediante la traducción automática.",
   related: "Relacionado",
   relatedLinks: [
     { href: "/building-scouthalo", label: "Creando ScoutHalo" },

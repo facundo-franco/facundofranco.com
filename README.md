@@ -151,10 +151,9 @@ The site is in English (default, at `/`) and Spanish (at `/es`).
   video + image entries in `sitemap.xml`. On `/media` the same excerpt shows
   as a plain `<img>` of its still (`/images/facundo-franco-tv-interview-2026.jpg`,
   kept at a fixed URL for Google Images) that turns into the player on click,
-  so no video bytes load until then. Facts live in `lib/tv-interview.ts`;
-  set `englishSubtitles` to true only once YouTube's English subtitles are
-  confirmed. To ship a new cut, give the file a new name (videos are cached
-  for a week).
+  so no video bytes load until then. Facts live in `lib/tv-interview.ts`,
+  including `uploadDate`, the excerpt's first production deployment. To ship
+  a new cut, give the file a new name (videos are cached for a week).
 - `sitemap.xml` and `robots.txt` are generated (`app/sitemap.ts`, `app/robots.ts`).
 - The home page (hero, 01 What I'm building, 02 The journey, 03 Now,
   04 Get in touch) plus `/about`, `/building-scouthalo`, `/engineering`, `/now`,
