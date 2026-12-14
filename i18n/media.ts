@@ -6,11 +6,11 @@ const en = {
   meta: {
     title: "Talks, Interviews & Press | Facundo Franco",
     description:
-      "Talks, interviews, and press featuring Facundo Franco, founder and CEO of ScoutHalo, starting with a DataCamp webinar on building ScoutHalo with AI agents. Topics and how to reach him.",
+      "Talks, interviews, and press featuring Facundo Franco, founder and CEO of ScoutHalo: a TV interview on Canal 2, Uruguay, and a DataCamp webinar on building ScoutHalo with AI agents. Topics and how to reach him.",
   },
   eyebrow: "Media & appearances",
   title: "Media.",
-  intro: "Talks, interviews, and press.",
+  intro: "Talks, TV, interviews, and press.",
   card: { date: "Date", location: "Location", viewPost: "View the post" },
   topicsEyebrow: "Topics",
   topicsTitle: "What I talk about.",
@@ -40,11 +40,11 @@ const es: MediaCopy = {
   meta: {
     title: "Charlas, entrevistas y prensa | Facundo Franco",
     description:
-      "Charlas, entrevistas y prensa con Facundo Franco, fundador y CEO de ScoutHalo, empezando por un webinar de DataCamp sobre cómo construyó ScoutHalo con agentes de IA. Temas y cómo contactarlo.",
+      "Charlas, entrevistas y prensa con Facundo Franco, fundador y CEO de ScoutHalo: una entrevista en Canal 2 de Uruguay y un webinar de DataCamp sobre cómo construyó ScoutHalo con agentes de IA. Temas y cómo contactarlo.",
   },
   eyebrow: "Medios y apariciones",
   title: "Medios.",
-  intro: "Charlas, entrevistas y prensa.",
+  intro: "Charlas, televisión, entrevistas y prensa.",
   card: { date: "Fecha", location: "Lugar", viewPost: "Ver la publicación" },
   topicsEyebrow: "Temas",
   topicsTitle: "De qué hablo.",

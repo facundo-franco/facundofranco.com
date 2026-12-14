@@ -6,6 +6,7 @@ import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_URL, IDS, PAGE_UPDATED, ROLE, SAME_A
 import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
+import { TV, TV_PATH, tvImageUrl, tvVideoUrl } from "./tv-interview";
 
 type Node = Record<string, unknown>;
 
@@ -93,6 +94,8 @@ const graph = (nodes: Node[]) => ({ "@context": "https://schema.org", "@graph": 
 // name searches have one clear page to resolve to.
 // The page's URL in a language, and the URL of every language version.
 const pageUrl = (locale: Locale, path: string) => SITE.url + href(locale, path);
+// The same, for functions whose own parameter is called pageUrl.
+const pageUrlOf = pageUrl;
 const lang = (locale: Locale) => HTML_LANG[locale];
 
 export function homeGraph(locale: Locale) {
@@ -204,7 +207,7 @@ const WORK_TYPE: Record<Exclude<AppearanceKind, "talk" | "webinar">, string> = {
   press: "NewsArticle",
 };
 
-function appearanceNode(a: Appearance, pageUrl: string): Node {
+function appearanceNode(a: Appearance, pageUrl: string, locale: Locale): Node {
   const id = `${pageUrl}#${a.id}`;
   const name = a.title.replace(/\.$/, "");
   const image = a.image ? { image: SITE.url + a.image.src } : {};
@@ -229,6 +232,29 @@ function appearanceNode(a: Appearance, pageUrl: string): Node {
           : {}),
       ...image,
       ...(a.url ? { recordedIn: { "@type": "VideoObject", name, url: a.url } } : {}),
+    };
+  }
+
+  if (a.kind === "tv") {
+    const watch = pageUrlOf(locale, TV_PATH);
+    return {
+      "@type": "TVEpisode",
+      "@id": id,
+      name,
+      description: a.summary,
+      datePublished: a.isoDate,
+      url: watch,
+      inLanguage: "es",
+      partOfSeries: { "@type": "TVSeries", name: TV.program },
+      publisher: { "@type": "Organization", name: `${TV.broadcaster} (${TV.country.en})` },
+      about: personRef(),
+      actor: personRef(),
+      mentions: { "@id": IDS.scouthalo },
+      image: tvImageUrl(),
+      // The excerpt hosted here, described in full on its watch page.
+      video: { "@id": `${watch}#video` },
+      // The full interview, as published on YouTube in three parts.
+      hasPart: TV.parts.map((p) => ({ "@type": "CreativeWork", name: `${TV.program}, part ${p.n}`, url: p.url })),
     };
   }
 
@@ -262,7 +288,7 @@ export function mediaGraph(items: Appearance[], locale: Locale) {
       hasPart: items.map((a) => ({ "@id": `${url}#${a.id}` })),
       dateModified: PAGE_UPDATED["/media"],
     },
-    ...items.map((a) => appearanceNode(a, url)),
+    ...items.map((a) => appearanceNode(a, url, locale)),
     personNode(),
   ]);
 }
@@ -329,6 +355,100 @@ export function engineeringGraph({
     },
     sellaNode(),
     agentOperatorNode(),
+    personNode(),
+    organizationNode(),
+  ]);
+}
+
+// /media/tv-interview-2026: a watch page whose main content is the excerpt
+// from the Hasta el Hueso interview. One VideoObject per language page (the
+// same file, described in that page's language; the audio is Spanish), linked
+// to the canonical Person and to ScoutHalo by @id. Facts from
+// lib/tv-interview.ts: measured duration and size, first publication here.
+export function tvInterviewGraph({
+  locale,
+  title,
+  description,
+  videoName,
+  videoDescription,
+  imageCaption,
+  breadcrumb,
+}: {
+  locale: Locale;
+  title: string;
+  description: string;
+  videoName: string;
+  videoDescription: string;
+  imageCaption: string;
+  breadcrumb: { media: string; here: string };
+}) {
+  const url = pageUrl(locale, TV_PATH);
+  const imageId = tvImageUrl();
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: lang(locale),
+      isPartOf: { "@id": IDS.website },
+      about: personRef(),
+      mainEntity: { "@id": `${url}#video` },
+      primaryImageOfPage: { "@id": imageId },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      datePublished: TV.uploadDate,
+      dateModified: PAGE_UPDATED[TV_PATH],
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${url}#video`,
+      name: videoName,
+      description: videoDescription,
+      thumbnailUrl: [tvImageUrl()],
+      uploadDate: TV.uploadDate,
+      duration: TV.video.isoDuration,
+      contentUrl: tvVideoUrl(),
+      encodingFormat: TV.video.type,
+      width: TV.video.width,
+      height: TV.video.height,
+      contentSize: `${TV.video.bytes}`,
+      inLanguage: "es",
+      isFamilyFriendly: true,
+      url,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      image: { "@id": imageId },
+      about: [
+        personRef(),
+        { "@id": IDS.scouthalo },
+        { "@type": "Thing", name: "Artificial intelligence" },
+        { "@type": "Thing", name: "Entrepreneurship" },
+      ],
+      actor: personRef(),
+      publisher: personRef(),
+      creditText: `${TV.program}, ${TV.broadcaster} (${TV.country.en})`,
+      // The full interview it is cut from, as published on YouTube.
+      isBasedOn: TV.parts.map((p) => p.url),
+    },
+    {
+      "@type": "ImageObject",
+      "@id": imageId,
+      url: imageId,
+      contentUrl: imageId,
+      width: TV.image.width,
+      height: TV.image.height,
+      caption: imageCaption,
+      creditText: `${TV.program}, ${TV.broadcaster} (${TV.country.en})`,
+      about: personRef(),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: breadcrumb.media, item: pageUrl(locale, "/media") },
+        { "@type": "ListItem", position: 2, name: breadcrumb.here, item: url },
+      ],
+    },
     personNode(),
     organizationNode(),
   ]);

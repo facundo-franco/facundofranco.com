@@ -87,6 +87,14 @@ const en: AboutCopy = {
         </span>
       ),
     },
+    {
+      term: "On TV",
+      value: (
+        <span className="role-cta">
+          <Link href={href("en", "/media/tv-interview-2026")}>Interviewed on Hasta el Hueso, Canal 2, Uruguay · 2026</Link>
+        </span>
+      ),
+    },
     { term: "Based", value: "Currently based in Uruguay. Next stop: San Francisco." },
   ],
   chapters: [
@@ -310,6 +318,14 @@ const es: AboutCopy = {
       value: (
         <span className="role-cta">
           <Link href={href("es", "/media")}>Primera charla pública, un webinar de DataCamp · septiembre de 2026</Link>
+        </span>
+      ),
+    },
+    {
+      term: "En TV",
+      value: (
+        <span className="role-cta">
+          <Link href={href("es", "/media/tv-interview-2026")}>Entrevistado en Hasta el Hueso, Canal 2, Uruguay · 2026</Link>
         </span>
       ),
     },

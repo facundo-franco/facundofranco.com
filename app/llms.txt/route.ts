@@ -12,7 +12,8 @@ const PAGES = [
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
   ["Engineering & Product", "/engineering", "His self-taught technical background, Sella (his first AI product, a prototype built between March and June 2026), and the systems, engineering figures, internal evaluations and AI-native workflow behind ScoutHalo."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
-  ["Media", "/media", "Talks, interviews, and press, and the topics he speaks about."],
+  ["Media", "/media", "Talks, interviews, TV and press, and the topics he speaks about."],
+  ["TV interview (2026)", "/media/tv-interview-2026", "A short excerpt from his interview on Hasta el Hueso (Canal 2, Uruguay, 2026), on artificial intelligence, entrepreneurship, discipline and the journey behind ScoutHalo, with links to the full interview on YouTube (in Spanish)."],
   ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],
 ] as const;
 

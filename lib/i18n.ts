@@ -62,9 +62,11 @@ export function href(locale: Locale, path: string): string {
   return `/es${base}`;
 }
 
-/** Formats an ISO date ("2026-12" or "2026-09-11") in the locale's style. */
+/** Formats an ISO date ("2026", "2026-12" or "2026-09-11") in the locale's style. */
 export function formatDate(locale: Locale, iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
+  // A year alone ("2026") stays a year: no month or day is implied.
+  if (!m) return String(y);
   const date = new Date(Date.UTC(y, (m ?? 1) - 1, d ?? 1));
   return new Intl.DateTimeFormat(HTML_LANG[locale], {
     timeZone: "UTC",

@@ -4,12 +4,14 @@ import Link from "next/link";
 import AppearanceCard from "@/components/AppearanceCard";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
+import TvInterviewCard from "@/components/TvInterviewCard";
 import { appearances } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { mediaGraph } from "@/lib/schema";
 import { EMAIL, mailto } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { media } from "@/i18n/media";
+import { TV_ANCHOR } from "@/lib/tv-interview";
 
 export const metadataFor = (locale: Locale): Metadata =>
   pageMetadata({
@@ -43,7 +45,11 @@ export default function MediaPage({ locale }: { locale: Locale }) {
         <div className="talks-list">
           {items.map((a) => (
             <Reveal key={a.id} as="div">
-              <AppearanceCard item={a} locale={locale} />
+              {a.id === TV_ANCHOR ? (
+                <TvInterviewCard locale={locale} />
+              ) : (
+                <AppearanceCard item={a} locale={locale} />
+              )}
             </Reveal>
           ))}
         </div>

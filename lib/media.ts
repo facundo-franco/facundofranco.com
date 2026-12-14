@@ -5,6 +5,8 @@
 // Spanish; the page, its structured data and /llms.txt follow.
 
 import { formatDate, type Locale, type Localized } from "./i18n";
+import { tvInterview } from "@/i18n/tv-interview";
+import { TV, TV_ANCHOR } from "./tv-interview";
 
 export type AppearanceKind = "talk" | "webinar" | "tv" | "podcast" | "interview" | "press";
 
@@ -83,6 +85,19 @@ export const DEFAULT_URL_LABEL: Record<AppearanceKind, Localized> = {
 };
 
 const APPEARANCES: AppearanceSource[] = [
+  // Shown on /media as its own card, with the excerpt and the links to the
+  // full interview (components/TvInterviewCard.tsx). Only the year is
+  // confirmed, so only the year is given.
+  {
+    id: TV_ANCHOR,
+    kind: "tv",
+    outlet: TV.broadcaster,
+    title: { en: tvInterview.en.card.title, es: tvInterview.es.card.title },
+    format: { en: tvInterview.en.card.format, es: tvInterview.es.card.format },
+    summary: { en: tvInterview.en.card.summary, es: tvInterview.es.card.summary },
+    isoDate: TV.year,
+    location: TV.country,
+  },
   {
     id: "datacamp-ai-agent-operator",
     kind: "webinar",

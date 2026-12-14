@@ -33,9 +33,12 @@ components/      shared UI + small client components (Reveal, Portrait, Header�
 content/writing/ articles as .mdx (drafts gitignored)
 lib/             site constants, schema (JSON-LD), metadata, writing loader,
                  journey.ts (homepage timeline), media.ts (talks, TV, podcasts,
-                 interviews and press on /media, plus speaking topics)
+                 interviews and press on /media, plus speaking topics),
+                 tv-interview.ts (the Hasta el Hueso TV excerpt: file,
+                 still, measured duration, YouTube parts)
 public/images/   images (portrait)
 public/press/    press-kit downloads (ScoutHalo logo as PNG)
+public/videos/   self-hosted videos (the TV excerpt, the product demo)
 scripts/         og-cards.cjs — renders the social preview cards
 styles/          globals.css — the design system
 ```
@@ -142,6 +145,16 @@ The site is in English (default, at `/`) and Spanish (at `/es`).
   only at the source, never round up. Sitemap dates come from
   `PAGE_UPDATED` in `lib/site.ts`; bump a page's date when its content changes.
   `sameAs` lists only the profiles the site links to (`SOCIALS` in `lib/site.ts`).
+- **TV interview:** `/media/tv-interview-2026` (and `/es/…`) is the watch page
+  for the self-hosted excerpt: a native player in the server HTML, no
+  autoplay, a `VideoObject` linked to the Person by @id, `og:video`, and
+  video + image entries in `sitemap.xml`. On `/media` the same excerpt shows
+  as a plain `<img>` of its still (`/images/facundo-franco-tv-interview-2026.jpg`,
+  kept at a fixed URL for Google Images) that turns into the player on click,
+  so no video bytes load until then. Facts live in `lib/tv-interview.ts`;
+  set `englishSubtitles` to true only once YouTube's English subtitles are
+  confirmed. To ship a new cut, give the file a new name (videos are cached
+  for a week).
 - `sitemap.xml` and `robots.txt` are generated (`app/sitemap.ts`, `app/robots.ts`).
 - The home page (hero, 01 What I'm building, 02 The journey, 03 Now,
   04 Get in touch) plus `/about`, `/building-scouthalo`, `/engineering`, `/now`,
