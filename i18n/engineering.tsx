@@ -146,6 +146,12 @@ export type EngineeringCopy = {
       text: ReactNode;
       read: string;
     };
+    // Independent projects, separate from ScoutHalo. Only what is confirmed:
+    // no claims about customers, launches or results.
+    projects: Record<
+      "martel" | "kyron",
+      { title: string; label: string; value: string; text: string; visit: string }
+    >;
   };
   stack: {
     eyebrow: string;
@@ -519,6 +525,22 @@ const en: EngineeringCopy = {
       ),
       read: "Read the Agent Operator thesis ↗",
     },
+    projects: {
+      martel: {
+        title: "Martel",
+        label: "Type",
+        value: "Independent project",
+        text: "An independent project exploring AI agent deployment, operational intelligence and business process automation.",
+        visit: "Visit Martel ↗",
+      },
+      kyron: {
+        title: "KYRON ONE",
+        label: "Status",
+        value: "Research and development",
+        text: "An experimental AI forecasting and predictive intelligence research project exploring real-world intelligence, historical patterns and unconventional predictive signals.",
+        visit: "Visit KYRON ONE ↗",
+      },
+    },
   },
   stack: {
     eyebrow: "09 · Stack",
@@ -889,6 +911,22 @@ const es: EngineeringCopy = {
         </>
       ),
       read: "Leer la tesis del Agent Operator ↗",
+    },
+    projects: {
+      martel: {
+        title: "Martel",
+        label: "Tipo",
+        value: "Proyecto independiente",
+        text: "Un proyecto independiente que explora el despliegue de agentes de IA, la inteligencia operativa y la automatización de procesos de negocio.",
+        visit: "Visitar Martel ↗",
+      },
+      kyron: {
+        title: "KYRON ONE",
+        label: "Estado",
+        value: "Investigación y desarrollo",
+        text: "Un proyecto experimental de investigación en pronóstico con IA e inteligencia predictiva que explora la inteligencia del mundo real, los patrones históricos y las señales predictivas no convencionales.",
+        visit: "Visitar KYRON ONE ↗",
+      },
     },
   },
   stack: {

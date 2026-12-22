@@ -97,6 +97,10 @@ export const AGENT_OPERATOR_IDS = {
   term: `${AGENT_OPERATOR_URL}#agent-operator`,
 } as const;
 
+// Independent projects, separate from ScoutHalo. Linked from /engineering only.
+export const MARTEL_URL = "https://www.withmartel.com/";
+export const KYRON_URL = "https://www.kyron.one/";
+
 // Primary destinations, shared by the header and footer. "ScoutHalo" is the
 // founder story on this site; the product site is linked separately and
 // always marked external (↗). Contact jumps to the homepage's Get in touch.
@@ -150,7 +154,7 @@ export const PAGE_UPDATED = {
   "/": "2026-12-12",
   "/about": "2026-12-14",
   "/building-scouthalo": "2026-12-12",
-  "/engineering": "2026-12-12",
+  "/engineering": "2026-12-22",
   "/now": "2026-12-12",
   "/media": "2026-12-14",
   "/media/tv-interview-2026": "2026-12-14",

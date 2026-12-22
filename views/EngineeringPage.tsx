@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { HeroDiagram, LandmarkDiagram } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { AGENT_OPERATOR_URL, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
+import { AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
@@ -46,6 +46,12 @@ const PATH: {
 ];
 
 const AXIS = ["2022", "2023", "2024", "2025", "2026"] as const;
+
+// Independent projects, shown after the Agent Operator thesis.
+const PROJECTS = [
+  ["martel", MARTEL_URL],
+  ["kyron", KYRON_URL],
+] as const;
 
 // Secondary evaluation results, beside the headline 37/37.
 const EVAL = [
@@ -654,6 +660,33 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
                 </div>
               </Split>
             </div>
+
+            {/* Independent projects, in the thesis block's layout. */}
+            {PROJECTS.map(([key, url]) => {
+              const p = t.method.projects[key];
+              return (
+                <div key={key} className="eng-block" id={key}>
+                  <Split
+                    aside={
+                      <>
+                        <p className="eng-label">{p.label}</p>
+                        <div className="eng-principle">
+                          <p>{p.value}</p>
+                        </div>
+                      </>
+                    }
+                  >
+                    <h3 className="eng-subhead">{p.title}</h3>
+                    <p className="eng-text">{p.text}</p>
+                    <div className="cta-row">
+                      <a href={url} target="_blank" rel="noopener" className="cta-link">
+                        {p.visit}
+                      </a>
+                    </div>
+                  </Split>
+                </div>
+              );
+            })}
           </SectionHeader>
         </div>
       </section>
