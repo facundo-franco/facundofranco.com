@@ -326,7 +326,11 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
           <Reveal className="eng-pair">
             <div id="foundation" className="eng-anchor">
               <h3 className="eng-h4">{t.method.foundation.title}</h3>
-              <p className="eng-text">{t.method.foundation.body}</p>
+              {t.method.foundation.body.map((p) => (
+                <p key={p} className="eng-text">
+                  {p}
+                </p>
+              ))}
             </div>
             <div id="agent-operator-thesis" className="eng-anchor">
               <h3 className="eng-h4">{t.method.thesis.title}</h3>

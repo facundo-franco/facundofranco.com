@@ -6,8 +6,7 @@
 // round any number, in either language. Product and technology names stay as
 // they are.
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { href, type Localized } from "@/lib/i18n";
+import type { Localized } from "@/lib/i18n";
 
 type Item = { title: string; text: string };
 type Figure = { value: string; label: string };
@@ -68,7 +67,7 @@ export type EngineeringCopy = {
     lead: string;
     workflowLabel: string;
     workflow: Item[];
-    foundation: { title: string; body: ReactNode };
+    foundation: { title: string; body: string[] };
     // The essay on agentoperator.io: a pointer to it, not a summary.
     thesis: { title: string; principle: string; text: ReactNode; read: string };
     martel: { label: string; text: string; visit: string };
@@ -253,15 +252,10 @@ const en: EngineeringCopy = {
     ],
     foundation: {
       title: "Technical foundation",
-      body: (
-        <>
-          Self-taught, without an engineering degree or a previous engineering job. From 2022 to
-          2024 I trained on Udemy and built about 20 learning projects, from full-stack
-          applications to maps with Leaflet. A year and a half in e‑commerce operations taught me
-          how customers and businesses behave.{" "}
-          <Link href={href("en", "/about")}>The longer story</Link>.
-        </>
-      ),
+      body: [
+        "Between 2022 and 2024, I pursued independent software development training through Udemy, completing approximately 20 hands-on projects across HTML, CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, REST APIs, GraphQL and geospatial applications with Leaflet.",
+        "This technical foundation, combined with my experience in e-commerce operations and visual design, shaped my approach to AI-native product development.",
+      ],
     },
     thesis: {
       title: "The Agent Operator thesis",
@@ -453,15 +447,10 @@ const es: EngineeringCopy = {
     ],
     foundation: {
       title: "Base técnica",
-      body: (
-        <>
-          Autodidacta, sin título de ingeniería ni un trabajo previo como ingeniero. Entre 2022 y
-          2024 me formé en Udemy y construí unos 20 proyectos de aprendizaje, desde aplicaciones
-          full-stack hasta mapas con Leaflet. Un año y medio en operaciones de e‑commerce me enseñó
-          cómo se comportan los clientes y los negocios.{" "}
-          <Link href={href("es", "/about")}>La historia completa</Link>.
-        </>
-      ),
+      body: [
+        "Entre 2022 y 2024 me formé de manera independiente en desarrollo de software a través de Udemy y completé aproximadamente 20 proyectos prácticos con HTML, CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, APIs REST, GraphQL y aplicaciones geoespaciales con Leaflet.",
+        "Esta base técnica, combinada con mi experiencia en operaciones de e-commerce y diseño visual, definió mi enfoque del desarrollo de productos nativos de IA.",
+      ],
     },
     thesis: {
       title: "La tesis del Agent Operator",
