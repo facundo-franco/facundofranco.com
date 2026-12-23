@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import SectionHeader from "@/components/SectionHeader";
 import JsonLd from "@/components/JsonLd";
-import { HeroDiagram, LandmarkDiagram } from "@/components/EngineeringVisuals";
+import ShowcaseVideo from "@/components/ShowcaseVideo";
+import { KyronMark, LandmarkDiagram } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
+import { AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
-// All copy, in both languages, is in i18n/engineering.tsx. This file holds the
-// layout and what isn't language: bar positions, tones and link targets.
+// All copy, in both languages, is in i18n/engineering.tsx. The page is
+// product-led: ScoutHalo first and largest, then KYRON ONE, Sella, and one
+// section on how they are built.
 
 export const metadataFor = (locale: Locale): Metadata =>
   pageMetadata({
@@ -25,67 +27,27 @@ export const metadataFor = (locale: Locale): Metadata =>
 // Above-the-fold: CSS entrance (reveal-load), same as the other page heroes.
 const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// Capabilities over time, on a shared 2022–2027 axis (0 = Jan 2022,
-// 1 = Jan 2027). E-commerce uses the dates the site already states: from
-// around 2024, for about a year and a half. Periods overlap on purpose. Same
-// order as progression.path in the copy. All periods are approximate.
-const PATH: {
-  /** Omitted when the period's dates aren't confirmed: the row then shows no bar. */
-  start?: number;
-  end?: number;
-  /** ScoutHalo: the one bar in the accent colour. */
-  current?: boolean;
-  ongoing?: boolean;
-  link?: string;
-}[] = [
-  { start: 0, end: 0.6 },
-  { link: "/about#operating" },
-  { start: 0.6, end: 0.8 },
-  { start: 0.8333, end: 0.9, link: "#sella" },
-  { start: 0.85, end: 0.95, current: true, ongoing: true, link: "#building-scouthalo" },
-];
+// Attribution the map tiles and data require wherever the map is shown.
+const MAP_CREDIT = "Map © MapTiler © OpenStreetMap contributors";
 
-const AXIS = ["2022", "2023", "2024", "2025", "2026"] as const;
-
-// Independent projects, shown after the Agent Operator thesis.
-const PROJECTS = [
-  ["martel", MARTEL_URL],
-  ["kyron", KYRON_URL],
-] as const;
-
-// Secondary evaluation results, beside the headline 37/37.
-const EVAL = [
-  ["88%", "recall"],
-  ["82%", "multilingual"],
-  ["0", "misreads"],
-] as const;
-
-// From the Sella-AI and sella-agent repositories: an OpenAI model in the
-// March–April version, Anthropic Claude in the June backend.
-const SELLA_STACK = ["JavaScript", "Node.js", "Express", "OpenAI API", "Anthropic Claude"] as const;
-
-// ---------------------------------------------------------------------------
-// Small building blocks
-// ---------------------------------------------------------------------------
-
-// Copy on the left, an optional supporting visual on the right. Stacks on
-// narrow screens, the visual after the copy.
-function Split({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+function Figures({ items, className }: { items: { value: string; label: string }[]; className: string }) {
   return (
-    <div className={`eng-split${aside ? "" : " eng-split-solo"}`}>
-      <div className="eng-split-copy">{children}</div>
-      {aside ? <div className="eng-split-aside">{aside}</div> : null}
-    </div>
+    <dl className={className}>
+      {items.map((f) => (
+        <div key={f.label}>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-// Label and text rows: the page's one table-like pattern, for facts, groups
-// of figures and lists of technologies.
-function Facts({ rows, label }: { rows: { term: ReactNode; detail: ReactNode }[]; label?: string }) {
+function Facts({ rows }: { rows: { term: string; detail: string }[] }) {
   return (
-    <dl className="eng-facts" aria-label={label}>
-      {rows.map((r, i) => (
-        <div key={i}>
+    <dl className="eng-facts">
+      {rows.map((r) => (
+        <div key={r.term}>
           <dt>{r.term}</dt>
           <dd>{r.detail}</dd>
         </div>
@@ -94,648 +56,328 @@ function Facts({ rows, label }: { rows: { term: ReactNode; detail: ReactNode }[]
   );
 }
 
-// A numbered list read as text: index, short title, detail.
-function Steps({
-  items,
-  label,
-}: {
-  items: { title: ReactNode; detail?: ReactNode }[];
-  label?: string;
-}) {
-  return (
-    <ol className="eng-steps" aria-label={label}>
-      {items.map((s, i) => (
-        <li key={i}>
-          <span className="eng-steps-index" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="eng-steps-title">{s.title}</span>
-          {s.detail ? <span className="eng-steps-detail">{s.detail}</span> : null}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// A figure and what it counts.
-function Figure({ value, label }: { value: ReactNode; label: ReactNode }) {
-  return (
-    <p className="eng-figure">
-      <span className="eng-figure-value">{value}</span>
-      <span className="eng-figure-label">{label}</span>
-    </p>
-  );
-}
-
-function Why({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <p className="eng-why">
-      <span className="eng-why-label">{label}</span>
-      {children}
-    </p>
-  );
-}
-
-// One of ScoutHalo's systems: heading and copy left, its visual right.
-function System({
-  index,
-  title,
-  children,
-  aside,
-}: {
-  index: string;
-  title: string;
-  children: ReactNode;
-  aside?: ReactNode;
-}) {
-  return (
-    <article className="eng-system">
-      <Split aside={aside}>
-        <h3 className="eng-system-title">
-          <span className="eng-system-index" aria-hidden="true">
-            {index}
-          </span>
-          {title}
-        </h3>
-        {children}
-      </Split>
-    </article>
-  );
-}
-
-const joined = (items: readonly string[]) => items.join(", ");
-
-// ---------------------------------------------------------------------------
-// Page
-// ---------------------------------------------------------------------------
-
 export default function EngineeringPage({ locale }: { locale: Locale }) {
   const t = engineering[locale];
-  const why = t.systems.why;
+  const sh = t.scouthalo;
 
   return (
     <main id="main" className="eng">
       <JsonLd data={engineeringGraph({ name: t.meta.title, description: t.meta.description, locale })} />
 
-      {/* Hero */}
       <header className="eng-hero">
-        <div className="container eng-hero-layout">
-          <div className="eng-hero-copy">
-            <p className="eyebrow reveal-load">{t.hero.eyebrow}</p>
-            <h1 className="eng-hero-title reveal-load" style={d(80)}>
-              {t.hero.title[0]}
-              <span className="eng-accent">{t.hero.title[1]}</span>
-              {t.hero.title[2]}
-            </h1>
-            <p className="eng-hero-intro reveal-load" style={d(160)}>
-              {t.hero.intro}
-            </p>
-          </div>
-          <div className="eng-hero-visual reveal-load" style={d(200)}>
-            <HeroDiagram labels={t.diagram} />
-          </div>
-        </div>
-
         <div className="container">
-          <dl className="eng-proof reveal-load" style={d(240)}>
-            {t.proof.map((p) => (
-              <div key={p.label}>
-                <dt>{p.label}</dt>
-                <dd>{p.href ? <a href={p.href}>{p.value}</a> : <span>{p.value}</span>}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <nav className="eng-hero-index reveal-load" style={d(280)} aria-label={t.hero.indexLabel}>
-            <ol>
-              {t.index.map(([anchor, label], i) => (
-                <li key={anchor}>
-                  <a href={anchor}>
-                    <span aria-hidden="true">0{i + 1}</span>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <p className="eyebrow reveal-load">{t.hero.eyebrow}</p>
+          <h1 className="eng-hero-title reveal-load" style={d(80)}>
+            {t.hero.title[0]}
+            <span className="eng-accent">{t.hero.title[1]}</span>
+            {t.hero.title[2]}
+          </h1>
+          <div className="eng-hero-foot reveal-load" style={d(160)}>
+            <p className="eng-hero-intro">{t.hero.intro}</p>
+            <nav className="eng-index" aria-label={t.hero.indexLabel}>
+              <ul>
+                {t.hero.index.map(([anchor, label]) => (
+                  <li key={anchor}>
+                    <a href={anchor}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
       </header>
 
-      {/* 01 · Foundation */}
-      <section className="section eng-section" id="foundation" aria-labelledby="foundation-title">
+      {/* ScoutHalo: the flagship */}
+      <section className="eng-flagship" id="building-scouthalo" aria-labelledby="scouthalo-title">
         <div className="container">
-          <SectionHeader eyebrow={t.foundation.eyebrow} title={t.foundation.title} titleId="foundation-title">
+          <Reveal className="eng-flagship-head">
             <div>
-              <Split
-                aside={
-                  <>
-                    <Figure value="~20" label={t.foundation.bigCaption} />
-                    <ul className="eng-inline" aria-label={t.foundation.habitsLabel}>
-                      {t.foundation.habits.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                    <p className="eng-caption">{t.foundation.figureNote}</p>
-                  </>
-                }
-              >
-                <div className="eng-prose">
-                  <p className="eng-lead">{t.foundation.lead}</p>
-                  {t.foundation.body}
-                </div>
-              </Split>
+              <p className="eyebrow">{sh.eyebrow}</p>
+              <h2 className="eng-flagship-title" id="scouthalo-title">
+                <span className="showcase-mark" aria-hidden="true">
+                  <Image src="/images/scouthalo-mark.webp" alt="" width={1254} height={1254} sizes="96px" />
+                </span>
+                ScoutHalo
+              </h2>
+              <p className="eng-tagline">{SCOUTHALO_TAGLINE_L[locale]}</p>
             </div>
-
-            <div className="eng-block">
-              <h3 className="eng-label">{t.foundation.studyLabel}</h3>
-              <Facts
-                rows={t.foundation.study.map((g) => ({ term: g.layer, detail: joined(g.items) }))}
-              />
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 02 · Progression */}
-      <section className="section eng-section" id="progression" aria-labelledby="progression-title">
-        <div className="container">
-          <SectionHeader
-            eyebrow={t.progression.eyebrow}
-            title={t.progression.title} titleId="progression-title"
-            intro={t.progression.intro}
-          >
-            <div className="eng-path-wrap">
-              <div className="eng-path-axis" aria-hidden="true">
-                <span />
-                <div className="eng-path-years">
-                  {AXIS.map((y, i) => (
-                    <span key={y} style={{ "--s": i / AXIS.length } as CSSProperties}>
-                      {y}
-                    </span>
-                  ))}
-                </div>
+            <div className="eng-flagship-intro">
+              <p className="eng-lead">{sh.lead}</p>
+              <div className="cta-row">
+                <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="button button-primary">
+                  {sh.visit}
+                </a>
+                <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
+                  {sh.story}
+                </Link>
               </div>
-              <ol className="eng-path">
-                {t.progression.path.map((row, i) => {
-                  const p = PATH[i];
-                  return (
-                    <li key={row.title} className={`eng-path-row${p.current ? " is-current" : ""}`}>
-                      <div className="eng-path-meta">
-                        <p className="eng-path-when">{row.when}</p>
-                        <h3 className="eng-path-title">{row.title}</h3>
-                        <p className="eng-path-text">
-                          {row.text}
-                          {p.link && row.linkLabel ? (
-                            <>
-                              {" "}
-                              <Link href={href(locale, p.link)}>{row.linkLabel} →</Link>
-                            </>
-                          ) : null}
-                        </p>
-                      </div>
-                      <div className="eng-path-track" aria-hidden="true">
-                        {p.start !== undefined && p.end !== undefined ? (
-                          <span
-                            className="eng-path-bar"
-                            style={{ "--s": p.start, "--e": p.end } as CSSProperties}
-                          />
-                        ) : null}
-                        {p.ongoing ? (
-                          <span
-                            className="eng-path-ongoing"
-                            style={{ "--s": p.end, "--e": 1 } as CSSProperties}
-                          />
-                        ) : null}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="eng-caption">{t.progression.caption}</p>
+              <p className="eng-stage">{sh.stage}</p>
             </div>
-          </SectionHeader>
-        </div>
-      </section>
+          </Reveal>
 
-      {/* 03 · Sella */}
-      <section className="section eng-section" id="sella" aria-labelledby="sella-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.sella.eyebrow} title={t.sella.title} titleId="sella-title">
-            <div>
-              <Split
-                aside={
-                  <figure>
-                    <Steps
-                      label={t.sella.flowLabel}
-                      items={t.sella.flow.map((f) => ({
-                        title: f.step,
-                        detail: f.simulated ? `${f.text} (${t.sella.simulated.toLowerCase()})` : f.text,
-                      }))}
-                    />
-                    <figcaption className="eng-caption">{t.sella.flowCaption}</figcaption>
-                  </figure>
-                }
-              >
-                <p className="eng-meta">{t.sella.badge}</p>
-                <h3 className="eng-subhead">{t.sella.headline}</h3>
-                <div className="eng-prose">{t.sella.body}</div>
-                <div className="cta-row">
-                  <a href={SELLA_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                    {t.sella.visit}
-                  </a>
-                </div>
-              </Split>
+          {/* The app itself. Phones get the map alone, which stays legible small. */}
+          <Reveal as="figure" className="eng-capture">
+            <div className="eng-capture-frame">
+              <picture>
+                <source
+                  media="(min-width: 721px)"
+                  srcSet="/images/scouthalo-search-3d-dubai.webp"
+                  width={1364}
+                  height={692}
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/scouthalo-search-3d-dubai-map.webp"
+                  width={720}
+                  height={507}
+                  alt={sh.capture.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
+            <figcaption className="eng-caption">
+              <span>
+                {sh.capture.caption} <span className="eng-wide-only">{sh.capture.captionWide}</span>
+              </span>
+              <span>{MAP_CREDIT}</span>
+            </figcaption>
+          </Reveal>
 
-            <div className="eng-block">
-              <Facts
-                rows={[
-                  {
-                    term: t.sella.built,
-                    detail: (
-                      <ul className="eng-list">
-                        {t.sella.capabilities.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
-                    ),
-                  },
-                  { term: t.sella.stackLabel, detail: joined(SELLA_STACK) },
-                  {
-                    term: t.sella.metricLabel,
-                    detail: (
-                      <>
-                        <strong>
-                          3 {t.sella.metricUnit}.
-                        </strong>{" "}
-                        {t.sella.metricCaption}
-                      </>
-                    ),
-                  },
-                  { term: t.sella.scope[0], detail: t.sella.scope[1] },
-                  { term: t.sella.outcome[0], detail: t.sella.outcome[1] },
+          <Reveal id="metrics" className="eng-anchor">
+            <Figures items={sh.proof} className="eng-proof" />
+            <p className="eng-caption">{sh.proofNote}</p>
+          </Reveal>
+
+          <div className="eng-systems eng-anchor" id="systems">
+            <Reveal as="figure" className="eng-phone">
+              <p className="showcase-preview-tag">{sh.preview.tag}</p>
+              <ShowcaseVideo
+                sources={[
+                  { src: "/videos/scouthalo-new-york-cafe.webm", type: "video/webm" },
+                  { src: "/videos/scouthalo-new-york-cafe.mp4", type: "video/mp4" },
                 ]}
+                poster="/videos/scouthalo-new-york-cafe-poster.webp"
+                label={sh.preview.label}
+                locale={locale}
               />
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
+              <figcaption className="eng-caption">
+                {sh.preview.caption} {MAP_CREDIT}
+              </figcaption>
+            </Reveal>
+            <Reveal>
+              <h3 className="eng-h3">{sh.systems.title}</h3>
+              <ul className="eng-items">
+                {sh.systems.items.map((s) => (
+                  <li key={s.title}>
+                    <h4>{s.title}</h4>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
 
-      {/* 04 · ScoutHalo */}
-      <section className="section eng-section" id="building-scouthalo" aria-labelledby="scouthalo-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.scouthalo.eyebrow} title={t.scouthalo.title} titleId="scouthalo-title">
+          <Reveal className="eng-landmark eng-anchor" id="evidence">
             <div>
-              <Split>
-                <div className="eng-prose">
-                  <p className="eng-lead">{t.scouthalo.lead}</p>
-                  <p>{t.scouthalo.body}</p>
-                  <p className="eng-stage">
-                    <span className="eng-label">{t.scouthalo.stageLabel}</span>
-                    <span>{t.scouthalo.stage}</span>
-                  </p>
-                </div>
-                <div className="cta-row eng-cta-row">
-                  <a
-                    href={SCOUTHALO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button button-primary"
-                  >
-                    {t.scouthalo.visit}
-                  </a>
-                  <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-                    {t.scouthalo.story}
-                  </Link>
-                </div>
-              </Split>
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 05 · Metrics */}
-      <section className="section eng-section" id="metrics" aria-labelledby="metrics-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.metrics.eyebrow} title={t.metrics.title} titleId="metrics-title">
-            <div>
-              <dl className="eng-numbers">
-                <div className="eng-numbers-row">
-                  <dt>{t.metrics.time.kicker}</dt>
-                  <dd>
-                    <Figure
-                      value={`~5 ${t.metrics.time.unit}`}
-                      label={t.metrics.time.label}
-                    />
-                  </dd>
-                </div>
-                <div className="eng-numbers-row">
-                  <dt>{t.metrics.quality.kicker}</dt>
-                  <dd>
-                    <Figure value="580" label={t.metrics.quality.unit} />
-                    <Figure value="105" label={t.metrics.quality.e2e} />
-                  </dd>
-                </div>
-                <div className="eng-numbers-row">
-                  <dt>{t.metrics.scale.kicker}</dt>
-                  <dd>
-                    <Figure value="275K+" label={t.metrics.scale.loc} />
-                    <Figure value="116" label={t.metrics.scale.pages} />
-                    <Figure value="70" label={t.metrics.scale.routes} />
-                    <Figure value="~40" label={t.metrics.scale.tables} />
-                    <p className="eng-caption eng-numbers-note">{t.metrics.scale.note}</p>
-                  </dd>
-                </div>
-                <div className="eng-numbers-row">
-                  <dt>{t.metrics.agents.kicker}</dt>
-                  <dd>
-                    <Figure
-                      value="5"
-                      label={`${t.metrics.agents.label}, ${t.metrics.agents.occasionally}`}
-                    />
-                  </dd>
-                </div>
-              </dl>
-              <p className="eng-caption eng-after">{t.metrics.caption}</p>
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 06 · Systems */}
-      <section className="section eng-section" id="systems" aria-labelledby="systems-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.systems.eyebrow} title={t.systems.title} titleId="systems-title" intro={t.systems.intro}>
-            <div className="eng-systems">
-              <System
-                index="01"
-                title={t.systems.search.title}
-                aside={<Steps items={t.systems.search.steps.map((s) => ({ title: s }))} />}
-              >
-                <p className="eng-text">{t.systems.search.text}</p>
-                <Why label={why}>{t.systems.search.why}</Why>
-              </System>
-
-              <System
-                index="02"
-                title={t.systems.landmark.title}
-                aside={
-                  <figure className="eng-landmark-figure">
-                    <LandmarkDiagram label={t.diagram.landmark} />
-                    <figcaption>
-                      <ul className="eng-landmark-key">
-                        <li className="is-ok">{t.systems.landmark.key[0]}</li>
-                        <li className="is-open">{t.systems.landmark.key[1]}</li>
-                        <li className="is-blocked">{t.systems.landmark.key[2]}</li>
-                      </ul>
-                      <span className="eng-caption">{t.systems.landmark.note}</span>
-                    </figcaption>
-                  </figure>
-                }
-              >
-                <p className="eng-text">{t.systems.landmark.text}</p>
-                <p className="eng-query">
-                  <span className="eng-label">{t.systems.landmark.queryLabel}</span>
-                  <q>{t.systems.landmark.query}</q>
-                </p>
-                <Why label={why}>{t.systems.landmark.why}</Why>
-                <ul className="eng-list">
-                  {t.systems.landmark.capabilities.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </System>
-
-              <System
-                index="03"
-                title={t.systems.evidence.title}
-                aside={
-                  <blockquote className="eng-principle">
-                    <p>{t.systems.evidence.principle}</p>
-                  </blockquote>
-                }
-              >
-                <p className="eng-text">{t.systems.evidence.text}</p>
-                <Why label={why}>{t.systems.evidence.why}</Why>
-              </System>
-
-              <System index="04" title={t.systems.knowledge.title}>
-                <p className="eng-text">{t.systems.knowledge.text}</p>
-                <Why label={why}>{t.systems.knowledge.why}</Why>
-              </System>
-
-              <System
-                index="05"
-                title={t.systems.geo.title}
-                aside={
-                  <ul className="eng-geo-list">
-                    {t.systems.geo.items.map((g) => (
-                      <li key={g.name}>
-                        <span>{g.name}</span>
-                        {g.status ? <span className="eng-geo-status">{t.status[g.status]}</span> : null}
-                      </li>
-                    ))}
+              <h3 className="eng-h3">{sh.landmark.title}</h3>
+              <p className="eng-text">{sh.landmark.text}</p>
+              <figure className="eng-landmark-figure">
+                <LandmarkDiagram label={sh.landmark.diagram} />
+                <figcaption>
+                  <ul className="eng-landmark-key">
+                    <li className="is-ok">{sh.landmark.key[0]}</li>
+                    <li>{sh.landmark.key[1]}</li>
+                    <li className="is-blocked">{sh.landmark.key[2]}</li>
                   </ul>
-                }
-              >
-                <Why label={why}>{t.systems.geo.why}</Why>
-              </System>
-
-              <System index="06" title={t.systems.platformLabel}>
-                <p className="eng-text">{t.systems.platform}</p>
-              </System>
+                  <span className="eng-caption">{sh.landmark.note}</span>
+                </figcaption>
+              </figure>
             </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 07 · Evaluation */}
-      <section className="section eng-section" id="evidence" aria-labelledby="evidence-title">
-        <div className="container">
-          <SectionHeader
-            eyebrow={t.evaluation.eyebrow}
-            title={t.evaluation.title} titleId="evidence-title"
-            intro={t.evaluation.intro}
-          >
             <div>
-              <Split
-                aside={
-                  <dl className="eng-eval-list">
-                    {EVAL.map(([value, key]) => {
-                      const [name, text] = t.evaluation[key];
-                      return (
-                        <div key={key}>
-                          <dt>
-                            <span className="eng-eval-value">{value}</span>
-                            <span className="eng-label">{name}</span>
-                          </dt>
-                          <dd>{text}</dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                }
-              >
-                <p className="eng-label">{t.evaluation.primaryLabel}</p>
-                <p className="eng-eval-score">
-                  37<span className="eng-eval-slash">/</span>37
-                </p>
-                <p className="eng-text">{t.evaluation.primaryText}</p>
-              </Split>
+              <Figures items={sh.landmark.results} className="eng-results" />
+              <p className="eng-caption">{sh.landmark.caption}</p>
             </div>
+          </Reveal>
 
-            <div className="eng-block">
-              <Facts
-                rows={[
-                  {
-                    term: t.evaluation.practicesLabel,
-                    detail: (
-                      <ul className="eng-inline">
-                        {t.evaluation.practices.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    ),
-                  },
-                ]}
-              />
-              <p className="eng-caption eng-after">{t.evaluation.caption}</p>
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 08 · AI-native */}
-      <section className="section eng-section" id="ai-native" aria-labelledby="ai-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.method.eyebrow} title={t.method.title} titleId="ai-title">
-            <div>
-              <Split
-                aside={
-                  <>
-                    <p className="eng-label">{t.method.workflowLabel}</p>
-                    <Steps
-                      items={t.method.workflow.map((w, i) => ({
-                        title: w.stage,
-                        detail: (
-                          <>
-                            {w.detail.join(" · ")}
-                            {i === 1 ? <span className="eng-steps-note">{t.method.agents}</span> : null}
-                          </>
-                        ),
-                      }))}
-                    />
-                    <p className="eng-caption">{t.method.loop}</p>
-                  </>
-                }
-              >
-                <div className="eng-prose">
-                  <p className="eng-lead">{t.method.lead}</p>
-                  {t.method.body}
-                </div>
-              </Split>
-            </div>
-
-            {/* The thesis this method led to, published on agentoperator.io. */}
-            <div className="eng-block eng-thesis" id="agent-operator-thesis">
-              <Split
-                aside={
-                  <blockquote className="eng-principle" cite={AGENT_OPERATOR_URL}>
-                    <p>{t.method.thesis.principle}</p>
-                  </blockquote>
-                }
-              >
-                <h3 className="eng-subhead">{t.method.thesis.title}</h3>
-                <p className="eng-text">{t.method.thesis.text}</p>
-                <div className="cta-row">
-                  <a
-                    href={AGENT_OPERATOR_URL}
-                    hrefLang="en"
-                    target="_blank"
-                    rel="noopener"
-                    className="cta-link"
-                  >
-                    {t.method.thesis.read}
-                  </a>
-                </div>
-              </Split>
-            </div>
-
-            {/* Independent projects, in the thesis block's layout. */}
-            {PROJECTS.map(([key, url]) => {
-              const p = t.method.projects[key];
-              return (
-                <div key={key} className="eng-block" id={key}>
-                  <Split
-                    aside={
-                      <>
-                        <p className="eng-label">{p.label}</p>
-                        <div className="eng-principle">
-                          <p>{p.value}</p>
-                        </div>
-                      </>
-                    }
-                  >
-                    <h3 className="eng-subhead">{p.title}</h3>
-                    <p className="eng-text">{p.text}</p>
-                    <div className="cta-row">
-                      <a href={url} target="_blank" rel="noopener" className="cta-link">
-                        {p.visit}
-                      </a>
-                    </div>
-                  </Split>
-                </div>
-              );
-            })}
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* 09 · Stack */}
-      <section className="section eng-section" id="stack" aria-labelledby="stack-title">
-        <div className="container">
-          <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} titleId="stack-title" intro={t.stack.intro}>
-            <div>
-              <Facts rows={t.stack.groups.map((g) => ({ term: g.group, detail: joined(g.items) }))} />
-            </div>
-          </SectionHeader>
-        </div>
-      </section>
-
-      {/* Closing */}
-      <section className="section eng-closing" aria-labelledby="closing-title">
-        <div className="container">
-          <Reveal className="eng-closing-inner">
-            <h2 className="eng-closing-title" id="closing-title">
-              {t.closing.title}
-            </h2>
-            <p className="eng-closing-text">{t.closing.text}</p>
-            <div className="hero-actions">
-              <a
-                href={SCOUTHALO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-primary"
-              >
-                {t.closing.explore}
-              </a>
-              <Link href={href(locale, "/#contact")} className="button button-secondary">
-                {t.closing.connect}
-              </Link>
-            </div>
-            <nav className="eng-closing-links" aria-label={t.closing.related}>
-              <Link href={href(locale, "/about")} className="cta-link cta-link-quiet">
-                {t.closing.about}
-              </Link>
-              <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-                {t.closing.story}
-              </Link>
-              <Link href={href(locale, "/now")} className="cta-link cta-link-quiet">
-                {t.closing.now}
-              </Link>
-            </nav>
+          <Reveal className="eng-architecture eng-anchor" id="stack">
+            <h3 className="eng-h3">{sh.architecture.title}</h3>
+            <Facts rows={sh.architecture.rows} />
           </Reveal>
         </div>
+      </section>
+
+      {/* KYRON ONE: its own monochrome identity, as on kyron.one */}
+      <section className="eng-kyron" id="kyron" aria-labelledby="kyron-title">
+        {/* A still of the illustration that opens kyron.one; decorative. */}
+        <div className="eng-kyron-paths" aria-hidden="true">
+          <Image src="/images/kyron-one-paths.webp" alt="" fill sizes="(max-width: 720px) 200vw, 100vw" />
+        </div>
+        <div className="container">
+          <Reveal className="eng-kyron-head">
+            <div>
+              <p className="eng-kyron-label">{t.kyron.eyebrow}</p>
+              <h2 className="eng-kyron-wordmark" id="kyron-title">
+                <KyronMark />
+                <span>
+                  KYRON <span>ONE</span>
+                </span>
+              </h2>
+            </div>
+            <div>
+              <p className="eng-kyron-title">{t.kyron.title}</p>
+              <p className="eng-kyron-lead">{t.kyron.lead}</p>
+            </div>
+          </Reveal>
+
+          <Reveal as="figure" className="eng-kyron-lab">
+            <picture>
+              <source
+                media="(min-width: 721px)"
+                srcSet="/images/kyron-one-forecast-lab.webp"
+                width={1848}
+                height={927}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/kyron-one-forecast-lab-mobile.webp"
+                width={700}
+                height={840}
+                alt={t.kyron.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <figcaption>{t.kyron.caption}</figcaption>
+          </Reveal>
+
+          <Reveal>
+            <ul className="eng-kyron-items">
+              {t.kyron.items.map((i) => (
+                <li key={i.title}>
+                  <h3>{i.title}</h3>
+                  <p>{i.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="eng-kyron-foot">
+              <p>
+                <span>{t.kyron.status[0]}</span> {t.kyron.status[1]}
+              </p>
+              <a href={KYRON_URL} target="_blank" rel="noopener" className="eng-kyron-cta">
+                {t.kyron.visit}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Sella */}
+      <section className="eng-section" id="sella" aria-labelledby="sella-title">
+        <Reveal className="container eng-sella">
+          <div>
+            <p className="eyebrow">{t.sella.eyebrow}</p>
+            <h2 className="eng-h2" id="sella-title">
+              Sella
+            </h2>
+            <p className="eng-sella-headline">{t.sella.headline}</p>
+            <p className="eng-text">{t.sella.text}</p>
+            <Facts rows={t.sella.facts.map(([term, detail]) => ({ term, detail }))} />
+            <div className="cta-row">
+              <a href={SELLA_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
+                {t.sella.visit}
+              </a>
+            </div>
+          </div>
+          <div className="eng-sella-shot">
+            <Image
+              src={`/images/sella-demo-${locale}.webp`}
+              alt={t.sella.alt}
+              width={880}
+              height={960}
+              sizes="(max-width: 940px) 340px, 400px"
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* How they are built */}
+      <section className="eng-section" id="ai-native" aria-labelledby="ai-title">
+        <div className="container">
+          <Reveal className="eng-method-head">
+            <div>
+              <p className="eyebrow">{t.method.eyebrow}</p>
+              <h2 className="eng-h2" id="ai-title">
+                {t.method.title}
+              </h2>
+            </div>
+            <p className="eng-text">{t.method.lead}</p>
+          </Reveal>
+
+          <Reveal as="ol" className="eng-workflow" aria-label={t.method.workflowLabel}>
+            {t.method.workflow.map((w) => (
+              <li key={w.title}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </Reveal>
+
+          <Reveal className="eng-pair">
+            <div id="foundation" className="eng-anchor">
+              <h3 className="eng-h4">{t.method.foundation.title}</h3>
+              <p className="eng-text">{t.method.foundation.body}</p>
+            </div>
+            <div id="agent-operator-thesis" className="eng-anchor">
+              <h3 className="eng-h4">{t.method.thesis.title}</h3>
+              <blockquote className="eng-principle" cite={AGENT_OPERATOR_URL}>
+                <p>{t.method.thesis.principle}</p>
+              </blockquote>
+              <p className="eng-text">{t.method.thesis.text}</p>
+              <div className="cta-row">
+                <a href={AGENT_OPERATOR_URL} hrefLang="en" target="_blank" rel="noopener" className="cta-link">
+                  {t.method.thesis.read}
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          <p className="eng-also eng-anchor" id="martel">
+            <span>{t.method.martel.label}</span>
+            <a href={MARTEL_URL} target="_blank" rel="noopener">
+              {t.method.martel.visit}
+            </a>
+            <span>{t.method.martel.text}</span>
+          </p>
+        </div>
+      </section>
+
+      <section className="eng-closing" aria-labelledby="closing-title">
+        <Reveal className="container">
+          <h2 className="eng-closing-title" id="closing-title">
+            {t.closing.title}
+          </h2>
+          <p className="eng-closing-text">{t.closing.text}</p>
+          <div className="hero-actions">
+            <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="button button-primary">
+              {t.closing.explore}
+            </a>
+            <Link href={href(locale, "/#contact")} className="button button-secondary">
+              {t.closing.connect}
+            </Link>
+          </div>
+          <nav className="eng-closing-links" aria-label={t.closing.related}>
+            <Link href={href(locale, "/about")} className="cta-link cta-link-quiet">
+              {t.closing.about}
+            </Link>
+            <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
+              {t.closing.story}
+            </Link>
+            <Link href={href(locale, "/now")} className="cta-link cta-link-quiet">
+              {t.closing.now}
+            </Link>
+          </nav>
+        </Reveal>
       </section>
     </main>
   );

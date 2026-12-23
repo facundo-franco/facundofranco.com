@@ -2,7 +2,7 @@
 // referenced by @id, never duplicated by hand. Person and Organization stay in
 // English on both languages: scouthalo.com publishes the same nodes, word for
 // word. Page nodes carry each language's URL, name and inLanguage.
-import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_URL, IDS, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
+import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_URL, IDS, KYRON_URL, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
 import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
@@ -309,6 +309,21 @@ function sellaNode(): Node {
   };
 }
 
+// KYRON ONE, an independent product in private access. No launch date, price or
+// accuracy is claimed; its site calls forecasting experimental.
+function kyronNode(): Node {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": IDS.kyron,
+    name: "KYRON ONE",
+    url: KYRON_URL,
+    description: "An emerging private predictive intelligence platform with experimental forecasting. Invitation-only.",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    creator: personRef(),
+  };
+}
+
 // The Agent Operator essay on agentoperator.io, by the same Person. That site
 // publishes the full Article and DefinedTerm under these @ids; this node only
 // states the authorship link so both graphs resolve to one author.
@@ -327,8 +342,8 @@ function agentOperatorNode(): Node {
   };
 }
 
-// /engineering: a WebPage about the Person's technical background and the
-// systems behind ScoutHalo.
+// /engineering: a WebPage about the Person and ScoutHalo, mentioning the other
+// products he has built.
 export function engineeringGraph({
   name,
   description,
@@ -348,11 +363,12 @@ export function engineeringGraph({
       description,
       inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
-      about: personRef(),
-      mentions: [{ "@id": IDS.scouthalo }, { "@id": IDS.sella }, { "@id": AGENT_OPERATOR_IDS.article }],
+      about: [personRef(), { "@id": IDS.scouthalo }],
+      mentions: [{ "@id": IDS.kyron }, { "@id": IDS.sella }, { "@id": AGENT_OPERATOR_IDS.article }],
       author: personRef(),
       dateModified: PAGE_UPDATED["/engineering"],
     },
+    kyronNode(),
     sellaNode(),
     agentOperatorNode(),
     personNode(),

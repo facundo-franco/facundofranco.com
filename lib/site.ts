@@ -66,6 +66,7 @@ export const IDS = {
   website: `${SITE.url}/#website`,
   scouthalo: "https://scouthalo.com/#organization",
   sella: `${SITE.url}/engineering#sella`,
+  kyron: `${SITE.url}/engineering#kyron`,
 } as const;
 
 export const SCOUTHALO_URL = "https://www.scouthalo.com";
@@ -97,7 +98,7 @@ export const AGENT_OPERATOR_IDS = {
   term: `${AGENT_OPERATOR_URL}#agent-operator`,
 } as const;
 
-// Independent projects, separate from ScoutHalo. Linked from /engineering only.
+// Independent projects, separate from ScoutHalo, shown on /engineering.
 export const MARTEL_URL = "https://www.withmartel.com/";
 export const KYRON_URL = "https://www.kyron.one/";
 
@@ -154,7 +155,7 @@ export const PAGE_UPDATED = {
   "/": "2026-12-12",
   "/about": "2026-12-14",
   "/building-scouthalo": "2026-12-12",
-  "/engineering": "2026-12-22",
+  "/engineering": "2026-12-23",
   "/now": "2026-12-12",
   "/media": "2026-12-14",
   "/media/tv-interview-2026": "2026-12-14",

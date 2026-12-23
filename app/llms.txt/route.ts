@@ -2,7 +2,7 @@
 // answer engines (llmstxt.org). Built from the same constants as the site, so
 // it never drifts from the pages. Only facts the site itself states.
 import { appearances } from "@/lib/media";
-import { AGENT_OPERATOR_URL, BIO, EMAIL, FACEBOOK_URL, GITHUB_URL, ROLE, SELLA_REPO, SELLA_URL, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS, TIKTOK_URL } from "@/lib/site";
+import { AGENT_OPERATOR_URL, BIO, EMAIL, FACEBOOK_URL, GITHUB_URL, KYRON_URL, ROLE, SELLA_REPO, SELLA_URL, SCOUTHALO_ABOUT, SCOUTHALO_LINKEDIN, SCOUTHALO_URL, SCOUTHALO_WHAT, SITE, SOCIALS, TIKTOK_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -10,7 +10,7 @@ const PAGES = [
   ["Home", "/", "Who Facundo Franco is, what he is building, and how to get in touch."],
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
-  ["Engineering & Product", "/engineering", "His self-taught technical background, Sella (his first AI product, a prototype built between March and June 2026), and the systems, engineering figures, internal evaluations and AI-native workflow behind ScoutHalo."],
+  ["Engineering & Product", "/engineering", "The products he builds: ScoutHalo, his company, with its search, evidence and geospatial systems, engineering figures and internal evaluations; KYRON ONE; Sella; and his AI-native engineering approach."],
   ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
   ["Media", "/media", "Talks, interviews, TV and press, and the topics he speaks about."],
   ["TV interview (2026)", "/media/tv-interview-2026", "A short excerpt from his interview on Hasta el Hueso (Canal 2, Uruguay, 2026), on artificial intelligence, entrepreneurship, discipline and the journey behind ScoutHalo, with links to the full interview on YouTube (in Spanish)."],
@@ -25,6 +25,7 @@ export function GET() {
 - Role: ${ROLE}
 - ScoutHalo: ${SCOUTHALO_WHAT}. The idea dates from October 2025; the first version, ScoutNYC, was built in March 2026 and became ScoutHalo in May 2026. Focused development ran from about April to September 2026 (about five months), reaching its first functioning version around August–September 2026; it continues to evolve. ScoutHalo, Inc. is a Delaware corporation, incorporated in September 2026.
 - Sella: his first AI product, an AI sales assistant prototype for e-commerce, built between March and June 2026 (${SELLA_URL}; notes: ${SELLA_REPO}). It did not reach paying customers.
+- KYRON ONE: an independent product, separate from ScoutHalo: an emerging private predictive intelligence platform. Access is by invitation, and forecasting is experimental (${KYRON_URL}).
 - Agent Operator: his thesis on the Agent Operator role (agent orchestration, systems thinking, verification and execution), grounded in building ScoutHalo and published at ${AGENT_OPERATOR_URL}
 - Path: self-taught software development, 2022–2024; AI exploration and the ScoutHalo idea, 2025; Sella, his first AI product, 2026; ScoutHalo, his company and current focus.
 - From: Born in Montevideo, grew up in Punta del Este, Uruguay

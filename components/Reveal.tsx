@@ -64,9 +64,10 @@ type RevealProps = {
   delay?: number;
   style?: CSSProperties;
   id?: string;
+  "aria-label"?: string;
 };
 
-export default function Reveal({ as = "div", children, className, delay = 0, style, id }: RevealProps) {
+export default function Reveal({ as = "div", children, className, delay = 0, style, id, "aria-label": ariaLabel }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -81,5 +82,5 @@ export default function Reveal({ as = "div", children, className, delay = 0, sty
 
   const mergedStyle = { ...style, "--reveal-delay": `${delay}ms` } as CSSProperties;
 
-  return createElement(as, { ref, id, "data-reveal": "", className, style: mergedStyle }, children);
+  return createElement(as, { ref, id, "aria-label": ariaLabel, "data-reveal": "", className, style: mergedStyle }, children);
 }
