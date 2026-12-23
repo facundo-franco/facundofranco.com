@@ -5,7 +5,6 @@
 // their own sites and repositories describe them (Dec 2026). Do not add or
 // round any number, in either language. Product and technology names stay as
 // they are.
-import type { ReactNode } from "react";
 import type { Localized } from "@/lib/i18n";
 
 type Item = { title: string; text: string };
@@ -69,7 +68,15 @@ export type EngineeringCopy = {
     workflow: Item[];
     foundation: { title: string; body: string[] };
     // The essay on agentoperator.io: a pointer to it, not a summary.
-    thesis: { title: string; principle: string; text: ReactNode; read: string };
+    thesis: {
+      label: string;
+      title: [string, string]; // two sentences; a line break falls between them
+      text: string;
+      read: string;
+      alt: string;
+      // Shown only once lib/site.ts has the articles' URLs.
+      posts: { label: string; x: string; linkedin: string };
+    };
     martel: { label: string; text: string; visit: string };
   };
   closing: {
@@ -258,16 +265,12 @@ const en: EngineeringCopy = {
       ],
     },
     thesis: {
-      title: "The Agent Operator thesis",
-      principle: "The model is a commodity. The operator is not.",
-      text: (
-        <>
-          My essay on directing AI agents and staying accountable for the result, drawn from
-          building ScoutHalo. I discussed it in DataCamp&apos;s webinar{" "}
-          <cite>How to Become an AI Agent Operator</cite>.
-        </>
-      ),
+      label: "The Agent Operator thesis",
+      title: ["The model is a commodity.", "The operator is not."],
+      text: "My essay on directing AI agents and staying accountable for the result, drawn from building ScoutHalo.",
       read: "Read the thesis ↗",
+      alt: "Engraving-style illustration of a person in a long coat, seen from behind with arms outstretched. Five lines rise from one hand and arc through five geometric solids; four return to the other hand in teal, and the fifth stops at an open circle.",
+      posts: { label: "Also published on", x: "X ↗", linkedin: "LinkedIn ↗" },
     },
     martel: {
       label: "Also",
@@ -453,16 +456,12 @@ const es: EngineeringCopy = {
       ],
     },
     thesis: {
-      title: "La tesis del Agent Operator",
-      principle: "El modelo es un commodity. El operador no.",
-      text: (
-        <>
-          Mi ensayo sobre dirigir agentes de IA y hacerse responsable del resultado, a partir de la
-          experiencia de construir ScoutHalo. Hablé de esto en el webinar de DataCamp{" "}
-          <cite lang="en">How to Become an AI Agent Operator</cite>.
-        </>
-      ),
+      label: "La tesis del Agent Operator",
+      title: ["El modelo es un commodity.", "El operador no."],
+      text: "Mi ensayo sobre dirigir agentes de IA y hacerse responsable del resultado, a partir de la experiencia de construir ScoutHalo.",
       read: "Leer la tesis (en inglés) ↗",
+      alt: "Ilustración de estilo grabado: una persona con abrigo largo, de espaldas y con los brazos abiertos. De una mano salen cinco líneas que se arquean a través de cinco sólidos geométricos; cuatro vuelven a la otra mano en verde azulado y la quinta se detiene en un círculo abierto.",
+      posts: { label: "También publicado en", x: "X ↗", linkedin: "LinkedIn ↗" },
     },
     martel: {
       label: "También",

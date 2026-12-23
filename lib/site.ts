@@ -92,6 +92,12 @@ export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 // is its canonical URL. Its Article and DefinedTerm @ids
 // are the ones that site publishes, and it names this site's Person as author.
 export const AGENT_OPERATOR_URL = "https://www.agentoperator.io/";
+// The same thesis as native articles on X and LinkedIn. Paste each URL once it
+// is published; until then its link on /engineering is not rendered.
+export const AGENT_OPERATOR_POSTS: { x: string | null; linkedin: string | null } = {
+  x: null,
+  linkedin: null,
+};
 export const AGENT_OPERATOR_IDS = {
   website: `${AGENT_OPERATOR_URL}#website`,
   article: `${AGENT_OPERATOR_URL}#article`,

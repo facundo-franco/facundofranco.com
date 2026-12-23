@@ -8,7 +8,7 @@ import ShowcaseVideo from "@/components/ShowcaseVideo";
 import { KyronMark, LandmarkDiagram } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
+import { AGENT_OPERATOR_POSTS, AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
@@ -59,6 +59,11 @@ function Facts({ rows }: { rows: { term: string; detail: string }[] }) {
 export default function EngineeringPage({ locale }: { locale: Locale }) {
   const t = engineering[locale];
   const sh = t.scouthalo;
+  const thesis = t.method.thesis;
+  const thesisPosts = [
+    { name: thesis.posts.x, url: AGENT_OPERATOR_POSTS.x },
+    { name: thesis.posts.linkedin, url: AGENT_OPERATOR_POSTS.linkedin },
+  ].filter((p): p is { name: string; url: string } => p.url !== null);
 
   return (
     <main id="main" className="eng">
@@ -323,26 +328,57 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
             ))}
           </Reveal>
 
-          <Reveal className="eng-pair">
-            <div id="foundation" className="eng-anchor">
-              <h3 className="eng-h4">{t.method.foundation.title}</h3>
+          <Reveal className="eng-foundation">
+            <h3 id="foundation" className="eng-h4 eng-anchor">
+              {t.method.foundation.title}
+            </h3>
+            <div>
               {t.method.foundation.body.map((p) => (
                 <p key={p} className="eng-text">
                   {p}
                 </p>
               ))}
             </div>
-            <div id="agent-operator-thesis" className="eng-anchor">
-              <h3 className="eng-h4">{t.method.thesis.title}</h3>
-              <blockquote className="eng-principle" cite={AGENT_OPERATOR_URL}>
-                <p>{t.method.thesis.principle}</p>
-              </blockquote>
-              <p className="eng-text">{t.method.thesis.text}</p>
-              <div className="cta-row">
-                <a href={AGENT_OPERATOR_URL} hrefLang="en" target="_blank" rel="noopener" className="cta-link">
-                  {t.method.thesis.read}
-                </a>
-              </div>
+          </Reveal>
+
+          <Reveal className="eng-thesis eng-anchor" id="agent-operator-thesis">
+            {/* The figure crops the artwork's empty margin, so the image is
+                laid out 1.2x wider than its frame: sizes accounts for it. */}
+            <div className="eng-thesis-art">
+              <Image
+                src="/images/agent-operator-illustration.webp"
+                alt={thesis.alt}
+                width={1600}
+                height={900}
+                quality={90}
+                sizes="(max-width: 940px) 112vw, (max-width: 1350px) 62vw, 820px"
+              />
+            </div>
+            <div>
+              <p className="eng-thesis-label">{thesis.label}</p>
+              <h3 className="eng-h3">
+                <span>{thesis.title[0]}</span> <span>{thesis.title[1]}</span>
+              </h3>
+              <p className="eng-text">{thesis.text}</p>
+              <a
+                href={AGENT_OPERATOR_URL}
+                hrefLang="en"
+                target="_blank"
+                rel="noopener"
+                className="button button-secondary"
+              >
+                {thesis.read}
+              </a>
+              {thesisPosts.length > 0 && (
+                <p className="eng-thesis-posts">
+                  <span>{thesis.posts.label}</span>
+                  {thesisPosts.map((p) => (
+                    <a key={p.url} href={p.url} target="_blank" rel="noopener">
+                      {p.name}
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
           </Reveal>
 
