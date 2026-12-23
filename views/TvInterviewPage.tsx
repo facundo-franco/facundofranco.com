@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Cta from "@/components/Cta";
 import FullInterviewLinks from "@/components/FullInterviewLinks";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
@@ -8,6 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { tvInterviewGraph } from "@/lib/schema";
 import { href, type Locale } from "@/lib/i18n";
 import { TV, TV_ANCHOR, TV_PATH, tvClock, tvImageUrl, tvVideoUrl, tvYear } from "@/lib/tv-interview";
+import { cta } from "@/i18n/cta";
 import { tvInterview } from "@/i18n/tv-interview";
 
 // /media/tv-interview-2026: the watch page for the excerpt of the Hasta el
@@ -150,18 +152,18 @@ export default function TvInterviewPage({ locale }: { locale: Locale }) {
             <nav aria-label={t.related}>
             <p className="eyebrow">{t.related}</p>
             <ul>
-              {t.relatedLinks.map((l) => (
+              {[
+                { href: "/building-scouthalo", label: cta[locale].building },
+                { href: "/engineering", label: cta[locale].engineering },
+                { href: "/about", label: cta[locale].about },
+                { href: `/media#${TV_ANCHOR}`, label: cta[locale].media },
+              ].map((l) => (
                 <li key={l.href}>
-                  <Link href={href(locale, l.href)} className="cta-link cta-link-quiet">
+                  <Cta href={href(locale, l.href)} variant="tertiary">
                     {l.label}
-                  </Link>
+                  </Cta>
                 </li>
               ))}
-              <li>
-                <Link href={href(locale, `/media#${TV_ANCHOR}`)} className="cta-link cta-link-quiet">
-                  {t.allMedia}
-                </Link>
-              </li>
             </ul>
             </nav>
           </Reveal>

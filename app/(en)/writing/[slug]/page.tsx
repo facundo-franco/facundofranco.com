@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import Cta from "@/components/Cta";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
 import { articleGraph } from "@/lib/schema";
 import { ROLE, SCOUTHALO_URL, SITE } from "@/lib/site";
+import { cta } from "@/i18n/cta";
 import { getArticleBySlug, getStaticSlugs } from "@/lib/writing";
 
 // Only slugs returned by generateStaticParams are valid — a draft (or unknown)
@@ -75,17 +77,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
 
           <div className="article-footer">
-            <Link href="/" className="cta-link cta-link-quiet">
-              ← Home
-            </Link>
-            <a
-              href={SCOUTHALO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta-link"
-            >
-              Visit ScoutHalo ↗
-            </a>
+            <Cta href="/" variant="tertiary">
+              {cta.en.home}
+            </Cta>
+            <Cta href={SCOUTHALO_URL} variant="primary">
+              {cta.en.scouthalo}
+            </Cta>
           </div>
         </div>
       </article>

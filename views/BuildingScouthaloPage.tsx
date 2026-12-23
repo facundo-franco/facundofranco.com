@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Cta from "@/components/Cta";
 import StoryCarousel from "@/components/StoryCarousel";
 import type { CarouselSlide } from "@/components/StoryCarousel";
 import StoryChapter from "@/components/StoryChapter";
@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { storyGraph } from "@/lib/schema";
 import { PAGE_UPDATED, SCOUTHALO_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
+import { cta } from "@/i18n/cta";
 import { story } from "@/i18n/building-scouthalo";
 
 export const metadataFor = (locale: Locale): Metadata =>
@@ -118,15 +119,15 @@ export default function StoryPage({ locale }: { locale: Locale }) {
             {c.body}
             {isLast ? (
               <div className="cta-row">
-                <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                  {t.ctas.try}
-                </a>
-                <Link href={href(locale, "/now")} className="cta-link cta-link-quiet">
-                  {t.ctas.now}
-                </Link>
-                <Link href={href(locale, "/engineering#systems")} className="cta-link cta-link-quiet">
+                <Cta href={SCOUTHALO_URL} variant="primary">
+                  {cta[locale].scouthalo}
+                </Cta>
+                <Cta href={href(locale, "/now")} variant="tertiary">
+                  {cta[locale].now}
+                </Cta>
+                <Cta href={href(locale, "/engineering#systems")} variant="tertiary">
                   {t.ctas.systems}
-                </Link>
+                </Cta>
               </div>
             ) : null}
           </StoryChapter>

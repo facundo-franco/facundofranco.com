@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { NAV, SCOUTHALO_URL } from "@/lib/site";
+import { SCOUTHALO_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
+import Cta from "@/components/Cta";
 import { common } from "@/i18n/common";
+import { cta } from "@/i18n/cta";
 
 // Not indexed, but its links are still followed. (Next also adds its own
 // `noindex` tag to not-found responses; this replaces the inherited default.)
@@ -14,11 +15,10 @@ export const notFoundMetadata = (locale: Locale): Metadata => ({
 export default function NotFoundPage({ locale }: { locale: Locale }) {
   const t = common[locale].notFound;
   const destinations = [
-    { label: t.home, href: "/" },
-    ...NAV.filter((n) => n.kind === "page" && n.href !== "/engineering").map((n) => ({
-      label: n.label[locale],
-      href: n.href,
-    })),
+    { label: cta[locale].home, href: "/" },
+    { label: cta[locale].about, href: "/about" },
+    { label: cta[locale].building, href: "/building-scouthalo" },
+    { label: cta[locale].now, href: "/now" },
   ];
 
   return (
@@ -29,18 +29,14 @@ export default function NotFoundPage({ locale }: { locale: Locale }) {
         <p className="notfound-text">{t.text}</p>
         <nav className="cta-row" aria-label={t.nav}>
           {destinations.map((d) => (
-            <Link key={d.href} href={href(locale, d.href)} className="cta-link">
-              {d.label} →
-            </Link>
+            <Cta key={d.href} href={href(locale, d.href)} variant="tertiary">
+              {d.label}
+            </Cta>
           ))}
-          <a
-            href={SCOUTHALO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-link cta-link-quiet"
-          >
-            scouthalo.com ↗
-          </a>
+          {/* Not a ScoutHalo moment, so an ordinary external link */}
+          <Cta href={SCOUTHALO_URL} variant="secondary">
+            {cta[locale].scouthalo}
+          </Cta>
         </nav>
       </div>
     </main>

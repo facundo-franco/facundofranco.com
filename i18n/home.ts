@@ -9,8 +9,7 @@ const en = {
       "I'm a founder from Uruguay, with a background in software development, e‑commerce and visual design. Today I'm building ",
     after:
       " full-time: AI search that finds real-world places for what you need, and tells you why they fit.",
-    primary: "See what I'm building ↓",
-    secondary: "Get in touch",
+    primary: "See what I'm building",
   },
   showcase: {
     eyebrow: "01 · What I'm building",
@@ -45,16 +44,11 @@ const en = {
       },
     ],
     engNote: "The benchmark is an internal evaluation across four cities, not a general accuracy rate.",
-    engCta: "Explore Engineering & Product →",
-    visit: "Visit scouthalo.com ↗",
-    howItStarted: "How it started →",
   },
   journey: {
     eyebrow: "02 · The journey",
     title: "From a note to a company.",
     intro: "How ScoutHalo came together, in the order it happened. Each step links to the full story.",
-    story: "Read my story →",
-    built: "How ScoutHalo was built →",
   },
   now: {
     eyebrow: "03 · Now",
@@ -67,7 +61,6 @@ const en = {
       { index: "03", label: "Product", value: "Improving ScoutHalo from how people actually use it." },
       { index: "04", label: "Customers", value: "Finding the first paying customers, and validating that the demand is real." },
     ],
-    cta: "Read the full update →",
   },
   contact: {
     eyebrow: "04 · Get in touch",
@@ -99,8 +92,7 @@ const en = {
       },
     ],
     email: "Email",
-    linkedin: "Or find me on LinkedIn ↗",
-    press: "Press kit →",
+    linkedin: "Or find me on LinkedIn",
   },
 };
 
@@ -112,8 +104,7 @@ const es: HomeCopy = {
       "Soy un fundador uruguayo, con experiencia en desarrollo de software, e‑commerce y diseño visual. Hoy me dedico a tiempo completo a construir ",
     after:
       ": búsqueda con IA que encuentra lugares reales para lo que necesitas y te explica por qué encajan.",
-    primary: "Mira lo que estoy construyendo ↓",
-    secondary: "Contáctame",
+    primary: "Mira lo que estoy construyendo",
   },
   showcase: {
     eyebrow: "01 · Lo que estoy construyendo",
@@ -147,16 +138,11 @@ const es: HomeCopy = {
     ],
     engNote:
       "La evaluación es interna, en cuatro ciudades, y no representa una tasa de precisión general.",
-    engCta: "Ver Ingeniería y producto →",
-    visit: "Visitar scouthalo.com ↗",
-    howItStarted: "Cómo empezó →",
   },
   journey: {
     eyebrow: "02 · El recorrido",
     title: "De una nota a una empresa.",
     intro: "Cómo se formó ScoutHalo, en el orden en que sucedió. Cada etapa lleva a la historia completa.",
-    story: "Leer mi historia →",
-    built: "Cómo se construyó ScoutHalo →",
   },
   now: {
     eyebrow: "03 · Ahora",
@@ -168,7 +154,6 @@ const es: HomeCopy = {
       { index: "03", label: "Producto", value: "Mejorando ScoutHalo a partir de cómo lo usa la gente." },
       { index: "04", label: "Clientes", value: "Consiguiendo los primeros clientes de pago y validando que la demanda es real." },
     ],
-    cta: "Leer la actualización completa →",
   },
   contact: {
     eyebrow: "04 · Contacto",
@@ -198,8 +183,7 @@ const es: HomeCopy = {
       },
     ],
     email: "Email",
-    linkedin: "O encuéntrame en LinkedIn ↗",
-    press: "Kit de prensa →",
+    linkedin: "O encuéntrame en LinkedIn",
   },
 };
 

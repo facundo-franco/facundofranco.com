@@ -47,6 +47,13 @@ Most of the site is server-rendered. Only genuine interactions are client
 components: the nav toggle, scroll reveals, portrait parallax, scroll progress,
 and magnetic buttons. All respect `prefers-reduced-motion` and degrade with no JS.
 
+## Calls to action
+
+Every CTA is `components/Cta.tsx`: `primary` (solid cyan, ScoutHalo only),
+`secondary` (outlined: other projects, external resources, contact) or
+`tertiary` (text link, internal navigation). It adds the arrow itself: → on this
+site, ↗ when leaving it. Labels for shared destinations are in `i18n/cta.ts`.
+
 ## Writing
 
 Articles live in `content/writing/<slug>.mdx`. The URL is `/writing/<slug>`

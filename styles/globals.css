@@ -41,7 +41,7 @@
   --space-page-top: clamp(40px, 6vw, 80px);
   --space-page-bottom: clamp(64px, 8vw, 104px);
   --space-cta: clamp(20px, 2.2vw, 28px);
-  --cta-gap: 4px 32px;
+  --cta-gap: 8px 32px;
   --button-gap: 12px;
 
   /* Image frames, inline link underlines */
@@ -307,25 +307,27 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Buttons — .button + .button-primary (filled) / .button-secondary (outlined)
+   Calls to action — components/Cta.tsx, the only place these are used.
+   .cta-primary    solid cyan: ScoutHalo
+   .cta-secondary  dark, outlined: other projects, external resources, contact
+   .cta-tertiary   text link: internal navigation
    -------------------------------------------------------------------------- */
-.button {
-  min-height: 52px;
+.cta {
+  max-width: 100%;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
 
-  padding: 0 28px;
-
-  border: 1px solid transparent;
+  border-radius: 0;
 
   font-family: var(--font-mono), monospace;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.4;
   letter-spacing: 0.1em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
 
@@ -336,34 +338,107 @@ button {
     transform var(--dur) var(--ease);
 }
 
-.button:hover {
-  transform: translateY(-2px);
+.cta-primary,
+.cta-secondary {
+  min-height: 52px;
+  padding: 8px 28px;
+  border: 1px solid transparent;
 }
 
-.button:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.button-primary {
+.cta-primary {
   background: var(--cyan);
   border-color: var(--cyan);
   color: #061013;
 }
 
-.button-primary:hover {
+.cta-primary:hover {
   background: var(--cyan-strong);
   border-color: var(--cyan-strong);
 }
 
-.button-secondary {
+.cta-secondary {
   background: var(--surface);
   border-color: var(--border);
   color: var(--text);
 }
 
-.button-secondary:hover {
+.cta-secondary:hover {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+/* The label stays compact; the 44px box is the hit area */
+.cta-tertiary {
+  min-height: 44px;
+  color: var(--soft-text);
+  text-align: left;
+}
+
+.cta-tertiary .cta-label {
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--dur) ease;
+}
+
+.cta-tertiary:hover {
+  color: var(--cyan);
+}
+
+.cta-tertiary:hover .cta-label {
+  text-decoration-color: currentColor;
+}
+
+/* The arrow moves the way it points */
+.cta-arrow {
+  flex: none;
+  letter-spacing: 0;
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-primary:hover,
+  .cta-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  .cta-primary:active,
+  .cta-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .cta:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+
+  .cta:hover .cta-arrow-out {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* A row of CTAs after content: one gap above, one gap between. Text links
+   need more room between them than buttons do. */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--button-gap);
+
+  margin-top: var(--space-cta);
+}
+
+.cta-row:has(> .cta-tertiary) {
+  gap: var(--cta-gap);
+}
+
+/* Phones: buttons fill the column */
+@media (max-width: 720px) {
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+    padding-inline: 16px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -858,87 +933,6 @@ button {
     saturate(0.72)
     contrast(1.04)
     brightness(0.9);
-}
-
-/* --------------------------------------------------------------------------
-   Text CTA — mono caps with an arrow: "→" internal, "↗" external.
-   .cta-link (cyan) and .cta-link-quiet (muted, for the second link in a row).
-   The label stays compact; the 44px box is the hit area.
-   -------------------------------------------------------------------------- */
-.cta-link {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  min-height: 44px;
-
-  color: var(--cyan);
-
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-
-  transition:
-    color var(--dur) ease,
-    transform var(--dur-move) var(--ease);
-}
-
-.cta-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 9px;
-  width: 100%;
-  height: 1px;
-
-  /* Primary CTAs rest underlined, so the main action in each section reads
-     as a link at a glance; the line fills to full colour on hover. */
-  background: var(--link-underline);
-
-  transform-origin: 0 50%;
-  transition:
-    transform var(--dur-move) var(--ease),
-    background-color var(--dur) ease;
-}
-
-.cta-link:hover {
-  color: var(--text);
-  transform: translateX(3px);
-}
-
-.cta-link:hover::after {
-  background: currentColor;
-}
-
-/* Secondary CTA: muted, the original 12px, no resting underline */
-.cta-link-quiet {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.cta-link-quiet::after {
-  background: currentColor;
-  transform: scaleX(0);
-}
-
-.cta-link-quiet:hover::after {
-  transform: scaleX(1);
-}
-
-/* A row of CTAs after content: one gap above, one gap between */
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--cta-gap);
-
-  margin-top: var(--space-cta);
 }
 
 /* --------------------------------------------------------------------------
@@ -2793,10 +2787,6 @@ button {
   line-height: 1.5;
 }
 
-.showcase-eng-cta {
-  margin-top: 20px;
-}
-
 @media (max-width: 1100px) {
   .showcase-capabilities {
     grid-template-columns: minmax(0, 1fr);
@@ -3345,7 +3335,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 28px;
+  gap: 12px 28px;
 
   margin-top: clamp(32px, 4vw, 52px);
   padding-top: 22px;
@@ -3742,10 +3732,6 @@ button {
     flex-direction: column;
     align-items: stretch;
   }
-
-  .button {
-    width: 100%;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3841,9 +3827,7 @@ button {
   line-height: 1.55;
 }
 
-.eng-text a,
-.eng-also a,
-.role-focus a {
+.eng-text a {
   color: var(--cyan);
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
@@ -3852,9 +3836,7 @@ button {
   transition: color var(--dur) ease, text-decoration-color var(--dur) ease;
 }
 
-.eng-text a:hover,
-.eng-also a:hover,
-.role-focus a:hover {
+.eng-text a:hover {
   color: var(--text);
   text-decoration-color: currentColor;
 }
@@ -3974,10 +3956,6 @@ button {
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.03em;
-}
-
-.eng-flagship-intro .cta-link {
-  align-self: center;
 }
 
 .eng-stage {
@@ -4310,10 +4288,6 @@ button {
   color: var(--ink);
 }
 
-.eng-kyron :focus-visible {
-  outline-color: var(--ink);
-}
-
 .eng-kyron-paths {
   position: absolute;
   inset: 0 0 auto;
@@ -4442,23 +4416,6 @@ button {
 .eng-kyron-foot p span {
   margin-right: 10px;
   color: var(--ink-quiet);
-}
-
-.eng-kyron-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 1px solid var(--ink-quiet);
-  color: var(--ink);
-  font-size: 15px;
-  text-decoration: none;
-  transition: background-color var(--dur) ease, color var(--dur) ease;
-}
-
-.eng-kyron-cta:hover {
-  background: var(--ink);
-  color: #0a0c0c;
 }
 
 /* ---- Sella --------------------------------------------------------------- */
@@ -4595,42 +4552,27 @@ button {
   margin-top: 14px;
 }
 
-.eng-thesis .button {
-  margin-top: 24px;
-}
-
 .eng-thesis-posts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-  margin-top: 10px;
   color: var(--subtle);
   font-size: 14px;
-}
-
-.eng-thesis-posts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--muted);
-  transition: color var(--dur) ease;
-}
-
-.eng-thesis-posts a:hover {
-  color: var(--text);
 }
 
 .eng-also {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
   margin-top: clamp(36px, 4vw, 56px);
   padding-top: 18px;
   border-top: 1px solid var(--border-soft);
   color: var(--muted);
   font-size: 15px;
+}
+
+.eng-also p span {
+  margin-right: 10px;
+  color: var(--subtle);
 }
 
 /* ---- Closing ------------------------------------------------------------- */
@@ -4659,13 +4601,6 @@ button {
 
 .eng-closing .hero-actions {
   margin-top: 28px;
-}
-
-.eng-closing-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cta-gap);
-  margin-top: 18px;
 }
 
 /* ---- Responsive ---------------------------------------------------------- */
@@ -4715,11 +4650,6 @@ button {
 @media (max-width: 720px) {
   .eng-wide-only {
     display: none;
-  }
-
-  .eng-thesis .button {
-    padding: 0 12px;
-    text-align: center;
   }
 
   .eng-hero-foot {

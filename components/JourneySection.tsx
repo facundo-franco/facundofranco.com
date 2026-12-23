@@ -3,6 +3,8 @@ import Link from "next/link";
 import { journey } from "@/lib/journey";
 import { href, type Locale } from "@/lib/i18n";
 import { home } from "@/i18n/home";
+import { cta } from "@/i18n/cta";
+import Cta from "./Cta";
 import SectionHeader from "./SectionHeader";
 
 // The founder timeline: one line from the first operating job to what comes next.
@@ -58,12 +60,12 @@ export default function JourneySection({ locale }: { locale: Locale }) {
         </div>
 
         <div className="cta-row journey-ctas">
-          <Link href={href(locale, "/about")} className="cta-link">
-            {t.story}
-          </Link>
-          <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-            {t.built}
-          </Link>
+          <Cta href={href(locale, "/about")} variant="tertiary">
+            {cta[locale].about}
+          </Cta>
+          <Cta href={href(locale, "/building-scouthalo")} variant="tertiary">
+            {cta[locale].building}
+          </Cta>
         </div>
       </div>
     </section>

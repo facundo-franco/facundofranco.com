@@ -30,7 +30,7 @@ export type StoryCopy = {
   // Original ScoutNYC screenshots, in story order: landing page first.
   slideAlts: string[];
   chapters: Chapter[];
-  ctas: { try: string; now: string; systems: string };
+  ctas: { systems: string };
 };
 
 const en: StoryCopy = {
@@ -287,9 +287,7 @@ const en: StoryCopy = {
     },
   ],
   ctas: {
-    try: "Try ScoutHalo ↗",
-    now: "What I'm focused on now →",
-    systems: "The systems behind it →",
+    systems: "The systems behind it",
   },
 };
 
@@ -556,9 +554,7 @@ const es: StoryCopy = {
     },
   ],
   ctas: {
-    try: "Probar ScoutHalo ↗",
-    now: "En qué estoy enfocado ahora →",
-    systems: "Los sistemas detrás →",
+    systems: "Los sistemas detrás",
   },
 };
 

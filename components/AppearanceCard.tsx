@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Appearance } from "@/lib/media";
 import type { Locale } from "@/lib/i18n";
+import Cta from "@/components/Cta";
 import { media } from "@/i18n/media";
 
 // One appearance: outlet and format, title, summary, the facts as a short
@@ -44,19 +45,14 @@ export default function AppearanceCard({ item, locale }: { item: Appearance; loc
         {hasLinks ? (
           <div className="cta-row">
             {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" className="cta-link">
-                {item.urlLabel} ↗
-              </a>
+              <Cta href={item.url} variant="secondary">
+                {item.urlLabel}
+              </Cta>
             ) : null}
             {item.image?.href ? (
-              <a
-                href={item.image.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`cta-link${item.url ? " cta-link-quiet" : ""}`}
-              >
-                {item.image.hrefLabel ?? t.viewPost} ↗
-              </a>
+              <Cta href={item.image.href} variant="secondary">
+                {item.image.hrefLabel ?? t.viewPost}
+              </Cta>
             ) : null}
           </div>
         ) : null}

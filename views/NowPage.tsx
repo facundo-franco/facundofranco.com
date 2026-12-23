@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import Cta from "@/components/Cta";
 import Reveal from "@/components/Reveal";
 import { pageMetadata } from "@/lib/metadata";
 import { EMAIL, NOW_UPDATED, SCOUTHALO_URL, mailto } from "@/lib/site";
 import { formatDate, href, type Locale } from "@/lib/i18n";
 import { common } from "@/i18n/common";
+import { cta } from "@/i18n/cta";
 import { now } from "@/i18n/now";
 
 export const metadataFor = (locale: Locale): Metadata =>
@@ -115,17 +116,12 @@ export default function NowPage({ locale }: { locale: Locale }) {
           <h2 className="profile-heading">{t.next.title}</h2>
           <p className="profile-next-text">{t.next.text}</p>
           <div className="cta-row">
-            <Link href={href(locale, "/#contact")} className="cta-link">
-              {t.next.contact}
-            </Link>
-            <a
-              href={SCOUTHALO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta-link cta-link-quiet"
-            >
-              {t.next.try}
-            </a>
+            <Cta href={SCOUTHALO_URL} variant="primary">
+              {cta[locale].scouthalo}
+            </Cta>
+            <Cta href={href(locale, "/#contact")} variant="secondary">
+              {cta[locale].contact}
+            </Cta>
           </div>
         </Reveal>
       </div>

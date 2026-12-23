@@ -23,8 +23,6 @@ export type EngineeringCopy = {
     eyebrow: string;
     lead: string;
     stage: string;
-    visit: string;
-    story: string;
     capture: { alt: string; caption: string; captionWide: string };
     proof: Figure[];
     proofNote: string;
@@ -82,12 +80,7 @@ export type EngineeringCopy = {
   closing: {
     title: string;
     text: string;
-    explore: string;
-    connect: string;
     related: string;
-    about: string;
-    story: string;
-    now: string;
   };
 };
 
@@ -122,8 +115,6 @@ const en: EngineeringCopy = {
     eyebrow: "My company",
     lead: "Describe what you need, and ScoutHalo finds real places, checks each requirement against evidence, and tells you what it could and couldn't confirm.",
     stage: "Live, and early",
-    visit: "Visit ScoutHalo ↗",
-    story: "The founder story →",
     capture: {
       alt: "ScoutHalo showing a search for rooftop bars in Dubai on a 3D satellite map with approximate building shapes.",
       caption: "Rooftop bars in Dubai, on ScoutHalo's 3D map. Buildings are approximate shapes, not the view from a place.",
@@ -224,7 +215,7 @@ const en: EngineeringCopy = {
       },
     ],
     status: ["Status", "Private access, in active development. AI reasoning isn't available yet."],
-    visit: "Visit KYRON ONE ↗",
+    visit: "Visit KYRON ONE",
     alt: "KYRON ONE's Forecast Lab preview: the stages Input, Intelligence, Calculation and Forecast above a diagram that places a geopolitics question on a three-month horizon.",
     caption: "The Forecast Lab's public preview. An example question, not a live prediction.",
   },
@@ -243,7 +234,7 @@ const en: EngineeringCopy = {
         "A functioning demonstration, March–June 2026: demo catalog, simulated checkout, no WhatsApp or payments. It had no paying customers.",
       ],
     ],
-    visit: "Visit Sella ↗",
+    visit: "Visit Sella",
     alt: "The Sella demo chat for a demonstration clothing store, asking “How can I help?” with two example requests.",
   },
   method: {
@@ -268,25 +259,20 @@ const en: EngineeringCopy = {
       label: "The Agent Operator thesis",
       title: ["The model is a commodity.", "The operator is not."],
       text: "My essay on directing AI agents and staying accountable for the result, drawn from building ScoutHalo.",
-      read: "Read the thesis ↗",
+      read: "Read the thesis",
       alt: "Engraving-style illustration of a person in a long coat, seen from behind with arms outstretched. Five lines rise from one hand and arc through five geometric solids; four return to the other hand in teal, and the fifth stops at an open circle.",
-      posts: { label: "Also published on", x: "X ↗", linkedin: "LinkedIn ↗" },
+      posts: { label: "Also published on", x: "X", linkedin: "LinkedIn" },
     },
     martel: {
       label: "Also",
       text: "An independent project exploring AI agent deployment inside business operations.",
-      visit: "Martel ↗",
+      visit: "Visit Martel",
     },
   },
   closing: {
     title: "Making the physical world searchable.",
     text: "ScoutHalo is my company and my full-time focus: the foundation of a much larger vision for how people discover and understand real places.",
-    explore: "Explore ScoutHalo ↗",
-    connect: "Connect with me",
     related: "Related pages",
-    about: "About me →",
-    story: "The ScoutHalo story →",
-    now: "Where things stand now →",
   },
 };
 
@@ -313,8 +299,6 @@ const es: EngineeringCopy = {
     eyebrow: "Mi empresa",
     lead: "Describe lo que necesitas y ScoutHalo encuentra lugares reales, contrasta cada requisito con evidencia y te dice qué pudo confirmar y qué no.",
     stage: "En funcionamiento, en etapa temprana",
-    visit: "Visitar ScoutHalo ↗",
-    story: "La historia del fundador →",
     capture: {
       alt: "ScoutHalo muestra una búsqueda de bares en azoteas de Dubái sobre un mapa satelital en 3D con edificios de formas aproximadas.",
       caption: "Bares en azoteas de Dubái, en el mapa 3D de ScoutHalo. Los edificios son formas aproximadas, no la vista desde un lugar.",
@@ -415,7 +399,7 @@ const es: EngineeringCopy = {
       },
     ],
     status: ["Estado", "Acceso privado, en desarrollo activo. El razonamiento con IA todavía no está disponible."],
-    visit: "Visitar KYRON ONE ↗",
+    visit: "Visitar KYRON ONE",
     alt: "Vista previa del Forecast Lab de KYRON ONE, en inglés: las etapas Input, Intelligence, Calculation y Forecast sobre un diagrama que ubica una pregunta de geopolítica en un horizonte de tres meses.",
     caption: "La vista previa pública del Forecast Lab. Una pregunta de ejemplo, no una predicción real.",
   },
@@ -434,7 +418,7 @@ const es: EngineeringCopy = {
         "Una demostración funcional, de marzo a junio de 2026: catálogo de demostración, checkout simulado, sin WhatsApp ni pagos. No tuvo clientes de pago.",
       ],
     ],
-    visit: "Visitar Sella ↗",
+    visit: "Visitar Sella",
     alt: "El chat de demostración de Sella para una tienda de ropa ficticia, que pregunta “¿En qué te ayudo?” con dos pedidos de ejemplo.",
   },
   method: {
@@ -459,25 +443,20 @@ const es: EngineeringCopy = {
       label: "La tesis del Agent Operator",
       title: ["El modelo es un commodity.", "El operador no."],
       text: "Mi ensayo sobre dirigir agentes de IA y hacerse responsable del resultado, a partir de la experiencia de construir ScoutHalo.",
-      read: "Leer la tesis (en inglés) ↗",
+      read: "Leer la tesis (en inglés)",
       alt: "Ilustración de estilo grabado: una persona con abrigo largo, de espaldas y con los brazos abiertos. De una mano salen cinco líneas que se arquean a través de cinco sólidos geométricos; cuatro vuelven a la otra mano en verde azulado y la quinta se detiene en un círculo abierto.",
-      posts: { label: "También publicado en", x: "X ↗", linkedin: "LinkedIn ↗" },
+      posts: { label: "También publicado en", x: "X", linkedin: "LinkedIn" },
     },
     martel: {
       label: "También",
       text: "Un proyecto independiente que explora el despliegue de agentes de IA en las operaciones de una empresa.",
-      visit: "Martel ↗",
+      visit: "Visitar Martel",
     },
   },
   closing: {
     title: "Que el mundo físico se pueda buscar.",
     text: "ScoutHalo es mi empresa y mi dedicación a tiempo completo: la base de una visión mucho más amplia sobre cómo descubrimos y entendemos los lugares reales.",
-    explore: "Explorar ScoutHalo ↗",
-    connect: "Contáctame",
     related: "Páginas relacionadas",
-    about: "Sobre mí →",
-    story: "La historia de ScoutHalo →",
-    now: "Dónde estamos ahora →",
   },
 };
 

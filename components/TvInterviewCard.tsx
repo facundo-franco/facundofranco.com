@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Cta from "@/components/Cta";
 import VideoFacade from "@/components/VideoFacade";
 import { href, type Locale } from "@/lib/i18n";
 import { TV, TV_ANCHOR, TV_PATH, tvClock, tvYear } from "@/lib/tv-interview";
@@ -42,9 +42,9 @@ export default function TvInterviewCard({ locale }: { locale: Locale }) {
         </dl>
 
         <div className="cta-row">
-          <Link href={pageHref} className="cta-link">
+          <Cta href={pageHref} variant="tertiary">
             {t.card.watchPage}
-          </Link>
+          </Cta>
         </div>
       </div>
 

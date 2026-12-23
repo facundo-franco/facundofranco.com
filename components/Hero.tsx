@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import { ROLE_L } from "@/lib/site";
 import type { Locale } from "@/lib/i18n";
 import { home } from "@/i18n/home";
-import MagneticButton from "./MagneticButton";
+import { cta } from "@/i18n/cta";
+import Cta from "./Cta";
 import Portrait from "./Portrait";
 
 // Above-the-fold: CSS entrance (reveal-load), not JS reveal, so the LCP text
@@ -30,12 +31,12 @@ export default function Hero({ locale }: { locale: Locale }) {
           </p>
 
           <div className="hero-actions reveal-load" style={d(160)}>
-            <MagneticButton href="#building" external={false} className="button button-primary">
+            <Cta href="#building" variant="primary">
               {t.primary}
-            </MagneticButton>
-            <a href="#contact" className="button button-secondary">
-              {t.secondary}
-            </a>
+            </Cta>
+            <Cta href="#contact" variant="secondary">
+              {cta[locale].contact}
+            </Cta>
           </div>
         </div>
 

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Cta from "@/components/Cta";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { pageMetadata } from "@/lib/metadata";
 import { aboutGraph } from "@/lib/schema";
 import { BIO_L, EMAIL, ROLE_L, SCOUTHALO_URL, mailto } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
+import { cta } from "@/i18n/cta";
 import { about } from "@/i18n/about";
 
 export const metadataFor = (locale: Locale): Metadata =>
@@ -110,20 +111,15 @@ export default function AboutPage({ locale }: { locale: Locale }) {
           <h2 className="profile-heading">{t.next.title}</h2>
           <p className="profile-next-text">{t.next.text}</p>
           <div className="cta-row">
-            <Link href={href(locale, "/building-scouthalo")} className="cta-link">
-              {t.next.story}
-            </Link>
-            <Link href={href(locale, "/engineering")} className="cta-link cta-link-quiet">
-              {t.next.build}
-            </Link>
-            <a
-              href={SCOUTHALO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta-link cta-link-quiet"
-            >
-              {t.next.visit}
-            </a>
+            <Cta href={SCOUTHALO_URL} variant="primary">
+              {cta[locale].scouthalo}
+            </Cta>
+            <Cta href={href(locale, "/building-scouthalo")} variant="tertiary">
+              {cta[locale].building}
+            </Cta>
+            <Cta href={href(locale, "/engineering")} variant="tertiary">
+              {cta[locale].engineering}
+            </Cta>
           </div>
         </Reveal>
 
@@ -169,9 +165,9 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             </div>
           </dl>
           <div className="cta-row">
-            <Link href={href(locale, "/media")} className="cta-link">
-              {p.more}
-            </Link>
+            <Cta href={href(locale, "/media")} variant="tertiary">
+              {cta[locale].media}
+            </Cta>
           </div>
         </Reveal>
       </div>

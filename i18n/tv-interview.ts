@@ -47,12 +47,6 @@ const en = {
   languageNote: "The interview is in Spanish.",
   subtitlesNote: "English subtitles are available on YouTube through automatic translation.",
   related: "Related",
-  relatedLinks: [
-    { href: "/building-scouthalo", label: "Building ScoutHalo" },
-    { href: "/engineering", label: "Engineering & Product" },
-    { href: "/about", label: "About Facundo Franco" },
-  ],
-  allMedia: "All talks, interviews, and press",
   // The card on /media.
   card: {
     format: "TV interview · Excerpt",
@@ -109,12 +103,6 @@ const es: TvInterviewCopy = {
   languageNote: "La entrevista es en español.",
   subtitlesNote: "En YouTube hay subtítulos en inglés mediante la traducción automática.",
   related: "Relacionado",
-  relatedLinks: [
-    { href: "/building-scouthalo", label: "Creando ScoutHalo" },
-    { href: "/engineering", label: "Ingeniería y producto" },
-    { href: "/about", label: "Sobre Facundo Franco" },
-  ],
-  allMedia: "Todas las charlas, entrevistas y prensa",
   card: {
     format: "Entrevista en TV · Fragmento",
     title: "En Hasta el Hueso: IA, emprendimiento y disciplina.",

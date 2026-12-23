@@ -1,8 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { SCOUTHALO_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { home } from "@/i18n/home";
+import { cta } from "@/i18n/cta";
+import Cta from "./Cta";
 import SectionHeader from "./SectionHeader";
 import ShowcaseVideo from "./ShowcaseVideo";
 
@@ -91,18 +92,20 @@ export default function ShowcaseSection({ locale }: { locale: Locale }) {
               <p className="showcase-eng-note">
                 {t.engNote}
               </p>
-              <Link href={href(locale, "/engineering")} className="cta-link showcase-eng-cta">
-                {t.engCta}
-              </Link>
+              <div className="cta-row">
+                <Cta href={href(locale, "/engineering")} variant="tertiary">
+                  {cta[locale].engineering}
+                </Cta>
+              </div>
             </aside>
 
             <div className="cta-row">
-              <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                {t.visit}
-              </a>
-              <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-                {t.howItStarted}
-              </Link>
+              <Cta href={SCOUTHALO_URL} variant="primary">
+                {cta[locale].scouthalo}
+              </Cta>
+              <Cta href={href(locale, "/building-scouthalo")} variant="tertiary">
+                {cta[locale].building}
+              </Cta>
             </div>
           </div>
         </div>

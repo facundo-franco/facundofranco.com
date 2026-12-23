@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import AppearanceCard from "@/components/AppearanceCard";
+import Cta from "@/components/Cta";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import TvInterviewCard from "@/components/TvInterviewCard";
@@ -10,6 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { mediaGraph } from "@/lib/schema";
 import { EMAIL, mailto } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
+import { cta } from "@/i18n/cta";
 import { media } from "@/i18n/media";
 import { TV_ANCHOR } from "@/lib/tv-interview";
 
@@ -61,15 +62,12 @@ export default function MediaPage({ locale }: { locale: Locale }) {
             {t.topics.map((topic) => (
               <li key={topic.title}>
                 <p className="role-title">{topic.title}</p>
-                <p className="role-focus">
-                  {topic.text}
-                  {topic.link ? (
-                    <>
-                      {" "}
-                      <Link href={href(locale, topic.link.href)}>{topic.link.label} →</Link>
-                    </>
-                  ) : null}
-                </p>
+                <p className="role-focus">{topic.text}</p>
+                {topic.engineering ? (
+                  <Cta href={href(locale, "/engineering")} variant="tertiary">
+                    {cta[locale].engineering}
+                  </Cta>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -79,9 +77,9 @@ export default function MediaPage({ locale }: { locale: Locale }) {
             <span className="role-cta">
               <a href={mailto("Interview or speaking request")}>{EMAIL}</a>
             </span>
-            <Link href={href(locale, "/about#press")} className="cta-link cta-link-quiet">
-              {t.bio}
-            </Link>
+            <Cta href={href(locale, "/about#press")} variant="tertiary">
+              {cta[locale].press}
+            </Cta>
           </div>
         </Reveal>
       </div>

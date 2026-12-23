@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Cta from "@/components/Cta";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import ShowcaseVideo from "@/components/ShowcaseVideo";
@@ -10,6 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
 import { AGENT_OPERATOR_POSTS, AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
+import { cta } from "@/i18n/cta";
 import { engineering } from "@/i18n/engineering";
 
 // All copy, in both languages, is in i18n/engineering.tsx. The page is
@@ -109,12 +110,12 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
             <div className="eng-flagship-intro">
               <p className="eng-lead">{sh.lead}</p>
               <div className="cta-row">
-                <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="button button-primary">
-                  {sh.visit}
-                </a>
-                <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-                  {sh.story}
-                </Link>
+                <Cta href={SCOUTHALO_URL} variant="primary">
+                  {cta[locale].scouthalo}
+                </Cta>
+                <Cta href={href(locale, "/building-scouthalo")} variant="tertiary">
+                  {cta[locale].building}
+                </Cta>
               </div>
               <p className="eng-stage">{sh.stage}</p>
             </div>
@@ -269,9 +270,9 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
               <p>
                 <span>{t.kyron.status[0]}</span> {t.kyron.status[1]}
               </p>
-              <a href={KYRON_URL} target="_blank" rel="noopener" className="eng-kyron-cta">
+              <Cta href={KYRON_URL} variant="secondary" rel="noopener">
                 {t.kyron.visit}
-              </a>
+              </Cta>
             </div>
           </Reveal>
         </div>
@@ -289,9 +290,9 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
             <p className="eng-text">{t.sella.text}</p>
             <Facts rows={t.sella.facts.map(([term, detail]) => ({ term, detail }))} />
             <div className="cta-row">
-              <a href={SELLA_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
+              <Cta href={SELLA_URL} variant="secondary">
                 {t.sella.visit}
-              </a>
+              </Cta>
             </div>
           </div>
           <div className="eng-sella-shot">
@@ -360,35 +361,32 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
                 <span>{thesis.title[0]}</span> <span>{thesis.title[1]}</span>
               </h3>
               <p className="eng-text">{thesis.text}</p>
-              <a
-                href={AGENT_OPERATOR_URL}
-                hrefLang="en"
-                target="_blank"
-                rel="noopener"
-                className="button button-secondary"
-              >
-                {thesis.read}
-              </a>
+              <div className="cta-row">
+                <Cta href={AGENT_OPERATOR_URL} variant="secondary" rel="noopener" hrefLang="en">
+                  {thesis.read}
+                </Cta>
+              </div>
               {thesisPosts.length > 0 && (
-                <p className="eng-thesis-posts">
+                <div className="cta-row eng-thesis-posts">
                   <span>{thesis.posts.label}</span>
                   {thesisPosts.map((p) => (
-                    <a key={p.url} href={p.url} target="_blank" rel="noopener">
+                    <Cta key={p.url} href={p.url} variant="secondary" rel="noopener">
                       {p.name}
-                    </a>
+                    </Cta>
                   ))}
-                </p>
+                </div>
               )}
             </div>
           </Reveal>
 
-          <p className="eng-also eng-anchor" id="martel">
-            <span>{t.method.martel.label}</span>
-            <a href={MARTEL_URL} target="_blank" rel="noopener">
+          <div className="eng-also eng-anchor" id="martel">
+            <p>
+              <span>{t.method.martel.label}</span> {t.method.martel.text}
+            </p>
+            <Cta href={MARTEL_URL} variant="secondary" rel="noopener">
               {t.method.martel.visit}
-            </a>
-            <span>{t.method.martel.text}</span>
-          </p>
+            </Cta>
+          </div>
         </div>
       </section>
 
@@ -399,23 +397,23 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
           </h2>
           <p className="eng-closing-text">{t.closing.text}</p>
           <div className="hero-actions">
-            <a href={SCOUTHALO_URL} target="_blank" rel="noopener noreferrer" className="button button-primary">
-              {t.closing.explore}
-            </a>
-            <Link href={href(locale, "/#contact")} className="button button-secondary">
-              {t.closing.connect}
-            </Link>
+            <Cta href={SCOUTHALO_URL} variant="primary">
+              {cta[locale].scouthalo}
+            </Cta>
+            <Cta href={href(locale, "/#contact")} variant="secondary">
+              {cta[locale].contact}
+            </Cta>
           </div>
-          <nav className="eng-closing-links" aria-label={t.closing.related}>
-            <Link href={href(locale, "/about")} className="cta-link cta-link-quiet">
-              {t.closing.about}
-            </Link>
-            <Link href={href(locale, "/building-scouthalo")} className="cta-link cta-link-quiet">
-              {t.closing.story}
-            </Link>
-            <Link href={href(locale, "/now")} className="cta-link cta-link-quiet">
-              {t.closing.now}
-            </Link>
+          <nav className="cta-row" aria-label={t.closing.related}>
+            <Cta href={href(locale, "/about")} variant="tertiary">
+              {cta[locale].about}
+            </Cta>
+            <Cta href={href(locale, "/building-scouthalo")} variant="tertiary">
+              {cta[locale].building}
+            </Cta>
+            <Cta href={href(locale, "/now")} variant="tertiary">
+              {cta[locale].now}
+            </Cta>
           </nav>
         </Reveal>
       </section>

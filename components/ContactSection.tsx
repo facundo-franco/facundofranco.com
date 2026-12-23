@@ -1,15 +1,16 @@
-import Link from "next/link";
 import { EMAIL, SOCIALS, mailto } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { home } from "@/i18n/home";
+import { cta } from "@/i18n/cta";
+import Cta from "./Cta";
 import SectionHeader from "./SectionHeader";
 
 // Who I want to hear from, and how (copy in i18n/home.ts). Email subjects
 // stay in English, so messages are easy to triage.
-const CTA: Record<string, { href: string; internal?: boolean }> = {
-  investors: { href: mailto("Investing in ScoutHalo") },
-  "founding-team": { href: "/now#team", internal: true },
-  founders: { href: mailto("Hello") },
+const AUDIENCE_HREF: Record<string, string> = {
+  investors: mailto("Investing in ScoutHalo"),
+  "founding-team": "/now#team",
+  founders: mailto("Hello"),
 };
 
 const linkedin = SOCIALS.find((s) => s.label === "LinkedIn")?.href;
@@ -32,15 +33,12 @@ export default function ContactSection({ locale }: { locale: Locale }) {
               <p className="contact-label">{a.label}</p>
               <h3 className="contact-title">{a.title}</h3>
               <p className="contact-text">{a.text}</p>
-              {CTA[a.id].internal ? (
-                <Link href={href(locale, CTA[a.id].href)} className="cta-link">
-                  {a.cta} →
-                </Link>
-              ) : (
-                <a href={CTA[a.id].href} className="cta-link">
-                  {a.cta} →
-                </a>
-              )}
+              <Cta
+                href={href(locale, AUDIENCE_HREF[a.id])}
+                variant={AUDIENCE_HREF[a.id].startsWith("/") ? "tertiary" : "secondary"}
+              >
+                {a.cta}
+              </Cta>
             </li>
           ))}
         </ul>
@@ -51,13 +49,13 @@ export default function ContactSection({ locale }: { locale: Locale }) {
             {EMAIL}
           </a>
           {linkedin ? (
-            <a href={linkedin} target="_blank" rel="me noopener noreferrer" className="cta-link cta-link-quiet">
+            <Cta href={linkedin} variant="secondary" rel="me noopener noreferrer">
               {t.linkedin}
-            </a>
+            </Cta>
           ) : null}
-          <Link href={href(locale, "/about#press")} className="cta-link cta-link-quiet">
-            {t.press}
-          </Link>
+          <Cta href={href(locale, "/about#press")} variant="tertiary">
+            {cta[locale].press}
+          </Cta>
         </div>
       </div>
     </section>

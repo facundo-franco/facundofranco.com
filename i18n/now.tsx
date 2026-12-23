@@ -21,7 +21,7 @@ export type NowCopy = {
   /** After the roles, before the email address. */
   teamAfter: ReactNode;
   priorities: Priority[];
-  next: { eyebrow: string; title: string; text: string; contact: string; try: string };
+  next: { eyebrow: string; title: string; text: string };
 };
 
 const en: NowCopy = {
@@ -168,8 +168,6 @@ const en: NowCopy = {
     eyebrow: "Next",
     title: "This page will change.",
     text: "As things happen, from funding and the first people on the team to the first paying customers and the move to San Francisco, I'll update it here.",
-    contact: "Get in touch →",
-    try: "Try ScoutHalo ↗",
   },
 };
 
@@ -318,8 +316,6 @@ const es: NowCopy = {
     eyebrow: "Lo que sigue",
     title: "Esta página va a cambiar.",
     text: "A medida que pasen cosas, desde la financiación y las primeras personas del equipo hasta los primeros clientes de pago y la mudanza a San Francisco, la iré actualizando aquí.",
-    contact: "Contáctame →",
-    try: "Probar ScoutHalo ↗",
   },
 };
 

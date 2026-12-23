@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { NOW_UPDATED } from "@/lib/site";
 import { formatDate, href, type Locale } from "@/lib/i18n";
 import { common } from "@/i18n/common";
 import { home } from "@/i18n/home";
+import { cta } from "@/i18n/cta";
+import Cta from "./Cta";
 import SectionHeader from "./SectionHeader";
 
 // Current priorities in four lines; the detail lives on /now. Copy in i18n/home.ts.
@@ -32,9 +33,9 @@ export default function NowSection({ locale }: { locale: Locale }) {
           </ol>
 
           <div className="cta-row">
-            <Link href={href(locale, "/now")} className="cta-link">
-              {t.cta}
-            </Link>
+            <Cta href={href(locale, "/now")} variant="tertiary">
+              {cta[locale].now}
+            </Cta>
           </div>
         </SectionHeader>
       </div>

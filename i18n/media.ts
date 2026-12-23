@@ -14,12 +14,12 @@ const en = {
   card: { date: "Date", location: "Location", viewPost: "View the post" },
   topicsEyebrow: "Topics",
   topicsTitle: "What I talk about.",
-  // Each grounded in what the site already tells. `link` is an English path.
+  // Each grounded in what the site already tells. `engineering` adds a link to that page.
   topics: [
     {
       title: "Building with AI coding agents",
       text: "How a self-taught builder, trained through Udemy and about 20 hands-on projects, took ScoutHalo from concept to a functioning product in about five months, coordinating up to five parallel AI coding agents, occasionally seven.",
-      link: { href: "/engineering", label: "How ScoutHalo is built" },
+      engineering: true,
     },
     {
       title: "AI search for the physical world",
@@ -29,9 +29,8 @@ const en = {
       title: "Founding from Uruguay",
       text: "An unconventional path from e-commerce operations to a Delaware company, built from one small room in Uruguay.",
     },
-  ] as { title: string; text: string; link?: { href: string; label: string } }[],
+  ] as { title: string; text: string; engineering?: boolean }[],
   invite: "For interviews, podcasts, and talks:",
-  bio: "Bio and photos →",
 };
 
 export type MediaCopy = typeof en;
@@ -52,7 +51,7 @@ const es: MediaCopy = {
     {
       title: "Construir con agentes de programación con IA",
       text: "Cómo un desarrollador autodidacta, formado con Udemy y unos 20 proyectos prácticos, llevó ScoutHalo del concepto a un producto funcional en unos cinco meses, coordinando hasta cinco agentes de programación con IA en paralelo, y en ocasiones siete.",
-      link: { href: "/engineering", label: "Cómo se construye ScoutHalo" },
+      engineering: true,
     },
     {
       title: "Búsqueda con IA para el mundo físico",
@@ -64,7 +63,6 @@ const es: MediaCopy = {
     },
   ],
   invite: "Para entrevistas, podcasts y charlas:",
-  bio: "Biografía y fotos →",
 };
 
 export const media: Localized<MediaCopy> = { en, es };

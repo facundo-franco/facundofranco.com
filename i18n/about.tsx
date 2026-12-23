@@ -18,7 +18,7 @@ export type AboutCopy = {
   glanceLabel: string;
   glance: { term: string; value: ReactNode }[];
   chapters: Chapter[];
-  next: { eyebrow: string; title: string; text: string; story: string; build: string; visit: string };
+  next: { eyebrow: string; title: string; text: string };
   press: {
     eyebrow: string;
     title: string;
@@ -31,7 +31,6 @@ export type AboutCopy = {
     logo: string;
     logoFile: string;
     contact: string;
-    more: string;
   };
 };
 
@@ -266,9 +265,6 @@ const en: AboutCopy = {
     eyebrow: "Next",
     title: "Building ScoutHalo.",
     text: "How that note became ScoutNYC in March 2026, then ScoutHalo, and why I decided to work on it full-time.",
-    story: "Building ScoutHalo →",
-    build: "How I build →",
-    visit: "Visit ScoutHalo ↗",
   },
   press: {
     eyebrow: "Press",
@@ -282,7 +278,6 @@ const en: AboutCopy = {
     logo: "Logo",
     logoFile: "ScoutHalo · PNG, 1254 × 1254",
     contact: "Contact",
-    more: "Talks, interviews, and press →",
   },
 };
 
@@ -507,9 +502,6 @@ const es: AboutCopy = {
     eyebrow: "Lo que sigue",
     title: "Creando ScoutHalo.",
     text: "Cómo esa nota se convirtió en ScoutNYC en marzo de 2026, después en ScoutHalo, y por qué decidí dedicarme a ello a tiempo completo.",
-    story: "Creando ScoutHalo →",
-    build: "Cómo construyo →",
-    visit: "Visitar ScoutHalo ↗",
   },
   press: {
     eyebrow: "Prensa",
@@ -523,7 +515,6 @@ const es: AboutCopy = {
     logo: "Logo",
     logoFile: "ScoutHalo · PNG, 1254 × 1254",
     contact: "Contacto",
-    more: "Charlas, entrevistas y prensa →",
   },
 };
 

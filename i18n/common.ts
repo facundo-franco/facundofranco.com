@@ -26,7 +26,6 @@ const en = {
     heading: "Nothing here.",
     text: "This page doesn't exist, or it has moved. One of these should get you back on track.",
     nav: "Main pages",
-    home: "Home",
   },
 };
 
@@ -56,7 +55,6 @@ const es: CommonCopy = {
     heading: "No hay nada aquí.",
     text: "Esta página no existe o se movió. Alguna de estas debería ayudarte a retomar el camino.",
     nav: "Páginas principales",
-    home: "Inicio",
   },
 };
 
