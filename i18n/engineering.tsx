@@ -254,7 +254,7 @@ const en: EngineeringCopy = {
       title: "Technical foundation",
       body: [
         "Between 2022 and 2024, I pursued independent software development training through Udemy, completing approximately 20 hands-on projects across HTML, CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, REST APIs, GraphQL and geospatial applications with Leaflet.",
-        "This technical foundation, combined with my experience in e-commerce operations and visual design, shaped my approach to AI-native product development.",
+        "This technical foundation, combined with my experience in e‑commerce operations and visual design, shaped my approach to AI-native product development.",
       ],
     },
     thesis: {
@@ -449,7 +449,7 @@ const es: EngineeringCopy = {
       title: "Base técnica",
       body: [
         "Entre 2022 y 2024 me formé de manera independiente en desarrollo de software a través de Udemy y completé aproximadamente 20 proyectos prácticos con HTML, CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, APIs REST, GraphQL y aplicaciones geoespaciales con Leaflet.",
-        "Esta base técnica, combinada con mi experiencia en operaciones de e-commerce y diseño visual, definió mi enfoque del desarrollo de productos nativos de IA.",
+        "Esta base técnica, combinada con mi experiencia en operaciones de e‑commerce y diseño visual, definió mi enfoque del desarrollo de productos nativos de IA.",
       ],
     },
     thesis: {
