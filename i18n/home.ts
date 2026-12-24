@@ -34,7 +34,7 @@ const en = {
     engLabel: "Engineering & Product",
     engTitle: "From concept to a functioning platform.",
     engText: "Built independently through an AI-native development approach.",
-    // Each figure as stated on /engineering.
+    // The timeline is as stated on /engineering; the other two figures appear only here.
     engEvidence: [
       { value: "~5 months", label: "Focused development, April–September 2026", tone: "halo" },
       { value: "580", label: "Unit test files", tone: "quality" },

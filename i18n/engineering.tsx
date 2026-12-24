@@ -1,7 +1,8 @@
 // /engineering copy, English and Spanish.
 //
-// ScoutHalo figures come from an internal repository audit; the timeline and
-// agent counts are founder-reported. KYRON ONE and Sella are described as
+// ScoutHalo figures were counted in its repository on 24 Dec 2026 (lines: .ts
+// and .tsx under src, tests included); the timeline and agent counts are
+// founder-reported. KYRON ONE and Sella are described as
 // their own sites and repositories describe them (Dec 2026). Do not add or
 // round any number, in either language. Product and technology names stay as
 // they are.
@@ -29,17 +30,6 @@ export type EngineeringCopy = {
     proof: Figure[];
     proofNote: string;
     systems: { title: string; items: Item[] };
-    preview: { tag: string; label: string; caption: string };
-    landmark: {
-      title: string;
-      text: string;
-      diagram: string;
-      key: [string, string, string];
-      note: string;
-      // The first is the headline result.
-      results: Figure[];
-      caption: string;
-    };
     architecture: { title: string; rows: { term: string; detail: string }[] };
   };
   kyron: {
@@ -130,54 +120,33 @@ const en: EngineeringCopy = {
       captionWide: "Each requirement in the list reads confirmed or not confirmed.",
     },
     proof: [
-      { value: "~5 months", label: "Of focused development by one founder, April–September 2026" },
-      { value: "580", label: "Unit test files" },
-      { value: "105", label: "End-to-end test specifications" },
-      { value: "275K+", label: "Lines of TypeScript: 116 pages, 70 API routes, ~40 database tables" },
+      { value: "~5 months", label: "Focused development by one founder, April–September 2026" },
+      { value: "275K+", label: "Lines of TypeScript, tests included" },
+      { value: "116", label: "Pages" },
+      { value: "71", label: "API routes" },
+      { value: "~40", label: "Database tables" },
     ],
-    proofNote:
-      "From an internal repository audit; the timeline is founder-reported. Code volume shows scale, not quality.",
+    proofNote: "Counted in the repository, December 2026. The timeline is founder-reported.",
     systems: {
-      title: "Built to know why a place fits.",
+      title: "Core systems",
       items: [
         {
           title: "Search intelligence",
-          text: "Reads a request as intent and constraints, retrieves candidates from several providers and ranks them deterministically. AI judges what keywords can't: whether a place actually fits.",
+          text: "Parses a request into place type, location and constraints, then retrieves candidates from several sources. Deterministic rules, not a language model, set the ranking.",
         },
         {
           title: "Evidence verification",
-          text: "Claims need evidence. Unsupported ones are removed, and every requirement gets a confidence level.",
+          text: "Checks each requirement against listings, reviews and photos, and marks it confirmed or not confirmed. Unsupported claims are removed.",
         },
         {
           title: "Geospatial reasoning",
-          text: "Interprets geography, verifies coordinates and maps results. 3D buildings and landmark viewpoints are feature-flagged; a photorealistic 3D environment is a development prototype.",
+          text: "Resolves locations, verifies coordinates and filters out places outside the search area. The 3D map is feature-flagged; photorealistic 3D is a prototype.",
         },
         {
           title: "Knowledge graph",
-          text: "Each place keeps one identity while scheduled data acquisition adds evidence. Coverage, quality and freshness are measured, not assumed.",
+          text: "Keeps one record per place. Scheduled jobs add evidence and track its coverage and freshness.",
         },
       ],
-    },
-    preview: {
-      tag: "Product preview",
-      label:
-        "ScoutHalo product preview: a search for a good café to work from in New York, then the results, one place's details, and the map.",
-      caption: "A shortened recording of the app. Live results vary.",
-    },
-    landmark: {
-      title: "Can you really see it from there?",
-      text: "A view can be the reason to choose a place, and listings rarely confirm it. ScoutHalo combines geography, visual analysis and source verification to classify each one.",
-      diagram: "LANDMARK",
-      key: ["View confirmed", "Unverified", "Obstructed"],
-      note: "Conceptual illustration",
-      results: [
-        { value: "37/37", label: "Confirmed views that were correct, across four cities: 100% precision in this benchmark" },
-        { value: "88%", label: "Recall: 37 of 42 evaluated views found" },
-        { value: "82%", label: "Precision on a held-out multilingual query test set" },
-        { value: "0", label: "Misreads across 253 ordinary queries" },
-      ],
-      caption:
-        "Internal engineering evaluations. Performance varies across locations, queries and data availability.",
     },
     architecture: {
       title: "Architecture",
@@ -321,54 +290,33 @@ const es: EngineeringCopy = {
       captionWide: "Cada requisito de la lista figura como confirmado o no confirmado.",
     },
     proof: [
-      { value: "~5 meses", label: "De desarrollo concentrado por un solo fundador, de abril a septiembre de 2026" },
-      { value: "580", label: "Archivos de pruebas unitarias" },
-      { value: "105", label: "Especificaciones de pruebas end-to-end" },
-      { value: "275K+", label: "Líneas de TypeScript: 116 páginas, 70 rutas de API, ~40 tablas de base de datos" },
+      { value: "~5 meses", label: "Desarrollo concentrado de un solo fundador, de abril a septiembre de 2026" },
+      { value: "275K+", label: "Líneas de TypeScript, pruebas incluidas" },
+      { value: "116", label: "Páginas" },
+      { value: "71", label: "Rutas de API" },
+      { value: "~40", label: "Tablas de base de datos" },
     ],
-    proofNote:
-      "Según una auditoría interna del repositorio; la cronología es un dato informado por el fundador. El volumen de código muestra escala, no calidad.",
+    proofNote: "Recuento del repositorio, diciembre de 2026. La cronología es un dato informado por el fundador.",
     systems: {
-      title: "Hecho para saber por qué encaja un lugar.",
+      title: "Sistemas principales",
       items: [
         {
           title: "Inteligencia de búsqueda",
-          text: "Interpreta la intención y las restricciones de cada consulta, recupera candidatos de varios proveedores y los ordena de forma determinística. La IA evalúa lo que las palabras clave no pueden: si un lugar realmente encaja.",
+          text: "Descompone cada consulta en tipo de lugar, ubicación y restricciones, y recupera candidatos de varias fuentes. El orden lo definen reglas determinísticas, no un modelo de lenguaje.",
         },
         {
           title: "Verificación de evidencia",
-          text: "Las afirmaciones necesitan evidencia. Las que no la tienen se eliminan, y cada requisito recibe un nivel de confianza.",
+          text: "Contrasta cada requisito con fichas, reseñas y fotos, y lo marca como confirmado o no confirmado. Las afirmaciones sin respaldo se eliminan.",
         },
         {
           title: "Razonamiento geoespacial",
-          text: "Interpreta la geografía, verifica coordenadas y ubica los resultados en el mapa. Los edificios en 3D y los miradores están tras feature flags; el entorno 3D fotorrealista es un prototipo en desarrollo.",
+          text: "Resuelve ubicaciones, verifica coordenadas y descarta lugares fuera del área de búsqueda. El mapa 3D está tras un feature flag; el 3D fotorrealista es un prototipo.",
         },
         {
           title: "Grafo de conocimiento",
-          text: "Cada lugar conserva una única identidad mientras la adquisición programada de datos suma evidencia. La cobertura, la calidad y la actualización se miden, no se suponen.",
+          text: "Mantiene un único registro por lugar. Tareas programadas suman evidencia y miden su cobertura y actualización.",
         },
       ],
-    },
-    preview: {
-      tag: "Vista del producto",
-      label:
-        "Vista del producto ScoutHalo: una búsqueda de un buen café para trabajar en Nueva York, los resultados, los detalles de un lugar y el mapa.",
-      caption: "Una grabación abreviada de la app, en inglés. Los resultados en vivo varían.",
-    },
-    landmark: {
-      title: "¿De verdad se ve desde ahí?",
-      text: "Una vista puede ser el motivo para elegir un lugar, y los listados rara vez la confirman. ScoutHalo combina geografía, análisis visual y verificación de fuentes para clasificar cada una.",
-      diagram: "MONUMENTO",
-      key: ["Vista confirmada", "Sin verificar", "Obstruida"],
-      note: "Ilustración conceptual",
-      results: [
-        { value: "37/37", label: "Vistas confirmadas correctamente, en cuatro ciudades: 100% de precisión en esta evaluación" },
-        { value: "88%", label: "Exhaustividad: 37 de 42 vistas evaluadas" },
-        { value: "82%", label: "Precisión en un conjunto de prueba reservado de consultas multilingües" },
-        { value: "0", label: "Interpretaciones erróneas en 253 consultas comunes" },
-      ],
-      caption:
-        "Evaluaciones internas de ingeniería. El rendimiento varía según la ubicación, la consulta y la disponibilidad de datos.",
     },
     architecture: {
       title: "Arquitectura",

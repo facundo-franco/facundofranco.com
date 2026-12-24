@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
-import ShowcaseVideo from "@/components/ShowcaseVideo";
-import { KyronMark, LandmarkDiagram } from "@/components/EngineeringVisuals";
+import { KyronMark } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
 import { AGENT_OPERATOR_POSTS, AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
@@ -29,19 +28,6 @@ const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 // Attribution the map tiles and data require wherever the map is shown.
 const MAP_CREDIT = "Map © MapTiler © OpenStreetMap contributors";
-
-function Figures({ items, className }: { items: { value: string; label: string }[]; className: string }) {
-  return (
-    <dl className={className}>
-      {items.map((f) => (
-        <div key={f.label}>
-          <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 function Facts({ rows }: { rows: { term: string; detail: string }[] }) {
   return (
@@ -121,88 +107,57 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
           </Reveal>
 
           {/* The app itself. Phones get the map alone, which stays legible small. */}
-          <Reveal as="figure" className="eng-capture">
-            <div className="eng-capture-frame">
-              <picture>
-                <source
-                  media="(min-width: 721px)"
-                  srcSet="/images/scouthalo-search-3d-dubai.webp"
-                  width={1364}
-                  height={692}
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/scouthalo-search-3d-dubai-map.webp"
-                  width={720}
-                  height={507}
-                  alt={sh.capture.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <figcaption className="eng-caption">
-              <span>
-                {sh.capture.caption} <span className="eng-wide-only">{sh.capture.captionWide}</span>
-              </span>
-              <span>{MAP_CREDIT}</span>
-            </figcaption>
-          </Reveal>
-
-          <Reveal id="metrics" className="eng-anchor">
-            <Figures items={sh.proof} className="eng-proof" />
-            <p className="eng-caption">{sh.proofNote}</p>
-          </Reveal>
-
-          <div className="eng-systems eng-anchor" id="systems">
-            <Reveal as="figure" className="eng-phone">
-              <p className="showcase-preview-tag">{sh.preview.tag}</p>
-              <ShowcaseVideo
-                sources={[
-                  { src: "/videos/scouthalo-new-york-cafe.webm", type: "video/webm" },
-                  { src: "/videos/scouthalo-new-york-cafe.mp4", type: "video/mp4" },
-                ]}
-                poster="/videos/scouthalo-new-york-cafe-poster.webp"
-                label={sh.preview.label}
-                locale={locale}
-              />
+          <Reveal className="eng-overview">
+            <figure className="eng-capture">
+              <div className="eng-capture-frame">
+                <picture>
+                  <source
+                    media="(min-width: 721px)"
+                    srcSet="/images/scouthalo-search-3d-dubai.webp"
+                    width={1364}
+                    height={692}
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/scouthalo-search-3d-dubai-map.webp"
+                    width={720}
+                    height={507}
+                    alt={sh.capture.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
               <figcaption className="eng-caption">
-                {sh.preview.caption} {MAP_CREDIT}
+                <span>
+                  {sh.capture.caption} <span className="eng-wide-only">{sh.capture.captionWide}</span>
+                </span>
+                <span>{MAP_CREDIT}</span>
               </figcaption>
-            </Reveal>
-            <Reveal>
-              <h3 className="eng-h3">{sh.systems.title}</h3>
-              <ul className="eng-items">
-                {sh.systems.items.map((s) => (
-                  <li key={s.title}>
-                    <h4>{s.title}</h4>
-                    <p>{s.text}</p>
-                  </li>
+            </figure>
+            <div className="eng-anchor" id="metrics">
+              <dl className="eng-proof">
+                {sh.proof.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
                 ))}
-              </ul>
-            </Reveal>
-          </div>
+              </dl>
+              <p className="eng-caption">{sh.proofNote}</p>
+            </div>
+          </Reveal>
 
-          <Reveal className="eng-landmark eng-anchor" id="evidence">
-            <div>
-              <h3 className="eng-h3">{sh.landmark.title}</h3>
-              <p className="eng-text">{sh.landmark.text}</p>
-              <figure className="eng-landmark-figure">
-                <LandmarkDiagram label={sh.landmark.diagram} />
-                <figcaption>
-                  <ul className="eng-landmark-key">
-                    <li className="is-ok">{sh.landmark.key[0]}</li>
-                    <li>{sh.landmark.key[1]}</li>
-                    <li className="is-blocked">{sh.landmark.key[2]}</li>
-                  </ul>
-                  <span className="eng-caption">{sh.landmark.note}</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div>
-              <Figures items={sh.landmark.results} className="eng-results" />
-              <p className="eng-caption">{sh.landmark.caption}</p>
-            </div>
+          <Reveal className="eng-systems eng-anchor" id="systems">
+            <h3 className="eng-h3">{sh.systems.title}</h3>
+            <ul className="eng-items">
+              {sh.systems.items.map((s) => (
+                <li key={s.title}>
+                  <h4>{s.title}</h4>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal className="eng-architecture eng-anchor" id="stack">
