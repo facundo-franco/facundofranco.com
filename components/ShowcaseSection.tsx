@@ -80,17 +80,10 @@ export default function ShowcaseSection({ locale }: { locale: Locale }) {
               <p className="showcase-eng-text">
                 {t.engText}
               </p>
-              <dl className="showcase-eng-metrics">
-                {t.engEvidence.map((m) => (
-                  <div key={m.value} className={`is-${m.tone}`}>
-                    <dt>{m.label}</dt>
-                    <dd>{m.value}</dd>
-                  </div>
-                ))}
+              <dl className="showcase-eng-figure">
+                <dt>{t.engFigure.label}</dt>
+                <dd>{t.engFigure.value}</dd>
               </dl>
-              <p className="showcase-eng-note">
-                {t.engNote}
-              </p>
               <Link href={href(locale, "/engineering")} className="cta-link showcase-eng-cta">
                 {t.engCta}
               </Link>

@@ -2686,10 +2686,9 @@ button {
 }
 
 /* Engineering & Product preview: the execution evidence behind ScoutHalo,
-   in the Engineering page's colour roles (purple: execution, green: quality). */
+   in the Engineering page's purple. */
 .showcase-eng {
   --eng-halo: #9a8dff;
-  --eng-quality: #74d6a6;
 
   position: relative;
   padding: clamp(22px, 2.6vw, 32px);
@@ -2737,60 +2736,34 @@ button {
   line-height: 1.55;
 }
 
-.showcase-eng-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  margin: 22px 0 0;
+.showcase-eng-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 20px 0 0;
+  padding-top: 18px;
 
   border-top: 1px solid var(--border);
 }
 
-.showcase-eng-metrics div {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 18px 4px;
-}
-
-.showcase-eng-metrics div:first-child {
-  padding-left: 0;
-}
-
-.showcase-eng-metrics div + div {
-  border-left: 1px solid var(--border-soft);
-}
-
-.showcase-eng-metrics dt {
+.showcase-eng-figure dt {
   order: 2;
-  margin-top: 8px;
 
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
 }
 
-.showcase-eng-metrics dd {
+.showcase-eng-figure dd {
   order: 1;
   margin: 0;
 
-  color: var(--eng-quality);
+  color: var(--eng-halo);
   font-size: clamp(28px, 2.6vw, 36px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-
-.showcase-eng-metrics .is-halo dd {
-  color: var(--eng-halo);
-}
-
-.showcase-eng-note {
-  margin-top: 16px;
-
-  color: var(--subtle);
-  font-size: 13px;
-  line-height: 1.5;
 }
 
 .showcase-eng-cta {
@@ -2801,27 +2774,6 @@ button {
   .showcase-capabilities {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
-  }
-
-  .showcase-eng-metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .showcase-eng-metrics div {
-    display: grid;
-    grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
-    align-items: baseline;
-    gap: 16px;
-    padding: 14px 0;
-  }
-
-  .showcase-eng-metrics div + div {
-    border-left: 0;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .showcase-eng-metrics dt {
-    margin-top: 0;
   }
 }
 

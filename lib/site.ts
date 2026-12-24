@@ -158,7 +158,7 @@ export const NOW_UPDATED = "2026-12";
 // Last meaningful content change per page (ISO dates). Feeds sitemap.xml and
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
-  "/": "2026-12-12",
+  "/": "2026-12-24",
   "/about": "2026-12-14",
   "/building-scouthalo": "2026-12-12",
   "/engineering": "2026-12-24",

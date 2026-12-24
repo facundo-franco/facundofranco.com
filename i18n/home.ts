@@ -34,17 +34,8 @@ const en = {
     engLabel: "Engineering & Product",
     engTitle: "From concept to a functioning platform.",
     engText: "Built independently through an AI-native development approach.",
-    // The timeline is as stated on /engineering; the other two figures appear only here.
-    engEvidence: [
-      { value: "~5 months", label: "Focused development, April–September 2026", tone: "halo" },
-      { value: "580", label: "Unit test files", tone: "quality" },
-      {
-        value: "37/37",
-        label: "Correct landmark visibility confirmations in an internal benchmark",
-        tone: "quality",
-      },
-    ],
-    engNote: "The benchmark is an internal evaluation across four cities, not a general accuracy rate.",
+    // As stated on /engineering.
+    engFigure: { value: "~5 months", label: "Focused development, April–September 2026" },
     engCta: "Explore Engineering & Product →",
     visit: "Visit scouthalo.com ↗",
     howItStarted: "How it started →",
@@ -136,17 +127,7 @@ const es: HomeCopy = {
     engLabel: "Ingeniería y producto",
     engTitle: "Del concepto a una plataforma funcional.",
     engText: "Construida de forma independiente con un enfoque de desarrollo nativo de IA.",
-    engEvidence: [
-      { value: "~5 meses", label: "De desarrollo concentrado, abril–septiembre de 2026", tone: "halo" },
-      { value: "580", label: "Archivos de pruebas unitarias", tone: "quality" },
-      {
-        value: "37/37",
-        label: "Confirmaciones correctas de visibilidad de monumentos en una evaluación interna",
-        tone: "quality",
-      },
-    ],
-    engNote:
-      "La evaluación es interna, en cuatro ciudades, y no representa una tasa de precisión general.",
+    engFigure: { value: "~5 meses", label: "De desarrollo concentrado, abril–septiembre de 2026" },
     engCta: "Ver Ingeniería y producto →",
     visit: "Visitar scouthalo.com ↗",
     howItStarted: "Cómo empezó →",
