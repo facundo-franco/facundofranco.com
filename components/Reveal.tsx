@@ -24,7 +24,10 @@ function ensureObserver(): IntersectionObserver {
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    // Starts just before an element scrolls in, so it is never blank on screen.
+    // The tall top margin counts everything above the viewport as seen, so
+    // anchor jumps and fast scrolls leave nothing hidden behind them.
+    { rootMargin: "100000px 0px 12% 0px" }
   );
 
   if (!fallbackArmed) {
@@ -33,7 +36,7 @@ function ensureObserver(): IntersectionObserver {
       const vh = window.innerHeight || document.documentElement.clientHeight;
       document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)").forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.top < vh * 0.95 && r.bottom > 0) {
+        if (r.top < vh * 1.12) {
           show(el);
           observer?.unobserve(el);
         }

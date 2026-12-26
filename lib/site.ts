@@ -97,9 +97,9 @@ export const AGENT_OPERATOR_THESIS_URL = `${AGENT_OPERATOR_URL}thesis`;
 export const AGENT_OPERATOR_TAGLINE = "The discipline of building with AI.";
 // Its profiles, in the order they always appear: LinkedIn before X.
 export const AGENT_OPERATOR_SOCIALS = [
-  { label: "LinkedIn", handle: "company/agentoperator", href: "https://www.linkedin.com/company/agentoperator/" },
-  { label: "X", handle: "@agentoperatorio", href: "https://x.com/agentoperatorio" },
-  { label: "Instagram", handle: "@agentoperatorio", href: "https://www.instagram.com/agentoperatorio/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/agentoperator/" },
+  { label: "X", href: "https://x.com/agentoperatorio" },
+  { label: "Instagram", href: "https://www.instagram.com/agentoperatorio/" },
 ] as const;
 // The same thesis as native articles on LinkedIn and X. Paste each URL once it
 // is published; until then its link on /engineering is not rendered.

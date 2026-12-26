@@ -1,11 +1,10 @@
 // /engineering copy, English and Spanish.
 //
-// ScoutHalo figures were counted in its repository on 24 Dec 2026 (lines: .ts
-// and .tsx under src, tests included); the timeline and agent counts are
-// founder-reported. KYRON ONE, Sella and Agent Operator are described as
-// their own sites and repositories describe them (Dec 2026). Do not add or
-// round any number, in either language. Product and technology names stay as
-// they are.
+// ScoutHalo figures and descriptions were checked against its repository on
+// 26 Dec 2026 (lines: .ts and .tsx under src, tests included); the timeline is
+// founder-reported. KYRON ONE, Sella and Agent Operator are described as their
+// own sites and repositories describe them (Dec 2026). Do not add or round any
+// number, in either language. Product and technology names stay as they are.
 import type { Localized } from "@/lib/i18n";
 
 type Item = { title: string; text: string };
@@ -74,8 +73,6 @@ export type EngineeringCopy = {
     thesis: { label: string; intro: string; title: string };
     // Shown only once lib/site.ts has the articles' URLs.
     posts: { label: string; linkedin: string; x: string };
-    linksLabel: string;
-    website: string;
   };
   closing: {
     title: string;
@@ -91,7 +88,7 @@ export type EngineeringCopy = {
 
 // Technology names: the same in both languages.
 const STACK = {
-  application: "TypeScript, Next.js, React, Tailwind CSS, Python, Supabase, PostgreSQL, Vercel, Stripe, Resend",
+  application: "TypeScript, Next.js, React, Tailwind CSS, Supabase, PostgreSQL, Vercel, Stripe, Resend",
   intelligence: "OpenAI APIs, SerpAPI, Wikidata, Wikimedia Commons",
   geo: "Leaflet, MapLibre GL, CesiumJS, MapTiler, OpenStreetMap, Google Photorealistic 3D Tiles",
   sella: "JavaScript, Node.js, Express, OpenAI API, Anthropic Claude",
@@ -130,30 +127,30 @@ const en: EngineeringCopy = {
     },
     proof: [
       { value: "~5 months", label: "Focused development by one founder, April–September 2026" },
-      { value: "275K+", label: "Lines of TypeScript, tests included" },
       { value: "116", label: "Pages" },
       { value: "71", label: "API routes" },
       { value: "~40", label: "Database tables" },
+      { value: "275K+", label: "Lines of TypeScript, tests included" },
     ],
-    proofNote: "Counted in the repository, December 2026. The timeline is founder-reported.",
+    proofNote: "Counted in the repository, December 2026. The figures describe scope, not quality. The timeline is founder-reported.",
     systems: {
       title: "Core systems",
       items: [
         {
           title: "Search intelligence",
-          text: "Parses a request into place type, location and constraints, then retrieves candidates from several sources. Deterministic rules, not a language model, set the ranking.",
+          text: "Parses a request into place type, location and constraints, then retrieves candidates from several sources. Deterministic rules set the ranking, informed by AI photo scoring when a request is about looks.",
         },
         {
           title: "Evidence verification",
-          text: "Checks each requirement against listings, reviews and photos, and marks it confirmed or not confirmed. Unsupported claims are removed.",
+          text: "Checks each requirement against the place's listing data and marks it confirmed or not confirmed. A customer review can only make it likely. Unsupported claims are removed.",
         },
         {
           title: "Geospatial reasoning",
-          text: "Resolves locations, verifies coordinates and filters out places outside the search area. The 3D map is feature-flagged; photorealistic 3D is a prototype.",
+          text: "Resolves locations, verifies coordinates and filters out places outside the search area. The 3D map is live behind a feature flag; photorealistic 3D is a prototype.",
         },
         {
           title: "Knowledge graph",
-          text: "Keeps one record per place. Scheduled jobs add evidence and track its coverage and freshness.",
+          text: "Keeps one record per place. Scheduled jobs, behind feature flags, add evidence and track its coverage and freshness. Live search doesn't depend on it.",
         },
       ],
     },
@@ -182,7 +179,7 @@ const en: EngineeringCopy = {
       },
       {
         title: "Intelligence Library",
-        text: "Private documents, web pages and notes, with a map of how people, dates and questions connect.",
+        text: "Captures documents, web pages and notes, and searches them down to the passage. An updated page or note keeps its earlier versions, and each quotation opens the text it came from.",
       },
       {
         title: "Evidence retrieval",
@@ -227,7 +224,7 @@ const en: EngineeringCopy = {
   method: {
     eyebrow: "Engineering approach",
     title: "The agents implement. I\u00a0decide, and I\u00a0verify.",
-    lead: "In intensive development I coordinate up to five Claude Code agents in parallel, occasionally seven, with ChatGPT as a reasoning partner. What matters isn't the count: it's choosing what to build, splitting it well and judging what comes back.",
+    lead: "I orchestrate several Claude Code agents in parallel, each with a clearly bounded task, with ChatGPT as a reasoning partner. The architectural decisions stay with me, and so does systematic verification: reviews, automated tests and search evaluations.",
     workflowLabel: "Development workflow",
     workflow: [
       { title: "Direct", text: "Product vision, design, strategy and the final decision." },
@@ -275,7 +272,7 @@ const en: EngineeringCopy = {
     ],
     origin: {
       title: "It grew out of building ScoutHalo.",
-      text: "What to delegate, how to verify it and who answers for the result were everyday questions in that work. Agent Operator studies them in the open, and its method is tested against that build.",
+      text: "What to delegate, how to verify it and who answers for the result were everyday questions in that work. Agent Operator studies them in the open, and its method emerged from that build.",
       alt: "Engraving-style illustration in three stages joined by a teal line: a person building by hand at a desk, the same person guiding one geometric solid that lifts a beam, and finally directing five solids at once as they raise a tower.",
       timeline: [
         ["Apr 2026", "I start writing publicly about the role, as ScoutHalo's focused development begins."],
@@ -286,8 +283,6 @@ const en: EngineeringCopy = {
     },
     thesis: { label: "Dec 2026", intro: "The thesis is published:", title: "The model is a commodity. The operator is not." },
     posts: { label: "Also published on", linkedin: "LinkedIn ↗", x: "X ↗" },
-    linksLabel: "Agent Operator's official channels",
-    website: "Website",
   },
   closing: {
     title: "Making the physical world searchable.",
@@ -334,30 +329,30 @@ const es: EngineeringCopy = {
     },
     proof: [
       { value: "~5 meses", label: "Desarrollo concentrado de un solo fundador, de abril a septiembre de 2026" },
-      { value: "275K+", label: "Líneas de TypeScript, pruebas incluidas" },
       { value: "116", label: "Páginas" },
       { value: "71", label: "Rutas de API" },
       { value: "~40", label: "Tablas de base de datos" },
+      { value: "275K+", label: "Líneas de TypeScript, pruebas incluidas" },
     ],
-    proofNote: "Recuento del repositorio, diciembre de 2026. La cronología es un dato informado por el fundador.",
+    proofNote: "Recuento del repositorio, diciembre de 2026. Las cifras describen el alcance, no la calidad. La cronología es un dato informado por el fundador.",
     systems: {
       title: "Sistemas principales",
       items: [
         {
           title: "Inteligencia de búsqueda",
-          text: "Descompone cada consulta en tipo de lugar, ubicación y restricciones, y recupera candidatos de varias fuentes. El orden lo definen reglas determinísticas, no un modelo de lenguaje.",
+          text: "Descompone cada consulta en tipo de lugar, ubicación y restricciones, y recupera candidatos de varias fuentes. El orden lo definen reglas determinísticas, con puntuación de fotos por IA cuando la consulta trata de lo visual.",
         },
         {
           title: "Verificación de evidencia",
-          text: "Contrasta cada requisito con fichas, reseñas y fotos, y lo marca como confirmado o no confirmado. Las afirmaciones sin respaldo se eliminan.",
+          text: "Contrasta cada requisito con los datos de la ficha del lugar y lo marca como confirmado o no confirmado. Una reseña solo puede hacerlo probable. Las afirmaciones sin respaldo se eliminan.",
         },
         {
           title: "Razonamiento geoespacial",
-          text: "Resuelve ubicaciones, verifica coordenadas y descarta lugares fuera del área de búsqueda. El mapa 3D está tras un feature flag; el 3D fotorrealista es un prototipo.",
+          text: "Resuelve ubicaciones, verifica coordenadas y descarta lugares fuera del área de búsqueda. El mapa 3D está en funcionamiento tras un feature flag; el 3D fotorrealista es un prototipo.",
         },
         {
           title: "Grafo de conocimiento",
-          text: "Mantiene un único registro por lugar. Tareas programadas suman evidencia y miden su cobertura y actualización.",
+          text: "Mantiene un único registro por lugar. Tareas programadas, tras feature flags, suman evidencia y miden su cobertura y actualización. La búsqueda en vivo no depende de él.",
         },
       ],
     },
@@ -386,7 +381,7 @@ const es: EngineeringCopy = {
       },
       {
         title: "Intelligence Library",
-        text: "Documentos, páginas web y notas privadas, con un mapa de cómo se conectan personas, fechas y preguntas.",
+        text: "Captura documentos, páginas web y notas, y busca en ellos hasta el pasaje exacto. Una página o nota actualizada conserva sus versiones anteriores, y cada cita abre el texto del que proviene.",
       },
       {
         title: "Recuperación de evidencia",
@@ -431,7 +426,7 @@ const es: EngineeringCopy = {
   method: {
     eyebrow: "Enfoque de ingeniería",
     title: "Los agentes implementan. Yo\u00a0decido y\u00a0verifico.",
-    lead: "En el desarrollo intensivo coordino hasta cinco agentes de Claude Code en paralelo, y en ocasiones siete, con ChatGPT como compañero de razonamiento. Lo importante no es la cantidad: es elegir qué construir, dividirlo bien y evaluar lo que vuelve.",
+    lead: "Orquesto varios agentes de Claude Code en paralelo, cada uno con una tarea bien delimitada, con ChatGPT como compañero de razonamiento. Las decisiones de arquitectura quedan en mis manos, y también la verificación sistemática: revisiones, pruebas automatizadas y evaluaciones de búsqueda.",
     workflowLabel: "Flujo de desarrollo",
     workflow: [
       { title: "Dirigir", text: "Visión de producto, diseño, estrategia y la decisión final." },
@@ -479,7 +474,7 @@ const es: EngineeringCopy = {
     ],
     origin: {
       title: "Nació de construir ScoutHalo.",
-      text: "Qué delegar, cómo verificarlo y quién responde por el resultado eran preguntas cotidianas en ese trabajo. Agent Operator las estudia en público, y su método se pone a prueba frente a esa experiencia.",
+      text: "Qué delegar, cómo verificarlo y quién responde por el resultado eran preguntas cotidianas en ese trabajo. Agent Operator las estudia en público, y su método surgió de esa experiencia.",
       alt: "Ilustración de estilo grabado en tres etapas unidas por una línea verde azulada: una persona construye a mano en un escritorio, la misma persona guía un sólido geométrico que levanta una viga y, por último, dirige cinco sólidos a la vez mientras elevan una torre.",
       timeline: [
         ["Abr 2026", "Empiezo a escribir en público sobre el rol, al comenzar el desarrollo concentrado de ScoutHalo."],
@@ -490,8 +485,6 @@ const es: EngineeringCopy = {
     },
     thesis: { label: "Dic 2026", intro: "Se publica la tesis:", title: "El modelo es un commodity. El operador no." },
     posts: { label: "También publicado en", linkedin: "LinkedIn ↗", x: "X ↗" },
-    linksLabel: "Canales oficiales de Agent Operator",
-    website: "Sitio web",
   },
   closing: {
     title: "Que el mundo físico se pueda buscar.",

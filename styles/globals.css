@@ -215,8 +215,8 @@ button {
     transform: translateY(18px);
 
     transition:
-      opacity 0.8s cubic-bezier(0.16, 0.7, 0.2, 1),
-      transform 0.8s cubic-bezier(0.16, 0.7, 0.2, 1);
+      opacity 0.5s cubic-bezier(0.16, 0.7, 0.2, 1),
+      transform 0.5s cubic-bezier(0.16, 0.7, 0.2, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -226,8 +226,8 @@ button {
   }
 
   /* Above-the-fold entrance — CSS-only, so the LCP element paints and animates
-     immediately without waiting for hydration. Visually identical to the
-     scroll reveal above. */
+     immediately without waiting for hydration. The same motion
+     as the scroll reveal above, a little slower. */
   .reveal-load {
     animation: reveal-in 0.8s cubic-bezier(0.16, 0.7, 0.2, 1) both;
     animation-delay: var(--reveal-delay, 0ms);
@@ -2468,7 +2468,6 @@ button {
   padding: clamp(56px, 6vw, 84px) 0;
 }
 
-
 /* --------------------------------------------------------------------------
    Home 02 — What I'm building: the ScoutHalo showcase
    -------------------------------------------------------------------------- */
@@ -4549,53 +4548,6 @@ button {
   color: var(--ink-soft);
 }
 
-.eng-ao-channels {
-  margin-top: clamp(48px, 5vw, 76px);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.eng-ao-channels ul {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  list-style: none;
-}
-
-.eng-ao-channels li + li {
-  border-left: 1px solid var(--rule);
-}
-
-.eng-ao-channels li + li a {
-  padding-left: 22px;
-}
-
-.eng-ao-channels a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 100%;
-  padding: 20px 8px 20px 0;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: color var(--dur) ease;
-}
-
-.eng-ao-channels a:hover {
-  color: var(--teal);
-}
-
-.eng-ao-channels svg {
-  flex: none;
-}
-
-.eng-ao-channels a > span > span {
-  display: block;
-  color: var(--ink-quiet);
-  font-size: 14px;
-}
-
 .eng-ao-posts {
   display: flex;
   flex-wrap: wrap;
@@ -4701,21 +4653,6 @@ button {
     margin: 0;
   }
 
-  .eng-ao-channels ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .eng-ao-channels li:nth-child(odd) {
-    border-left: 0;
-  }
-
-  .eng-ao-channels li:nth-child(odd) a {
-    padding-left: 0;
-  }
-
-  .eng-ao-channels li:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
 }
 
 @media (max-width: 720px) {
@@ -4744,11 +4681,6 @@ button {
   .eng-ao .eng-facts > div {
     grid-template-columns: 74px minmax(0, 1fr);
     column-gap: 16px;
-  }
-
-  /* The names alone: the handles don't fit two to a row */
-  .eng-ao-channels a > span > span {
-    display: none;
   }
 
   .eng-hero-foot {

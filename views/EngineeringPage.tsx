@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import type { ComponentType, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
-import { IconBrandInstagram, IconBrandLinkedin, IconBrandX, IconWorld } from "@tabler/icons-react";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { KyronMark, TwoHandsMark } from "@/components/EngineeringVisuals";
 import { pageMetadata } from "@/lib/metadata";
 import { engineeringGraph } from "@/lib/schema";
-import { AGENT_OPERATOR_POSTS, AGENT_OPERATOR_SOCIALS, AGENT_OPERATOR_THESIS_URL, AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
+import { AGENT_OPERATOR_POSTS, AGENT_OPERATOR_THESIS_URL, AGENT_OPERATOR_URL, KYRON_URL, MARTEL_URL, SCOUTHALO_TAGLINE_L, SCOUTHALO_URL, SELLA_URL } from "@/lib/site";
 import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
@@ -44,13 +43,6 @@ const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 // Attribution the map tiles and data require wherever the map is shown.
 const MAP_CREDIT = "Map © MapTiler © OpenStreetMap contributors";
 
-// Agent Operator's channels use the footer's icons.
-const AO_ICONS: Record<string, ComponentType<{ size?: number; stroke?: number; "aria-hidden"?: boolean }>> = {
-  LinkedIn: IconBrandLinkedin,
-  X: IconBrandX,
-  Instagram: IconBrandInstagram,
-};
-
 function Facts({ rows }: { rows: { term: string; detail: string }[] }) {
   return (
     <dl className="eng-facts">
@@ -68,8 +60,6 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
   const t = engineering[locale];
   const sh = t.scouthalo;
   const ao = t.agentOperator;
-  // The website, then the profiles in their fixed order: LinkedIn before X.
-  const aoLinks = [{ label: ao.website, handle: "agentoperator.io", href: AGENT_OPERATOR_URL }, ...AGENT_OPERATOR_SOCIALS];
   const thesisPosts = [
     { name: ao.posts.linkedin, url: AGENT_OPERATOR_POSTS.linkedin },
     { name: ao.posts.x, url: AGENT_OPERATOR_POSTS.x },
@@ -357,25 +347,6 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
               )}
             </div>
           </Reveal>
-
-          <nav className="eng-ao-channels" aria-label={ao.linksLabel}>
-            <ul>
-              {aoLinks.map(({ label, handle, href }) => {
-                const Icon = AO_ICONS[label] ?? IconWorld;
-                return (
-                  <li key={href}>
-                    <a href={href} target="_blank" rel="noopener">
-                      <Icon size={20} stroke={1.5} aria-hidden />
-                      <span>
-                        {label}
-                        <span>{handle}</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
         </div>
       </section>
 
