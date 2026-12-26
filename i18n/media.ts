@@ -18,7 +18,7 @@ const en = {
   topics: [
     {
       title: "Building with AI coding agents",
-      text: "How a self-taught builder, trained through Udemy and about 20 hands-on projects, took ScoutHalo from concept to a functioning product in about five months, coordinating up to five parallel AI coding agents, occasionally seven.",
+      text: "How a self-taught builder, trained through Udemy and about 20 hands-on projects, took ScoutHalo from concept to a functioning product in about five months, directing several AI coding agents in parallel.",
       link: { href: "/engineering", label: "How ScoutHalo is built" },
     },
     {
@@ -51,7 +51,7 @@ const es: MediaCopy = {
   topics: [
     {
       title: "Construir con agentes de programación con IA",
-      text: "Cómo un desarrollador autodidacta, formado con Udemy y unos 20 proyectos prácticos, llevó ScoutHalo del concepto a un producto funcional en unos cinco meses, coordinando hasta cinco agentes de programación con IA en paralelo, y en ocasiones siete.",
+      text: "Cómo un desarrollador autodidacta, formado con Udemy y unos 20 proyectos prácticos, llevó ScoutHalo del concepto a un producto funcional en unos cinco meses, dirigiendo varios agentes de programación con IA en paralelo.",
       link: { href: "/engineering", label: "Cómo se construye ScoutHalo" },
     },
     {
