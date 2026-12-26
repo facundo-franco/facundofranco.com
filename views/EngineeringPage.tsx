@@ -14,8 +14,8 @@ import { href, type Locale } from "@/lib/i18n";
 import { engineering } from "@/i18n/engineering";
 
 // All copy, in both languages, is in i18n/engineering.tsx. The page is
-// product-led: ScoutHalo first and largest, then KYRON ONE, Sella, one section
-// on how they are built, and Agent Operator, the initiative that studies it.
+// product-led: ScoutHalo first and largest, then KYRON ONE, Agent Operator,
+// Sella, and one section on how they are built.
 
 // Fraunces, Agent Operator's display face, for its tagline only: the light
 // 144pt cut agentoperator.io uses, subset to Latin. OFL-licensed.
@@ -256,80 +256,6 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Sella */}
-      <section className="eng-section" id="sella" aria-labelledby="sella-title">
-        <Reveal className="container eng-sella">
-          <div>
-            <p className="eyebrow">{t.sella.eyebrow}</p>
-            <h2 className="eng-h2" id="sella-title">
-              Sella
-            </h2>
-            <p className="eng-sella-headline">{t.sella.headline}</p>
-            <p className="eng-text">{t.sella.text}</p>
-            <Facts rows={t.sella.facts.map(([term, detail]) => ({ term, detail }))} />
-            <div className="cta-row">
-              <a href={SELLA_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
-                {t.sella.visit}
-              </a>
-            </div>
-          </div>
-          <div className="eng-sella-shot">
-            <Image
-              src={`/images/sella-demo-${locale}.webp`}
-              alt={t.sella.alt}
-              width={880}
-              height={960}
-              sizes="(max-width: 940px) 340px, 400px"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* How they are built */}
-      <section className="eng-section" id="ai-native" aria-labelledby="ai-title">
-        <div className="container">
-          <Reveal className="eng-method-head">
-            <div>
-              <p className="eyebrow">{t.method.eyebrow}</p>
-              <h2 className="eng-h2" id="ai-title">
-                {t.method.title}
-              </h2>
-            </div>
-            <p className="eng-text">{t.method.lead}</p>
-          </Reveal>
-
-          <Reveal as="ol" className="eng-workflow" aria-label={t.method.workflowLabel}>
-            {t.method.workflow.map((w) => (
-              <li key={w.title}>
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </li>
-            ))}
-          </Reveal>
-
-          <Reveal className="eng-foundation">
-            <h3 id="foundation" className="eng-h4 eng-anchor">
-              {t.method.foundation.title}
-            </h3>
-            <div>
-              {t.method.foundation.body.map((p) => (
-                <p key={p} className="eng-text">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-
-          <p className="eng-also eng-anchor" id="martel">
-            <span>{t.method.martel.label}</span>
-            <a href={MARTEL_URL} target="_blank" rel="noopener">
-              {t.method.martel.visit}
-            </a>
-            <span>{t.method.martel.text}</span>
-          </p>
-        </div>
-      </section>
-
       {/* Agent Operator: the brand's own dark palette, mark and illustrations,
           as on agentoperator.io. An introduction; the substance lives there. */}
       <section className={`eng-ao ${fraunces.variable}`} id="agent-operator" aria-labelledby="ao-title">
@@ -450,6 +376,80 @@ export default function EngineeringPage({ locale }: { locale: Locale }) {
               })}
             </ul>
           </nav>
+        </div>
+      </section>
+
+      {/* Sella */}
+      <section className="eng-section" id="sella" aria-labelledby="sella-title">
+        <Reveal className="container eng-sella">
+          <div>
+            <p className="eyebrow">{t.sella.eyebrow}</p>
+            <h2 className="eng-h2" id="sella-title">
+              Sella
+            </h2>
+            <p className="eng-sella-headline">{t.sella.headline}</p>
+            <p className="eng-text">{t.sella.text}</p>
+            <Facts rows={t.sella.facts.map(([term, detail]) => ({ term, detail }))} />
+            <div className="cta-row">
+              <a href={SELLA_URL} target="_blank" rel="noopener noreferrer" className="cta-link">
+                {t.sella.visit}
+              </a>
+            </div>
+          </div>
+          <div className="eng-sella-shot">
+            <Image
+              src={`/images/sella-demo-${locale}.webp`}
+              alt={t.sella.alt}
+              width={880}
+              height={960}
+              sizes="(max-width: 940px) 340px, 400px"
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* How they are built */}
+      <section className="eng-section" id="ai-native" aria-labelledby="ai-title">
+        <div className="container">
+          <Reveal className="eng-method-head">
+            <div>
+              <p className="eyebrow">{t.method.eyebrow}</p>
+              <h2 className="eng-h2" id="ai-title">
+                {t.method.title}
+              </h2>
+            </div>
+            <p className="eng-text">{t.method.lead}</p>
+          </Reveal>
+
+          <Reveal as="ol" className="eng-workflow" aria-label={t.method.workflowLabel}>
+            {t.method.workflow.map((w) => (
+              <li key={w.title}>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </Reveal>
+
+          <Reveal className="eng-foundation">
+            <h3 id="foundation" className="eng-h4 eng-anchor">
+              {t.method.foundation.title}
+            </h3>
+            <div>
+              {t.method.foundation.body.map((p) => (
+                <p key={p} className="eng-text">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </Reveal>
+
+          <p className="eng-also eng-anchor" id="martel">
+            <span>{t.method.martel.label}</span>
+            <a href={MARTEL_URL} target="_blank" rel="noopener">
+              {t.method.martel.visit}
+            </a>
+            <span>{t.method.martel.text}</span>
+          </p>
         </div>
       </section>
 

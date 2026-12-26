@@ -112,9 +112,9 @@ const en: EngineeringCopy = {
     index: [
       ["#building-scouthalo", "ScoutHalo"],
       ["#kyron", "KYRON ONE"],
+      ["#agent-operator", "Agent Operator"],
       ["#sella", "Sella"],
       ["#ai-native", "Approach"],
-      ["#agent-operator", "Agent Operator"],
     ],
   },
   scouthalo: {
@@ -316,9 +316,9 @@ const es: EngineeringCopy = {
     index: [
       ["#building-scouthalo", "ScoutHalo"],
       ["#kyron", "KYRON ONE"],
+      ["#agent-operator", "Agent Operator"],
       ["#sella", "Sella"],
       ["#ai-native", "Enfoque"],
-      ["#agent-operator", "Agent Operator"],
     ],
   },
   scouthalo: {
