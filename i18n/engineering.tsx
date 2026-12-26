@@ -2,7 +2,7 @@
 //
 // ScoutHalo figures were counted in its repository on 24 Dec 2026 (lines: .ts
 // and .tsx under src, tests included); the timeline and agent counts are
-// founder-reported. KYRON ONE and Sella are described as
+// founder-reported. KYRON ONE, Sella and Agent Operator are described as
 // their own sites and repositories describe them (Dec 2026). Do not add or
 // round any number, in either language. Product and technology names stay as
 // they are.
@@ -57,17 +57,25 @@ export type EngineeringCopy = {
     workflowLabel: string;
     workflow: Item[];
     foundation: { title: string; body: string[] };
-    // The essay on agentoperator.io: a pointer to it, not a summary.
-    thesis: {
-      label: string;
-      title: [string, string]; // two sentences; a line break falls between them
-      text: string;
-      read: string;
-      alt: string;
-      // Shown only once lib/site.ts has the articles' URLs.
-      posts: { label: string; x: string; linkedin: string };
-    };
     martel: { label: string; text: string; visit: string };
+  };
+  // Agent Operator, as agentoperator.io describes itself (26 Dec 2026): an
+  // introduction to it, not a copy of that site.
+  agentOperator: {
+    eyebrow: string;
+    tagline: [string, string, string]; // before, italic, after
+    lead: string;
+    visit: string;
+    read: string;
+    alt: string;
+    pillarsLabel: string;
+    pillars: (Item & { status: string })[];
+    origin: { title: string; text: string; alt: string; timeline: [string, string][]; talk: string };
+    thesis: { label: string; intro: string; title: string };
+    // Shown only once lib/site.ts has the articles' URLs.
+    posts: { label: string; linkedin: string; x: string };
+    linksLabel: string;
+    website: string;
   };
   closing: {
     title: string;
@@ -93,7 +101,7 @@ const en: EngineeringCopy = {
   meta: {
     title: "Engineering & Product | Facundo Franco",
     description:
-      "How Facundo Franco builds AI-native products: ScoutHalo, his company, with its search, evidence and geospatial systems, plus KYRON ONE and Sella.",
+      "How Facundo Franco builds AI-native products: ScoutHalo, his company, with its search, evidence and geospatial systems, plus KYRON ONE, Sella and Agent Operator.",
   },
   hero: {
     eyebrow: "Engineering & Product",
@@ -106,6 +114,7 @@ const en: EngineeringCopy = {
       ["#kyron", "KYRON ONE"],
       ["#sella", "Sella"],
       ["#ai-native", "Approach"],
+      ["#agent-operator", "Agent Operator"],
     ],
   },
   scouthalo: {
@@ -233,19 +242,52 @@ const en: EngineeringCopy = {
         "This technical foundation, combined with my experience in e‑commerce operations and visual design, shaped my approach to AI-native product development.",
       ],
     },
-    thesis: {
-      label: "The Agent Operator thesis",
-      title: ["The model is a commodity.", "The operator is not."],
-      text: "My essay on directing AI agents and staying accountable for the result, drawn from building ScoutHalo.",
-      read: "Read the thesis ↗",
-      alt: "Engraving-style illustration of a person in a long coat, seen from behind with arms outstretched. Five lines rise from one hand and arc through five geometric solids; four return to the other hand in teal, and the fifth stops at an open circle.",
-      posts: { label: "Also published on", x: "X ↗", linkedin: "LinkedIn ↗" },
-    },
     martel: {
       label: "Also",
       text: "An independent project exploring AI agent deployment inside business operations.",
       visit: "Martel ↗",
     },
+  },
+  agentOperator: {
+    eyebrow: "My independent initiative",
+    tagline: ["The discipline of ", "building", " with AI."],
+    lead: "An independent research and education initiative on AI-native engineering, agent orchestration and human accountability: how people direct the agents that build software, and answer for the result.",
+    visit: "Visit Agent Operator ↗",
+    read: "Read the thesis ↗",
+    alt: "Engraving-style illustration of a person seen from behind, arms outstretched, at the center of a loop. Five lines arc overhead through five geometric solids; below, the same solids return in teal outline, set against a measuring scale. One is sent back around along a dotted line.",
+    pillarsLabel: "The three pillars of Agent Operator",
+    pillars: [
+      {
+        title: "Research",
+        text: "How the relationship between human judgment, software development and autonomous agents is changing.",
+        status: "Published: a thesis and its ScoutHalo case study",
+      },
+      {
+        title: "Methodology",
+        text: "Practical frameworks for directing, orchestrating and verifying the work of AI agents.",
+        status: "Published: a seven-step working method",
+      },
+      {
+        title: "Education",
+        text: "How people and organizations can develop the skills to build well with AI.",
+        status: "A future direction: no courses or programs yet",
+      },
+    ],
+    origin: {
+      title: "It grew out of building ScoutHalo.",
+      text: "What to delegate, how to verify it and who answers for the result were everyday questions in that work. Agent Operator studies them in the open, and its method is tested against that build.",
+      alt: "Engraving-style illustration in three stages joined by a teal line: a person building by hand at a desk, the same person guiding one geometric solid that lifts a beam, and finally directing five solids at once as they raise a tower.",
+      timeline: [
+        ["Apr 2026", "I start writing publicly about the role, as ScoutHalo's focused development begins."],
+        ["May 2026", "The first version of agentoperator.io."],
+        ["Sep 2026", "My first public talk, a DataCamp webinar on becoming an AI agent operator."],
+      ],
+      talk: "About the talk",
+    },
+    thesis: { label: "Dec 2026", intro: "The thesis is published:", title: "The model is a commodity. The operator is not." },
+    posts: { label: "Also published on", linkedin: "LinkedIn ↗", x: "X ↗" },
+    linksLabel: "Agent Operator's official channels",
+    website: "Website",
   },
   closing: {
     title: "Making the physical world searchable.",
@@ -263,7 +305,7 @@ const es: EngineeringCopy = {
   meta: {
     title: "Ingeniería y producto | Facundo Franco",
     description:
-      "Cómo Facundo Franco construye productos nativos de IA: ScoutHalo, su empresa, con sus sistemas de búsqueda, evidencia y geografía, además de KYRON ONE y Sella.",
+      "Cómo Facundo Franco construye productos nativos de IA: ScoutHalo, su empresa, y sus sistemas de búsqueda, evidencia y geografía, además de KYRON ONE, Sella y Agent Operator.",
   },
   hero: {
     eyebrow: "Ingeniería y producto",
@@ -276,6 +318,7 @@ const es: EngineeringCopy = {
       ["#kyron", "KYRON ONE"],
       ["#sella", "Sella"],
       ["#ai-native", "Enfoque"],
+      ["#agent-operator", "Agent Operator"],
     ],
   },
   scouthalo: {
@@ -403,19 +446,52 @@ const es: EngineeringCopy = {
         "Esta base técnica, combinada con mi experiencia en operaciones de e‑commerce y diseño visual, definió mi enfoque del desarrollo de productos nativos de IA.",
       ],
     },
-    thesis: {
-      label: "La tesis del Agent Operator",
-      title: ["El modelo es un commodity.", "El operador no."],
-      text: "Mi ensayo sobre dirigir agentes de IA y hacerse responsable del resultado, a partir de la experiencia de construir ScoutHalo.",
-      read: "Leer la tesis (en inglés) ↗",
-      alt: "Ilustración de estilo grabado: una persona con abrigo largo, de espaldas y con los brazos abiertos. De una mano salen cinco líneas que se arquean a través de cinco sólidos geométricos; cuatro vuelven a la otra mano en verde azulado y la quinta se detiene en un círculo abierto.",
-      posts: { label: "También publicado en", x: "X ↗", linkedin: "LinkedIn ↗" },
-    },
     martel: {
       label: "También",
       text: "Un proyecto independiente que explora el despliegue de agentes de IA en las operaciones de una empresa.",
       visit: "Martel ↗",
     },
+  },
+  agentOperator: {
+    eyebrow: "Mi iniciativa independiente",
+    tagline: ["La disciplina de ", "construir", " con IA."],
+    lead: "Una iniciativa independiente de investigación y educación sobre ingeniería nativa de IA, orquestación de agentes y responsabilidad humana: cómo las personas dirigen a los agentes que construyen software y responden por el resultado.",
+    visit: "Visitar Agent Operator ↗",
+    read: "Leer la tesis (en inglés) ↗",
+    alt: "Ilustración de estilo grabado: una persona de espaldas, con los brazos abiertos, en el centro de un circuito. Cinco líneas se arquean por encima a través de cinco sólidos geométricos; abajo, los mismos sólidos vuelven en contorno verde azulado, sobre una escala de medición. Uno regresa al inicio por una línea de puntos.",
+    pillarsLabel: "Los tres pilares de Agent Operator",
+    pillars: [
+      {
+        title: "Investigación",
+        text: "Cómo cambia la relación entre el criterio humano, el desarrollo de software y los agentes autónomos.",
+        status: "Publicado: una tesis y su caso de estudio, ScoutHalo",
+      },
+      {
+        title: "Metodología",
+        text: "Marcos prácticos para dirigir, orquestar y verificar el trabajo de los agentes de IA.",
+        status: "Publicado: un método de trabajo en siete pasos",
+      },
+      {
+        title: "Educación",
+        text: "Cómo las personas y las organizaciones pueden desarrollar las habilidades para construir bien con IA.",
+        status: "Una dirección futura: todavía no hay cursos ni programas",
+      },
+    ],
+    origin: {
+      title: "Nació de construir ScoutHalo.",
+      text: "Qué delegar, cómo verificarlo y quién responde por el resultado eran preguntas cotidianas en ese trabajo. Agent Operator las estudia en público, y su método se pone a prueba frente a esa experiencia.",
+      alt: "Ilustración de estilo grabado en tres etapas unidas por una línea verde azulada: una persona construye a mano en un escritorio, la misma persona guía un sólido geométrico que levanta una viga y, por último, dirige cinco sólidos a la vez mientras elevan una torre.",
+      timeline: [
+        ["Abr 2026", "Empiezo a escribir en público sobre el rol, al comenzar el desarrollo concentrado de ScoutHalo."],
+        ["May 2026", "La primera versión de agentoperator.io."],
+        ["Sep 2026", "Mi primera charla pública, un webinar de DataCamp sobre cómo convertirse en operador de agentes de IA."],
+      ],
+      talk: "Sobre la charla",
+    },
+    thesis: { label: "Dic 2026", intro: "Se publica la tesis:", title: "El modelo es un commodity. El operador no." },
+    posts: { label: "También publicado en", linkedin: "LinkedIn ↗", x: "X ↗" },
+    linksLabel: "Canales oficiales de Agent Operator",
+    website: "Sitio web",
   },
   closing: {
     title: "Que el mundo físico se pueda buscar.",

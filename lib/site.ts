@@ -88,20 +88,30 @@ export const SCOUTHALO_SAME_AS = [
 ] as const;
 export const SCOUTHALO_EMAIL = "hello@scouthalo.com";
 
-// agentoperator.io: Facundo's essay on the Agent Operator role. The www host
-// is its canonical URL. Its Article and DefinedTerm @ids
-// are the ones that site publishes, and it names this site's Person as author.
+// agentoperator.io: Agent Operator, Facundo's independent research and
+// education initiative. The www host is its canonical URL. The @ids below are
+// the ones that site publishes, and it names this site's Person as founder.
 export const AGENT_OPERATOR_URL = "https://www.agentoperator.io/";
-// The same thesis as native articles on X and LinkedIn. Paste each URL once it
+export const AGENT_OPERATOR_THESIS_URL = `${AGENT_OPERATOR_URL}thesis`;
+// The official tagline, word for word. The Spanish is this site's translation.
+export const AGENT_OPERATOR_TAGLINE = "The discipline of building with AI.";
+// Its profiles, in the order they always appear: LinkedIn before X.
+export const AGENT_OPERATOR_SOCIALS = [
+  { label: "LinkedIn", handle: "company/agentoperator", href: "https://www.linkedin.com/company/agentoperator/" },
+  { label: "X", handle: "@agentoperatorio", href: "https://x.com/agentoperatorio" },
+  { label: "Instagram", handle: "@agentoperatorio", href: "https://www.instagram.com/agentoperatorio/" },
+] as const;
+// The same thesis as native articles on LinkedIn and X. Paste each URL once it
 // is published; until then its link on /engineering is not rendered.
-export const AGENT_OPERATOR_POSTS: { x: string | null; linkedin: string | null } = {
-  x: null,
+export const AGENT_OPERATOR_POSTS: { linkedin: string | null; x: string | null } = {
   linkedin: null,
+  x: null,
 };
 export const AGENT_OPERATOR_IDS = {
   website: `${AGENT_OPERATOR_URL}#website`,
-  article: `${AGENT_OPERATOR_URL}#article`,
-  term: `${AGENT_OPERATOR_URL}#agent-operator`,
+  organization: `${AGENT_OPERATOR_URL}#organization`,
+  article: `${AGENT_OPERATOR_THESIS_URL}#article`,
+  term: `${AGENT_OPERATOR_THESIS_URL}#agent-operator`,
 } as const;
 
 // Independent projects, separate from ScoutHalo, shown on /engineering.
@@ -161,7 +171,7 @@ export const PAGE_UPDATED = {
   "/": "2026-12-24",
   "/about": "2026-12-14",
   "/building-scouthalo": "2026-12-12",
-  "/engineering": "2026-12-24",
+  "/engineering": "2026-12-26",
   "/now": "2026-12-12",
   "/media": "2026-12-14",
   "/media/tv-interview-2026": "2026-12-14",

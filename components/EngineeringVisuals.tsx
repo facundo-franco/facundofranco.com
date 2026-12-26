@@ -9,3 +9,15 @@ export function KyronMark() {
     </svg>
   );
 }
+
+// Agent Operator's mark, "Two Hands": the same paths as agentoperator.io's own.
+// Colors come from the brand's dark palette, in CSS. Do not redraw it.
+export function TwoHandsMark() {
+  return (
+    <svg viewBox="273 226 534 628" fill="currentColor" aria-hidden="true" focusable="false">
+      <circle cx="540" cy="351.6" r="94.1" fill="none" stroke="currentColor" strokeWidth="62.7" />
+      <path d="M423.4 456.7A156.9 156.9 0 0 0 524.3 507.7V602.6L398.8 853.8H273.2Z" />
+      <path className="eng-ao-mark-teal" d="M656.6 456.7A156.9 156.9 0 0 1 555.7 507.7V602.6L681.2 853.8H806.8Z" />
+    </svg>
+  );
+}

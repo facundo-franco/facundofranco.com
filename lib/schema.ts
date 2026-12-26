@@ -2,7 +2,7 @@
 // referenced by @id, never duplicated by hand. Person and Organization stay in
 // English on both languages: scouthalo.com publishes the same nodes, word for
 // word. Page nodes carry each language's URL, name and inLanguage.
-import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_URL, IDS, KYRON_URL, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
+import { AGENT_OPERATOR_IDS, AGENT_OPERATOR_SOCIALS, AGENT_OPERATOR_TAGLINE, AGENT_OPERATOR_THESIS_URL, AGENT_OPERATOR_URL, IDS, KYRON_URL, PAGE_UPDATED, ROLE, SAME_AS, SELLA_REPO, SELLA_URL, SCOUTHALO_WHAT, SCOUTHALO_ABOUT, SCOUTHALO_EMAIL, SCOUTHALO_SAME_AS, SCOUTHALO_TAGLINE, SCOUTHALO_URL, SITE, SITE_L } from "./site";
 import { HTML_LANG, LOCALES, href, type Locale } from "./i18n";
 import type { Appearance, AppearanceKind } from "./media";
 import type { Article } from "./writing";
@@ -324,18 +324,43 @@ function kyronNode(): Node {
   };
 }
 
-// The Agent Operator essay on agentoperator.io, by the same Person. That site
-// publishes the full Article and DefinedTerm under these @ids; this node only
-// states the authorship link so both graphs resolve to one author.
+// Agent Operator, the initiative, as agentoperator.io describes itself under
+// the same @id: name, slogan, description and logo word for word.
 function agentOperatorNode(): Node {
+  return {
+    "@type": "Organization",
+    "@id": AGENT_OPERATOR_IDS.organization,
+    name: "Agent Operator",
+    url: AGENT_OPERATOR_URL,
+    slogan: AGENT_OPERATOR_TAGLINE,
+    description:
+      "An independent research and educational initiative exploring the emerging discipline of building software through AI agents.",
+    logo: {
+      "@type": "ImageObject",
+      url: `${AGENT_OPERATOR_URL}images/agent-operator-logo.png`,
+      width: 1080,
+      height: 1080,
+    },
+    founder: personRef(),
+    knowsAbout: ["AI-native engineering", "AI agent orchestration", "Human accountability"],
+    sameAs: AGENT_OPERATOR_SOCIALS.map((s) => s.href),
+  };
+}
+
+// Its thesis, by the same Person. That site publishes the full Article and
+// DefinedTerm under these @ids; this node only states the authorship link so
+// both graphs resolve to one author.
+function agentOperatorThesisNode(): Node {
   return {
     "@type": "Article",
     "@id": AGENT_OPERATOR_IDS.article,
     headline: "The model is a commodity. The operator is not.",
     alternativeHeadline: "Agent Operator: The Emerging Discipline of AI-Native Engineering",
-    url: AGENT_OPERATOR_URL,
+    url: AGENT_OPERATOR_THESIS_URL,
     inLanguage: "en",
+    datePublished: "2026-12-12",
     author: personRef(),
+    publisher: { "@id": AGENT_OPERATOR_IDS.organization },
     isPartOf: { "@type": "WebSite", "@id": AGENT_OPERATOR_IDS.website, url: AGENT_OPERATOR_URL, name: "Agent Operator" },
     about: { "@type": "DefinedTerm", "@id": AGENT_OPERATOR_IDS.term, name: "Agent Operator" },
     mentions: { "@id": IDS.scouthalo },
@@ -343,7 +368,7 @@ function agentOperatorNode(): Node {
 }
 
 // /engineering: a WebPage about the Person and ScoutHalo, mentioning the other
-// products he has built.
+// products he has built and Agent Operator, his research initiative.
 export function engineeringGraph({
   name,
   description,
@@ -364,13 +389,14 @@ export function engineeringGraph({
       inLanguage: lang(locale),
       isPartOf: { "@id": IDS.website },
       about: [personRef(), { "@id": IDS.scouthalo }],
-      mentions: [{ "@id": IDS.kyron }, { "@id": IDS.sella }, { "@id": AGENT_OPERATOR_IDS.article }],
+      mentions: [{ "@id": IDS.kyron }, { "@id": IDS.sella }, { "@id": AGENT_OPERATOR_IDS.organization }, { "@id": AGENT_OPERATOR_IDS.article }],
       author: personRef(),
       dateModified: PAGE_UPDATED["/engineering"],
     },
     kyronNode(),
     sellaNode(),
     agentOperatorNode(),
+    agentOperatorThesisNode(),
     personNode(),
     organizationNode(),
   ]);

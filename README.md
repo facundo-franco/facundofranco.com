@@ -144,7 +144,9 @@ The site is in English (default, at `/`) and Spanish (at `/es`).
   repository audit, plus founder-reported timeline and agent count); change them
   only at the source, never round up. KYRON ONE and Sella are described as their
   own sites describe them; KYRON ONE's visuals are captures of kyron.one, and
-  ScoutHalo's are the ones scouthalo.com publishes (keep the map credit). Sitemap dates come from
+  ScoutHalo's are the ones scouthalo.com publishes (keep the map credit).
+  Agent Operator's copy, mark, palette and illustrations follow
+  agentoperator.io; its links always list LinkedIn before X. Sitemap dates come from
   `PAGE_UPDATED` in `lib/site.ts`; bump a page's date when its content changes.
   `sameAs` lists only the profiles the site links to (`SOCIALS` in `lib/site.ts`).
 - **TV interview:** `/media/tv-interview-2026` (and `/es/…`) is the watch page
