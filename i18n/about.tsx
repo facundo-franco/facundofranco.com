@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { href, type Localized } from "@/lib/i18n";
-import { ROLE_L } from "@/lib/site";
+import { AGENT_OPERATOR_THESIS_URL, ROLE_L } from "@/lib/site";
 
 type Chapter = { id: string; eyebrow: string; title: string; body: ReactNode };
 
@@ -92,6 +92,14 @@ const en: AboutCopy = {
       value: (
         <span className="role-cta">
           <Link href={href("en", "/media/tv-interview-2026")}>Interviewed on Hasta el Hueso, Canal 2, Uruguay · 2026</Link>
+        </span>
+      ),
+    },
+    {
+      term: "Published",
+      value: (
+        <span className="role-cta">
+          <a href={AGENT_OPERATOR_THESIS_URL} target="_blank" rel="noopener">The thesis behind Agent Operator, my independent research and education initiative · December 2026 ↗</a>
         </span>
       ),
     },
@@ -326,6 +334,14 @@ const es: AboutCopy = {
       value: (
         <span className="role-cta">
           <Link href={href("es", "/media/tv-interview-2026")}>Entrevistado en Hasta el Hueso, Canal 2, Uruguay · 2026</Link>
+        </span>
+      ),
+    },
+    {
+      term: "Publiqué",
+      value: (
+        <span className="role-cta">
+          <a href={AGENT_OPERATOR_THESIS_URL} target="_blank" rel="noopener">La tesis de Agent Operator, mi iniciativa independiente de investigación y educación (en inglés) · diciembre de 2026 ↗</a>
         </span>
       ),
     },

@@ -11,7 +11,7 @@ const PAGES = [
   ["About", "/about", "His path from Punta del Este, Uruguay, through university, years of experiments and e-commerce operations, to building ScoutHalo full-time."],
   ["Building ScoutHalo", "/building-scouthalo", "The founder story: how a note in his phone became ScoutNYC, and then ScoutHalo."],
   ["Engineering & Product", "/engineering", "The products he builds: ScoutHalo, his company, with its search, evidence and geospatial systems, architecture and engineering figures; KYRON ONE; Sella; his AI-native engineering approach; and Agent Operator, his research and education initiative."],
-  ["Now", "/now", "Current focus: preparing to raise ScoutHalo's first round, building a founding team, improving the product, and finding paying customers."],
+  ["Now", "/now", "Current focus: improving ScoutHalo, finding its first paying customers, preparing to raise its first round, and building a founding team."],
   ["Media", "/media", "Talks, interviews, TV and press, and the topics he speaks about."],
   ["TV interview (2026)", "/media/tv-interview-2026", "A short excerpt from his interview on Hasta el Hueso (Canal 2, Uruguay, 2026), on artificial intelligence, entrepreneurship, discipline and the journey behind ScoutHalo, with links to the full interview on YouTube (in Spanish)."],
   ["Press kit", "/about#press", "Bio in the third person, photos, and the ScoutHalo logo."],

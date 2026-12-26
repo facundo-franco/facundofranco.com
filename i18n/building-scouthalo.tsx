@@ -169,9 +169,8 @@ const en: StoryCopy = {
             about three months, most days started when I woke up and ended when I went to sleep.
           </p>
           <p>
-            Most of ScoutHalo&apos;s code was written by AI. I built it by directing Claude Code,
-            with ChatGPT as a reasoning partner, usually coordinating up to five parallel AI coding
-            agents during intensive development, occasionally scaling to seven.{" "}
+            Most of ScoutHalo&apos;s code was written by AI. I built it by directing several
+            Claude Code agents in parallel, with ChatGPT as a reasoning partner.{" "}
             <Link href={href("en", "/engineering#ai-native")}>How that workflow works</Link>.
           </p>
           <p>
@@ -272,14 +271,25 @@ const en: StoryCopy = {
             built around.
           </p>
           <p>
-            The ambition is much bigger than the product as it stands. I want it to become a
-            global platform for discovering places: the first thing people reach for when they
-            need to find somewhere real, anywhere in the world, and trust that it fits.
+            The long-term ambition is to build the intelligence layer for the physical world. This
+            is where I want to take ScoutHalo, not what it does today.
           </p>
           <p>
-            I know how far that is from where ScoutHalo is today. Getting there means doing the
-            next steps well: earning the first customers, raising the money to move faster, and
-            building a founding team of people who can own big parts of it.
+            First, discovery: a global database of extraordinary places that traditional search
+            struggles to surface. Each one understood in depth, from its architecture and
+            surroundings to its spaces, views, light, and accessibility, and grounded in real-world
+            evidence, not assumptions.
+          </p>
+          <p>
+            Then, inspiration for when you don&apos;t know what to search for: curated collections,
+            and recommendations shaped by your interests, your taste, and where you are. Plans,
+            where you organize and compare places today, would become an agent that helps you plan
+            a trip, a production, or an experience. And creators, travelers, photographers, and
+            curious people would have a community built around places and their stories.
+          </p>
+          <p>
+            That&apos;s a long way from here. It starts with the first customers, the funding to
+            move faster, and a founding team of people who can own big parts of it.
           </p>
           <p className="chapter-emphasis">This is still the beginning.</p>
         </>
@@ -432,10 +442,8 @@ const es: StoryCopy = {
             despertaba y terminaban cuando me iba a dormir.
           </p>
           <p>
-            La mayor parte del código de ScoutHalo la escribió la IA. Lo construí dirigiendo Claude
-            Code, con ChatGPT como compañero de razonamiento, coordinando por lo general hasta cinco
-            agentes de programación con IA en paralelo durante el desarrollo intensivo, y en
-            ocasiones hasta siete.{" "}
+            La mayor parte del código de ScoutHalo la escribió la IA. Lo construí dirigiendo
+            varios agentes de Claude Code en paralelo, con ChatGPT como compañero de razonamiento.{" "}
             <Link href={href("es", "/engineering#ai-native")}>Cómo funciona ese flujo de trabajo</Link>.
           </p>
           <p>
@@ -539,16 +547,26 @@ const es: StoryCopy = {
             está construido en torno a esa brecha.
           </p>
           <p>
-            La ambición es mucho más grande que el producto tal como está hoy. Quiero que se
-            convierta en una plataforma global para descubrir lugares: lo primero a lo que la gente
-            recurra cuando necesite encontrar un lugar real, en cualquier parte del mundo, con la
-            confianza de que encaja.
+            La ambición a largo plazo es construir la capa de inteligencia del mundo físico. Es
+            adonde quiero llevar ScoutHalo, no lo que hace hoy.
           </p>
           <p>
-            Sé lo lejos que está eso de donde se encuentra ScoutHalo hoy. Llegar ahí implica hacer
-            bien los próximos pasos: ganar los primeros clientes, conseguir financiación para
-            avanzar más rápido y formar un equipo fundador de personas capaces de hacerse cargo de
-            partes importantes del proyecto.
+            Primero, el descubrimiento: una base de datos global de lugares extraordinarios que los
+            buscadores tradicionales rara vez muestran. Cada uno entendido en profundidad, desde su
+            arquitectura y su entorno hasta sus espacios, vistas, luz y accesibilidad, y con base en
+            evidencia del mundo real, no en suposiciones.
+          </p>
+          <p>
+            Después, la inspiración para cuando no sabes qué buscar: colecciones curadas y
+            recomendaciones adaptadas a tus intereses, tu gusto y el lugar donde estás. Los planes,
+            donde hoy organizas y comparas lugares, se convertirían en un agente que te ayude a
+            planificar un viaje, una producción o una experiencia. Y creadores, viajeros, fotógrafos
+            y personas curiosas tendrían una comunidad en torno a los lugares y sus historias.
+          </p>
+          <p>
+            Falta mucho para eso. Empieza por los primeros clientes, la financiación para avanzar
+            más rápido y un equipo fundador de personas capaces de hacerse cargo de partes
+            importantes del proyecto.
           </p>
           <p className="chapter-emphasis">Esto recién empieza.</p>
         </>

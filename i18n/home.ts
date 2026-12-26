@@ -30,7 +30,7 @@ const en = {
     todayText: "Live, with Free and Pro plans and working payments. Still early, with its first users.",
     ambition: "The ambition",
     ambitionText:
-      "A global platform for discovering places: the first thing people reach for when they need to find somewhere real.",
+      "To build the intelligence layer for the physical world: discovery, understanding, inspiration and planning in one platform, grounded in real-world evidence.",
     engLabel: "Engineering & Product",
     engTitle: "From concept to a functioning platform.",
     engText: "Built independently through an AI-native development approach.",
@@ -53,10 +53,10 @@ const en = {
     lead: "The product exists. These four things decide what happens to it next.",
     // Plans, not results.
     priorities: [
-      { index: "01", label: "Funding", value: "Preparing to raise the first round, to give ScoutHalo real runway." },
-      { index: "02", label: "Founding team", value: "Finding exceptional early people who want real ownership." },
-      { index: "03", label: "Product", value: "Improving ScoutHalo from how people actually use it." },
-      { index: "04", label: "Customers", value: "Finding the first paying customers, and validating that the demand is real." },
+      { index: "01", label: "Product", value: "Improving ScoutHalo from how people actually use it." },
+      { index: "02", label: "Customers", value: "Finding the first paying customers, and validating that the demand is real." },
+      { index: "03", label: "Funding", value: "Preparing to raise the first round, to give ScoutHalo real runway." },
+      { index: "04", label: "Founding team", value: "Finding exceptional early people who want real ownership." },
     ],
     cta: "Read the full update →",
   },
@@ -123,7 +123,7 @@ const es: HomeCopy = {
     todayText: "En funcionamiento, con planes Free y Pro y pagos operativos. Todavía en una etapa temprana, con sus primeros usuarios.",
     ambition: "La ambición",
     ambitionText:
-      "Una plataforma global para descubrir lugares: lo primero a lo que la gente recurra cuando necesite encontrar un lugar real.",
+      "Construir la capa de inteligencia del mundo físico: descubrimiento, comprensión, inspiración y planificación en una sola plataforma, con base en evidencia del mundo real.",
     engLabel: "Ingeniería y producto",
     engTitle: "Del concepto a una plataforma funcional.",
     engText: "Construida de forma independiente con un enfoque de desarrollo nativo de IA.",
@@ -144,10 +144,10 @@ const es: HomeCopy = {
     title: "Ahora.",
     lead: "El producto existe. Estas cuatro cosas definen lo que viene.",
     priorities: [
-      { index: "01", label: "Financiación", value: "Preparando la primera ronda de inversión, para darle a ScoutHalo margen real." },
-      { index: "02", label: "Equipo fundador", value: "Buscando personas excepcionales que quieran asumir responsabilidad real desde el principio." },
-      { index: "03", label: "Producto", value: "Mejorando ScoutHalo a partir de cómo lo usa la gente." },
-      { index: "04", label: "Clientes", value: "Consiguiendo los primeros clientes de pago y validando que la demanda es real." },
+      { index: "01", label: "Producto", value: "Mejorando ScoutHalo a partir de cómo lo usa la gente." },
+      { index: "02", label: "Clientes", value: "Consiguiendo los primeros clientes de pago y validando que la demanda es real." },
+      { index: "03", label: "Financiación", value: "Preparando la primera ronda de inversión, para darle a ScoutHalo margen real." },
+      { index: "04", label: "Equipo fundador", value: "Buscando personas excepcionales que quieran asumir responsabilidad real desde el principio." },
     ],
     cta: "Leer la actualización completa →",
   },
