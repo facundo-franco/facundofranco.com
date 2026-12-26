@@ -88,12 +88,12 @@ const en: PrivacyCopy = {
             and protect it from abuse.
           </p>
           <p>
-            Fonts, images, and the one video on the homepage are served from this site; nothing
+            Fonts, images, and the videos are served from this site; nothing
             is loaded from Google Fonts, YouTube, or other third-party services when you view a
             page. There are no third-party embeds, social widgets, or ads.
           </p>
           <p>
-            Links to ScoutHalo, X, LinkedIn, Instagram, and YouTube take you to those services,
+            Links to other sites, such as ScoutHalo, LinkedIn, X, or YouTube, take you to those services,
             where their own privacy policies apply.
           </p>
         </>
@@ -236,13 +236,13 @@ const es: PrivacyCopy = {
             las direcciones IP, para servir el sitio y protegerlo de abusos.
           </p>
           <p>
-            Las fuentes, las imágenes y el único video de la página de inicio se sirven desde este
+            Las fuentes, las imágenes y los videos se sirven desde este
             sitio; al ver una página no se carga nada desde Google Fonts, YouTube ni otros
             servicios de terceros. No hay contenido incrustado de terceros, widgets sociales ni
             anuncios.
           </p>
           <p>
-            Los enlaces a ScoutHalo, X, LinkedIn, Instagram y YouTube te llevan a esos servicios,
+            Los enlaces a otros sitios, como ScoutHalo, LinkedIn, X o YouTube, te llevan a esos servicios,
             donde se aplican sus propias políticas de privacidad.
           </p>
         </>

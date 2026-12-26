@@ -104,7 +104,7 @@ const APPEARANCES: AppearanceSource[] = [
     outlet: "DataCamp",
     outletUrl: "https://www.datacamp.com",
     title: {
-      en: "Becoming an AI Agent Operator.",
+      en: "How to Become an AI Agent Operator.",
       es: "Cómo convertirse en operador de agentes de IA.",
     },
     format: { en: "Webinar · First public talk", es: "Webinar · Primera charla pública" },

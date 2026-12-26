@@ -190,11 +190,11 @@ const en: EngineeringCopy = {
       },
       {
         title: "Probabilistic forecasting",
-        text: "Each question is forecast three ways: evidence alone, with numerical signals, and with a randomized control.",
+        text: "Each question is forecast three ways: evidence alone, with symbolic signals (numerology or astrology), and with a randomized control.",
       },
       {
         title: "Historical evaluation",
-        text: "Backtested on past exchange rates, using only what was known then. Numerical signals did no better than random.",
+        text: "Backtested on past exchange rates, inflation, unemployment and bond yields, using only what was known then. Symbolic signals did not improve the forecasts.",
       },
       {
         title: "Private access",
@@ -394,11 +394,11 @@ const es: EngineeringCopy = {
       },
       {
         title: "Pronóstico probabilístico",
-        text: "Cada pregunta se pronostica de tres formas: solo con evidencia, con señales numéricas y con un control aleatorio.",
+        text: "Cada pregunta se pronostica de tres formas: solo con evidencia, con señales simbólicas (numerología o astrología) y con un control aleatorio.",
       },
       {
         title: "Evaluación histórica",
-        text: "Probado con tipos de cambio pasados, usando solo lo que se sabía entonces. Las señales numéricas no superaron al azar.",
+        text: "Probado con datos pasados de tipos de cambio, inflación, desempleo y rendimientos de bonos, usando solo lo que se sabía entonces. Las señales simbólicas no mejoraron los pronósticos.",
       },
       {
         title: "Acceso privado",

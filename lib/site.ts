@@ -169,11 +169,11 @@ export const NOW_UPDATED = "2026-12";
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
   "/": "2026-12-24",
-  "/about": "2026-12-14",
+  "/about": "2026-12-26",
   "/building-scouthalo": "2026-12-12",
   "/engineering": "2026-12-26",
   "/now": "2026-12-12",
-  "/media": "2026-12-14",
+  "/media": "2026-12-26",
   "/media/tv-interview-2026": "2026-12-14",
-  "/privacy": "2026-12-13",
+  "/privacy": "2026-12-26",
 } as const;

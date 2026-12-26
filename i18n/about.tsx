@@ -250,7 +250,7 @@ const en: AboutCopy = {
           </p>
           <p>
             My interest in AI had started with ChatGPT in 2025. Early in 2026, watching people on X build
-            real software with AI coding agents, I realised the skills I already had were enough
+            real software with AI coding agents, I realized the skills I already had were enough
             to start. An idea I&apos;d written down months earlier was still sitting in my Notes.
             I decided to give it a shot.
           </p>
