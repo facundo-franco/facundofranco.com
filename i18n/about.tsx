@@ -207,7 +207,7 @@ const en: AboutCopy = {
             Saturday, full days, and plenty of work that followed me beyond normal hours.
           </p>
           <p>
-            On a normal day we shipped 30 to 50 orders; on busy days, close to 80. I handled
+            On a normal day we shipped 30 to 50 orders; on busy days, up to 100. I handled
             pricing, published and maintained a large catalog, wrote listings, managed sales, and
             dealt with customer complaints.
           </p>
@@ -453,7 +453,7 @@ const es: AboutCopy = {
           </p>
           <p>
             En un día normal despachábamos entre 30 y 50 pedidos; en los días de más movimiento,
-            cerca de 80. Me encargaba de los precios, publicaba y mantenía un catálogo grande,
+            hasta 100. Me encargaba de los precios, publicaba y mantenía un catálogo grande,
             redactaba las publicaciones, gestionaba las ventas y atendía los reclamos de los
             clientes.
           </p>
