@@ -36,7 +36,7 @@ const en = {
   },
   aboutTitle: "About the interview.",
   about: [
-    "We talked about artificial intelligence, entrepreneurship, the discipline it takes to build a company, and the journey behind ScoutHalo, the AI search for real-world places I founded.",
+    "We talked about artificial intelligence, entrepreneurship, the discipline it takes to build a company, and the journey behind ScoutHalo, the AI-powered discovery platform for real-world places I founded.",
     "The excerpt comes from the part on discipline, which the program summed up on screen as “Disciplina y constancia, la base de todo emprendimiento”: discipline and consistency, the foundation of every venture.",
   ],
   fullTitle: "Watch the full interview.",
@@ -98,7 +98,7 @@ const es: TvInterviewCopy = {
   },
   aboutTitle: "Sobre la entrevista.",
   about: [
-    "Hablamos de inteligencia artificial, de emprender, de la disciplina que hace falta para construir una empresa y del camino detrás de ScoutHalo, la búsqueda con IA de lugares reales que fundé.",
+    "Hablamos de inteligencia artificial, de emprender, de la disciplina que hace falta para construir una empresa y del camino detrás de ScoutHalo, la plataforma impulsada por IA para descubrir lugares reales que fundé.",
     "El fragmento es de la parte sobre disciplina, que el programa resumió en pantalla como “Disciplina y constancia, la base de todo emprendimiento”.",
   ],
   fullTitle: "Ver la entrevista completa.",

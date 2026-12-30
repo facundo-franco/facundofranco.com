@@ -22,7 +22,7 @@ const en = {
       link: { href: "/engineering", label: "How ScoutHalo is built" },
     },
     {
-      title: "AI search for the physical world",
+      title: "AI-powered discovery for the physical world",
       text: "Why maps and reviews can't tell you whether a place fits what you need, and how ScoutHalo uses AI to find real places and explain the fit.",
     },
     {
@@ -55,7 +55,7 @@ const es: MediaCopy = {
       link: { href: "/engineering", label: "Cómo se construye ScoutHalo" },
     },
     {
-      title: "Búsqueda con IA para el mundo físico",
+      title: "Descubrimiento con IA para el mundo físico",
       text: "Por qué los mapas y las reseñas no pueden decirte si un lugar encaja con lo que necesitas, y cómo ScoutHalo usa IA para encontrar lugares reales y explicar por qué encajan.",
     },
     {

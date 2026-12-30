@@ -8,7 +8,7 @@ export const SITE = {
   name: "Facundo Franco",
   title: "Facundo Franco | Founder & CEO of ScoutHalo",
   description:
-    "Facundo Franco is a founder from Uruguay and the CEO of ScoutHalo, AI search for real-world places. The story so far, what's built, and what comes next.",
+    "Facundo Franco is a founder from Uruguay and the CEO of ScoutHalo, the AI-powered discovery platform for real-world places. The story so far, what's built, and what comes next.",
   ogImage: "/images/facundo-franco-founder-scouthalo.png",
   // 800px copy of the portrait for structured data and small avatars (the
   // original PNG is ~2 MB and is only ever served through next/image).
@@ -20,18 +20,19 @@ export const SITE = {
 export const ROLE = "Founder & CEO of ScoutHalo";
 export const ROLE_L: Localized = { en: ROLE, es: "Fundador y CEO de ScoutHalo" };
 
-// ScoutHalo's one-line positioning, as scouthalo.com states it (Nov 2026).
+// ScoutHalo's product line, as scouthalo.com states it (Nov 2026).
 export const SCOUTHALO_TAGLINE = "Find the right place. Know why it fits.";
 export const SCOUTHALO_TAGLINE_L: Localized = {
   en: SCOUTHALO_TAGLINE,
   es: "Encuentra el lugar indicado. Entiende por qué encaja.",
 };
 
-// ScoutHalo in a phrase, used wherever the site names what it is.
-export const SCOUTHALO_WHAT = "AI search for real-world places";
+// ScoutHalo's official positioning (Dec 2026), used wherever the site names
+// what it is. Search is a capability; discovery is the category.
+export const SCOUTHALO_WHAT = "the AI-powered discovery platform for real-world places";
 export const SCOUTHALO_WHAT_L: Localized = {
   en: SCOUTHALO_WHAT,
-  es: "búsqueda con IA de lugares reales",
+  es: "la plataforma impulsada por IA para descubrir lugares reales",
 };
 
 // The press bio, in the third person, on /about#press and in /llms.txt. Only
@@ -54,7 +55,7 @@ export const SITE_L: Localized<{ title: string; description: string }> = {
   es: {
     title: "Facundo Franco | Fundador y CEO de ScoutHalo",
     description:
-      "Facundo Franco es un fundador uruguayo y el CEO de ScoutHalo, búsqueda con IA de lugares reales. La historia hasta ahora, lo que está construido y lo que viene.",
+      "Facundo Franco es un fundador uruguayo y el CEO de ScoutHalo, la plataforma impulsada por IA para descubrir lugares reales. La historia hasta ahora, lo que está construido y lo que viene.",
   },
 };
 
@@ -168,12 +169,12 @@ export const NOW_UPDATED = "2026-12";
 // Last meaningful content change per page (ISO dates). Feeds sitemap.xml and
 // structured data; update a page's date whenever its content changes.
 export const PAGE_UPDATED = {
-  "/": "2026-12-26",
-  "/about": "2026-12-26",
-  "/building-scouthalo": "2026-12-26",
-  "/engineering": "2026-12-26",
+  "/": "2026-12-30",
+  "/about": "2026-12-30",
+  "/building-scouthalo": "2026-12-30",
+  "/engineering": "2026-12-30",
   "/now": "2026-12-26",
-  "/media": "2026-12-26",
-  "/media/tv-interview-2026": "2026-12-14",
+  "/media": "2026-12-30",
+  "/media/tv-interview-2026": "2026-12-30",
   "/privacy": "2026-12-26",
 } as const;

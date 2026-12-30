@@ -104,7 +104,7 @@ const en: EngineeringCopy = {
     eyebrow: "Engineering & Product",
     title: ["I build ", "AI‑native", " products, end to end."],
     intro:
-      "I'm the founder and CEO of ScoutHalo, AI search for real-world places. I lead its product, design and engineering, directing AI coding agents from first idea to production.",
+      "I'm the founder and CEO of ScoutHalo, the AI-powered discovery platform for real-world places. I lead its product, design and engineering, directing AI coding agents from first idea to production.",
     indexLabel: "On this page",
     index: [
       ["#building-scouthalo", "ScoutHalo"],
@@ -306,7 +306,7 @@ const es: EngineeringCopy = {
     eyebrow: "Ingeniería y producto",
     title: ["Construyo productos ", "nativos de IA", ", de principio a fin."],
     intro:
-      "Soy el fundador y CEO de ScoutHalo, búsqueda con IA de lugares reales. Lidero su producto, su diseño y su ingeniería, dirigiendo agentes de programación con IA desde la primera idea hasta producción.",
+      "Soy el fundador y CEO de ScoutHalo, la plataforma impulsada por IA para descubrir lugares reales. Lidero su producto, su diseño y su ingeniería, dirigiendo agentes de programación con IA desde la primera idea hasta producción.",
     indexLabel: "En esta página",
     index: [
       ["#building-scouthalo", "ScoutHalo"],

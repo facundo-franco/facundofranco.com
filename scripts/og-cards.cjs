@@ -17,7 +17,7 @@ const OUT = process.env.OUT || ".";
 // bottom-left corner, where some X clients overlay it.
 const CARDS = [
   { file: 'home', title: 'Facundo<br>Franco.', size: 136,
-    role: 'Founder &amp; CEO of ScoutHalo', sub: 'AI search for real-world places.',
+    role: 'Founder &amp; CEO of ScoutHalo', sub: 'The AI-powered discovery platform<br>for real-world places.',
     photo: { src: '/images/facundo-franco-founder-scouthalo.png', w: 260, h: 325, pos: 'center 23%', filter: 'saturate(0.72) contrast(1.04) brightness(0.9)' } },
   { file: 'about', eyebrow: 'About', title: 'Facundo<br>Franco.', size: 120,
     sub: 'From Punta del Este, Uruguay, to founding ScoutHalo.',
@@ -38,7 +38,7 @@ const CARDS = [
 
   // Spanish, for app/es/. Same layout and photos; only the words change.
   { file: 'es-home', title: 'Facundo<br>Franco.', size: 136,
-    role: 'Fundador y CEO de ScoutHalo', sub: 'Búsqueda con IA de lugares reales.',
+    role: 'Fundador y CEO de ScoutHalo', sub: 'La plataforma impulsada por IA para descubrir lugares reales.',
     photo: { src: '/images/facundo-franco-founder-scouthalo.png', w: 260, h: 325, pos: 'center 23%', filter: 'saturate(0.72) contrast(1.04) brightness(0.9)' } },
   { file: 'es-about', eyebrow: 'Sobre mí', title: 'Facundo<br>Franco.', size: 120,
     sub: 'De Punta del Este, Uruguay, a fundar ScoutHalo.',

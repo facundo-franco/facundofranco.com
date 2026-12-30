@@ -65,9 +65,10 @@ export function organizationNode(): Node {
       width: 512,
       height: 512,
     },
-    // scouthalo.com's own Organization description, kept word for word.
+    // The official positioning, then scouthalo.com's own Organization description.
+    // Keep in step with that site.
     description:
-      "Find the right real-world place for what you need, and understand whether it actually fits before you go.",
+      "The AI-powered discovery platform for real-world places. Find the right real-world place for what you need, and understand whether it actually fits before you go.",
     founder: personRef(),
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SCOUTHALO_EMAIL },
     sameAs: [...SCOUTHALO_SAME_AS],

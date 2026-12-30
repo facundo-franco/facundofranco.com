@@ -38,7 +38,7 @@ const en: StoryCopy = {
   // The <title> carries the author's name, so the page also answers name searches.
   pageTitle: "Building ScoutHalo | Facundo Franco",
   description:
-    "How a note in Facundo Franco's phone became ScoutHalo: AI search for real-world places, built by directing AI coding agents. Live, and still early.",
+    "How a note in Facundo Franco's phone became ScoutHalo: the AI-powered discovery platform for real-world places, built by directing AI coding agents. Live, and still early.",
   eyebrow: "ScoutHalo",
   title: "Building ScoutHalo.",
   intro: "How an idea sitting in my Notes turned into the company I'm building today.",
@@ -307,7 +307,7 @@ const es: StoryCopy = {
   headline: "Creando ScoutHalo: de una nota a un producto",
   pageTitle: "Creando ScoutHalo | Facundo Franco",
   description:
-    "Cómo una nota en el teléfono de Facundo Franco se convirtió en ScoutHalo: búsqueda con IA de lugares reales, construida dirigiendo agentes de programación con IA. En funcionamiento y todavía en una etapa temprana.",
+    "Cómo una nota en el teléfono de Facundo Franco se convirtió en ScoutHalo: la plataforma impulsada por IA para descubrir lugares reales, construida dirigiendo agentes de programación con IA. En funcionamiento y todavía en una etapa temprana.",
   eyebrow: "ScoutHalo",
   title: "Creando ScoutHalo.",
   intro: "Cómo una idea guardada en mis Notas se convirtió en la empresa que estoy construyendo hoy.",

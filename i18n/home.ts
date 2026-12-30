@@ -8,7 +8,7 @@ const en = {
     before:
       "I'm a founder from Uruguay, with a background in software development, e‑commerce and visual design. Today I'm building ",
     after:
-      " full-time: AI search that finds real-world places for what you need, and tells you why they fit.",
+      " full-time: the AI-powered discovery platform for real-world places. It finds the ones that fit what you need, and tells you why.",
     primary: "See what I'm building ↓",
     secondary: "Get in touch",
   },
@@ -102,7 +102,7 @@ const es: HomeCopy = {
     before:
       "Soy un fundador uruguayo, con experiencia en desarrollo de software, e‑commerce y diseño visual. Hoy me dedico a tiempo completo a construir ",
     after:
-      ": búsqueda con IA que encuentra lugares reales para lo que necesitas y te explica por qué encajan.",
+      ": la plataforma impulsada por IA para descubrir lugares reales. Encuentra los que encajan con lo que necesitas y te explica por qué.",
     primary: "Mira lo que estoy construyendo ↓",
     secondary: "Contáctame",
   },
